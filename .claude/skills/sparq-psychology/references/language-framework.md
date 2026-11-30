@@ -338,6 +338,8 @@ If the user shares something hard:
 
 **The journal-before-content flow is not optional.** It's the bridge between where the user arrived and where they need to be to absorb anything.
 
+> **Build status (2026-11-30):** this check-in is the goal (constitution §6B), but the daily practice doesn't run it yet — `/daily-growth` opens straight into the morning story. Today, comfort-first only happens in the evening reflection chat, where Peter's mode picker switches to Stabilize when the user sounds depleted. Building the check-in needs Chris's OK. Current flow: `CLAUDE.md` → The Daily Loop.
+
 ---
 
 ## Memory as Care — Not Ammunition

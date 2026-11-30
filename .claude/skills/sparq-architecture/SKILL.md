@@ -20,7 +20,7 @@ Peter the otter appears throughout the UX as a warm, wise companion. He delivers
 - Avatar component: `src/components/dashboard/PeterAvatar.tsx` (SVG, mood-driven)
 - Loading screen: `src/components/PeterLoading.tsx` (always use this for loading states)
 - Chat API: `POST /api/peter/chat`
-- Morning story API: `GET /api/peter/morning`
+- Morning story: generated in `POST /api/daily/session/start`; `POST /api/peter/morning` is the fallback
 - Model: OpenRouter → Claude Haiku 4.5 (primary), with fallback chain
 
 ---
@@ -44,33 +44,32 @@ Peter the otter appears throughout the UX as a warm, wise companion. He delivers
 
 ## Core Architecture: The Daily Loop
 
-The Daily Loop is the core engagement engine — a 3-phase daily cycle over 14 days.
+The Daily Loop is the core engagement engine — a daily cycle on `/daily-growth` (`src/pages/daily-growth.tsx`): morning story and step, real life, evening reflection. With an active journey it follows that journey's days; without one it runs the 14 base days, then graduates. Full user-facing flow: `CLAUDE.md` → The Daily Loop.
 
-### Phase 1: Morning Story (Read — 2 min)
-- `POST /api/daily/session/start` → creates/resumes `daily_sessions` row
-- `GET /api/peter/morning` → OpenRouter generates personalized therapeutic story
-- Story uses the day's relationship concept (14 concepts mapped to 14 days)
-- Page: `/daily-growth`
+**No emotional check-in before content yet.** Constitution §6B calls for one; the page opens straight into the morning story. Comfort-first happens only in the evening reflection chat (`conversation-mode.ts` → Stabilize). Building the check-in needs Chris's OK.
 
-### Phase 2: Daily Action (Do — throughout the day)
-- Micro-action derived from morning concept
-- Displayed on Dashboard via `TodaysFocusCard`
-- User marks complete when done
+### Phase 1: Morning (story + today's step)
+- `POST /api/daily/session/start` → creates/resumes today's `daily_sessions` row and fills `morning_story` / `morning_action`: from the active journey's day content, otherwise written by Peter (`getMorningStoryPrompt`, the day's concept)
+- `POST /api/peter/morning` is only the fallback when `session/start` fails
+- "I'll do this today" → `POST /api/daily/session/morning-viewed` → status `morning_viewed`. The day counts toward practice days here (`20261003160000_practice_days_count_real_steps.sql`)
 
-### Phase 3: Evening Chat (Reflect — 5 min)
-- `POST /api/peter/chat` — 3-5 turn conversation with Peter
-- Context: morning story, daily action, user traits, vector memories
-- On completion: `PATCH /api/daily/session/complete`
-- **Post-completion triggers** (fire-and-forget):
-  - Trait inference: `POST /api/profile/analyze`
-  - Memory: zero or more *distilled* memories (kind + importance) → pgvector; "nothing worth remembering" is valid (`docs/PERSON_MODEL.md` §5)
+### Phase 2: Real life
+- The user tries the step during the day. Back on `/daily-growth`, they hold a button to mark it done before the evening chat (page state plus an analytics event; not stored on the session)
+
+### Phase 3: Evening (two ways in)
+- **Reflection chat** (`/daily-growth`): `POST /api/peter/chat` with `eveningContext` (day, today's step, journey reflection prompt). "Finish" appears after 2 turns, the chat closes after 3 (North Star ladder nights run longer). "Finish Day N" → `POST /api/daily/session/complete` → status `completed`
+- **Light check-in** (`/daily-growth?mode=evening-checkin`, the dashboard's main button after the morning): `EveningCheckin` → `POST /api/daily/session/evening-checkin` (tried it? + one reflection + Peter's reply). Saves the reflection and `evening_completed_at`; it does not set status `completed`
+- **After `session/complete`** (fire-and-forget):
+  - Trait inference: `analyzeProfileTraits` (`src/lib/server/profile-analysis.ts`), which also keeps zero or more *distilled* memories (kind + importance) → pgvector; "nothing worth remembering" is valid (`docs/PERSON_MODEL.md` §5)
+  - Peter's next greeting: `generateGreeting` (shown on the next home card)
   - Nothing is generated for the partner: private reflections never cross into shared space without explicit action (constitution §8)
 
 ### Session State Machine
 ```
-morning_pending → morning_complete → evening_pending → evening_complete
+status: morning_ready → morning_viewed → completed
+phase:  morning       → evening        → complete
 ```
-Stored in `daily_sessions.phase`. Unique constraint: one session per user per day.
+Stored in `daily_sessions` (`evening_active` is in the type and checked by the pages, but no route sets it). Unique constraint: one session per user per local day (`user_id, session_local_date`).
 
 ### 14-Day Concept Progression
 Days 1-14 cover: Presence → Gratitude → Curiosity → Regulation → Positive Attention → Intimacy → Attunement → Joy → Clean Repair → Presence → Self-Awareness → Levity → Appreciation → Shared Future
@@ -196,9 +195,10 @@ Unlocks after Day 14 graduation. Provides ongoing structured growth.
 | Method | Route | Purpose |
 |---|---|---|
 | POST | `/api/daily/session/start` | Create/resume today's session |
-| PATCH | `/api/daily/session/complete` | Advance session phase |
-| GET | `/api/daily/session/status` | Current session state |
-| GET | `/api/peter/morning` | Generate morning story |
+| POST | `/api/daily/session/morning-viewed` | "I'll do this today" → `morning_viewed` |
+| POST | `/api/daily/session/complete` | Finish the day after the reflection chat |
+| POST | `/api/daily/session/evening-checkin` | Light evening check-in |
+| POST | `/api/peter/morning` | Morning story fallback |
 | POST | `/api/peter/chat` | Evening conversation turn |
 | GET/PATCH | `/api/me` | User profile |
 | GET/PATCH | `/api/profile/traits` | Trait labels + feedback |
