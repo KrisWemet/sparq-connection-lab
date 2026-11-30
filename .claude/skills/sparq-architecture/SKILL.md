@@ -29,7 +29,7 @@ Peter the otter appears throughout the UX as a warm, wise companion. He delivers
 
 | Layer | Technology |
 |---|---|
-| Framework | Next.js 13 (Pages Router) |
+| Framework | Next.js 16 (Pages Router) |
 | Language | TypeScript 5 |
 | Styling | Tailwind CSS 3 + shadcn/ui (Radix primitives) |
 | Backend/DB | Supabase (PostgreSQL, Auth, Realtime, Edge Functions, pgvector) |

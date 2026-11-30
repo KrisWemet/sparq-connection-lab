@@ -188,7 +188,7 @@ How to scope, verify and report code changes (acceptance criteria, behaviour che
 
 | Layer | Technology |
 |---|---|
-| Framework | Next.js 13 (Pages Router) |
+| Framework | Next.js 16 (Pages Router) |
 | Language | TypeScript 5 |
 | Styling | Tailwind CSS 3 + shadcn/ui components |
 | Backend/DB | Supabase (PostgreSQL, Auth, Realtime, Edge Functions) |
@@ -208,7 +208,7 @@ npm install          # Install dependencies
 npm run dev          # Start dev server at http://localhost:3000
 npm run build        # Production build
 npm start            # Start production server
-npm run lint         # Run ESLint (next lint)
+npm run lint         # Run ESLint
 npm test             # Vitest unit tests (constitution guarantees, tests/)
 ```
 
@@ -631,9 +631,9 @@ Journey markdown content lives in `src/content/journeys/`.
 
 ## Linting
 
-ESLint is configured in `.eslintrc.json`: Next's `next/core-web-vitals` (includes the React Hooks rules), with `react/no-unescaped-entities` and `@next/next/no-html-link-for-pages` as warnings.
+ESLint is configured in `eslint.config.mjs` using Next's Core Web Vitals preset, with `react/no-unescaped-entities` and `@next/next/no-html-link-for-pages` as warnings.
 
-Run: `npm run lint` (`next lint`). The old Vite-era `eslint.config.js` was removed (2026-10-03) — it imported packages that aren't installed and broke every ESLint run.
+Run `npm run lint`. The production build runs the same lint check before compiling.
 
 ---
 
