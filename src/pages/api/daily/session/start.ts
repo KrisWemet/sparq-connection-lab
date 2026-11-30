@@ -117,15 +117,38 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     });
   }
 
+  // A reflection paused late in the day may become ready after midnight.
+  const { data: pausedSessions, error: pausedError } = await ctx.supabase
+    .from('daily_sessions')
+    .select('*')
+    .eq('user_id', ctx.userId)
+    .eq('is_locked_for_pause', true)
+    .neq('status', 'completed')
+    .order('session_local_date', { ascending: false })
+    .limit(1);
+
+  if (pausedError) {
+    return res.status(500).json({ error: 'Failed to check for a paused reflection' });
+  }
+  const pausedSession = pausedSessions?.[0];
+  if (pausedSession) {
+    return res.status(200).json({
+      session: { ...pausedSession, ...buildPracticeMetadata(pausedSession.morning_action) },
+      reused: true,
+    });
+  }
+
   const entitlements = await resolveEntitlements(ctx.supabase, ctx.userId);
   if (entitlements.loop_limit_per_week != null) {
     const { weekStart, weekEnd } = getWeekBounds(localDate);
-    const { count } = await ctx.supabase
+    const { count, error } = await ctx.supabase
       .from('daily_sessions')
       .select('id', { count: 'exact', head: true })
       .eq('user_id', ctx.userId)
       .gte('completed_local_date', weekStart)
       .lte('completed_local_date', weekEnd);
+
+    if (error) return res.status(500).json({ error: 'Failed to check the weekly practice limit' });
 
     if ((count || 0) >= entitlements.loop_limit_per_week) {
       return res.status(403).json({

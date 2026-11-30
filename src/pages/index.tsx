@@ -31,7 +31,7 @@ export default function Home() {
           <p className={styles.eyebrow}>A private space to grow</p>
           <h1>Become a <em>steadier partner,</em> one small day at a time.</h1>
           <p className={styles.description}>Sparq starts with you. A little room to reflect. A calmer way to talk. Small moments that bring you closer to the person you want to be.</p>
-          <div className={styles.actions}><Link href="/login" className={styles.primary}>Start Your Journey <ArrowUpRight size={17} aria-hidden="true" /></Link><a href="#the-sparq-world" className={styles.secondary}>Explore Sparq <ArrowDown size={16} aria-hidden="true" /></a></div>
+          <div className={styles.actions}><Link href="/signup" className={styles.primary}>Start Your Journey <ArrowUpRight size={17} aria-hidden="true" /></Link><a href="#the-sparq-world" className={styles.secondary}>Explore Sparq <ArrowDown size={16} aria-hidden="true" /></a></div>
           <p className={styles.reassurance}>At your pace. On your own, or together.</p>
         </div>
         <div className={styles.heroArt}><MetaphorVisual kind="bridge" /><p>A little space. A new connection.</p></div>

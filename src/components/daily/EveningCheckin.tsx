@@ -7,17 +7,19 @@ import { buildAuthedHeaders } from '@/lib/api-auth';
 interface EveningCheckinProps {
   sessionId: string;
   morningAction: string;
-  journeyTitle?: string | null;
   triggerMoment?: string;
-  onComplete: () => void;
+  isCompleting: boolean;
+  completionError: string;
+  onComplete: (reflection: string, reply: string) => void;
 }
 
-export function EveningCheckin({ sessionId, morningAction, journeyTitle, triggerMoment, onComplete }: EveningCheckinProps) {
-  const [step, setStep] = useState<'practice' | 'reflect' | 'response' | 'done'>('practice');
+export function EveningCheckin({ sessionId, morningAction, triggerMoment, isCompleting, completionError, onComplete }: EveningCheckinProps) {
+  const [step, setStep] = useState<'practice' | 'reflect' | 'response'>('practice');
   const [practiceAttempted, setPracticeAttempted] = useState<boolean | null>(null);
   const [reflectionText, setReflectionText] = useState('');
   const [peterResponse, setPeterResponse] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const handlePracticeChoice = (attempted: boolean) => {
     setPracticeAttempted(attempted);
@@ -27,6 +29,7 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
   const handleSubmitReflection = async () => {
     if (!reflectionText.trim() || isSubmitting) return;
     setIsSubmitting(true);
+    setSubmitError('');
 
     try {
       const headers = await buildAuthedHeaders({ 'Content-Type': 'application/json' });
@@ -40,17 +43,12 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
         }),
       });
 
-      if (res.ok) {
-        const data = await res.json();
-        setPeterResponse(data.peter_response || 'Rest well tonight. I will have something new for you tomorrow.');
-        setStep('response');
-      } else {
-        setPeterResponse('Rest well tonight. I will have something new for you tomorrow.');
-        setStep('response');
-      }
-    } catch {
-      setPeterResponse('Rest well tonight. I will have something new for you tomorrow.');
+      if (!res.ok) throw new Error('Check-in could not be saved');
+      const data = await res.json();
+      setPeterResponse(data.peter_response || 'Rest well tonight. I will have something new for you tomorrow.');
       setStep('response');
+    } catch {
+      setSubmitError('We couldn’t save your check-in. Your words are still here. Try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -161,6 +159,7 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
                 />
               </div>
 
+              {submitError && <p role="alert" className="text-sm text-brand-espresso">{submitError}</p>}
               <button
                 onClick={handleSubmitReflection}
                 disabled={!reflectionText.trim() || isSubmitting}
@@ -192,16 +191,15 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.5, duration: 0.6 }}
               >
+                {completionError && <p role="alert" className="mb-3 text-sm text-brand-espresso">{completionError}</p>}
                 <button
-                  onClick={() => {
-                    setStep('done');
-                    onComplete();
-                  }}
-                  className="w-full bg-brand-primary text-white font-bold py-4 rounded-2xl hover:bg-brand-hover transition-colors text-base"
+                  onClick={() => onComplete(reflectionText.trim(), peterResponse)}
+                  disabled={isCompleting}
+                  className="w-full bg-brand-primary text-white font-bold py-4 rounded-2xl hover:bg-brand-hover transition-colors disabled:opacity-50 text-base"
                 >
                   <span className="flex items-center justify-center gap-2">
                     <CheckCircle size={18} />
-                    Done for today
+                    {isCompleting ? 'Saving…' : 'Done for today'}
                   </span>
                 </button>
               </motion.div>

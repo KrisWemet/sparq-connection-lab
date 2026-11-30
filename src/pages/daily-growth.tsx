@@ -5,9 +5,8 @@ import { Sun, Moon, ChevronLeft, CheckCircle, Settings, Flame } from 'lucide-rea
 import { useAuth } from '@/lib/auth-context';
 import { supabase } from '@/lib/supabase';
 import { PeterChat } from '@/components/PeterChat';
-import { PeterMessage, UserInsights } from '@/lib/peterService';
+import { PeterMessage } from '@/lib/peterService';
 import { buildAuthedHeaders } from '@/lib/api-auth';
-import { parseMorningContent } from '@/lib/morning-parser';
 import { stripMarkdown as stripMd } from '@/lib/strip-markdown';
 import { Day14Graduation } from '@/components/onboarding/Day14Graduation';
 import { analyticsService } from '@/services/analyticsService';
@@ -34,7 +33,7 @@ import { useVisualEmotion } from '@/components/emotion/VisualEmotionProvider';
 
 const EVENING_SLIP_MESSAGE = "Oops, I slipped on a fish! Can you try again? 🐟";
 
-type Phase = 'loading' | 'morning' | 'evening' | 'evening-checkin' | 'journey-complete' | 'complete';
+type Phase = 'unavailable' | 'paused' | 'loading' | 'morning' | 'evening' | 'evening-checkin' | 'journey-complete' | 'complete';
 type PracticeMode = 'solo' | 'partner_optional' | 'partner_joint';
 
 // Fallback modality label when no journey is active.
@@ -86,13 +85,12 @@ export default function DailyGrowth() {
   const router = useRouter();
   const { observePracticeDays } = useVisualEmotion();
   const { user, loading: authLoading } = useAuth();
+  const { isReady: routeReady, query: { mode } } = router;
 
   const [phase, setPhase] = useState<Phase>('loading');
   const [currentDay, setCurrentDay] = useState(1);
-  const [insights, setInsights] = useState<Partial<UserInsights>>({});
   const [morningStory, setMorningStory] = useState('');
   const [morningAction, setMorningAction] = useState('');
-  const [isGenerating, setIsGenerating] = useState(false);
 
   const [eveningMessages, setEveningMessages] = useState<PeterMessage[]>([DEFAULT_EVENING_OPENER]);
   const [isEveningLoading, setIsEveningLoading] = useState(false);
@@ -104,6 +102,10 @@ export default function DailyGrowth() {
   // Tonight's reflection, kept only so the user can choose to share it (constitution §8).
   const [justReflected, setJustReflected] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+  const [practiceError, setPracticeError] = useState('');
+  const [weeklyLimitReached, setWeeklyLimitReached] = useState(false);
+  const [pauseUntil, setPauseUntil] = useState<string | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [sessionId, setSessionId] = useState<string | null>(null);
 
   // Journey-specific state
@@ -125,7 +127,6 @@ export default function DailyGrowth() {
   const [isHolding, setIsHolding] = useState(false);
   // True right after the morning commit: send the user out to try the step
   // before asking how it went (cue now, "what happened?" later).
-  const [justCommitted, setJustCommitted] = useState(false);
 
   // Home screen state — shown before the user enters the morning session
   const [showHome, setShowHome] = useState(true);
@@ -166,7 +167,9 @@ export default function DailyGrowth() {
 
   // Fetch previous day's evening reflection for the home screen snippet
   useEffect(() => {
+    setPrevReflection('');
     if (!user || currentDay < 2) return;
+    let active = true;
     supabase
       .from('daily_entries')
       .select('evening_reflection')
@@ -174,8 +177,9 @@ export default function DailyGrowth() {
       .eq('day', currentDay - 1)
       .single()
       .then(({ data }) => {
-        if (data?.evening_reflection) setPrevReflection(data.evening_reflection);
+        if (active && data?.evening_reflection) setPrevReflection(data.evening_reflection);
       });
+    return () => { active = false; };
   }, [user, currentDay]);
 
   const localDateString = () => {
@@ -191,10 +195,14 @@ export default function DailyGrowth() {
       router.push('/login');
       return;
     }
-    if (!user) return;
+    if (!user || !routeReady) return;
+
+    let active = true;
+    setPhase('loading');
+    setPracticeError('');
+    setWeeklyLimitReached(false);
 
     (async () => {
-      // Preferred path: deterministic daily session API
       try {
         const headers = await buildAuthedHeaders({ 'Content-Type': 'application/json' });
         const startRes = await fetch('/api/daily/session/start', {
@@ -206,8 +214,14 @@ export default function DailyGrowth() {
           }),
         });
 
+        const payload = await startRes.json();
+        if (!active) return;
+        if (startRes.status === 403 && payload.error === 'weekly_loop_limit_reached') {
+          setWeeklyLimitReached(true);
+          setPhase('unavailable');
+          return;
+        }
         if (startRes.ok) {
-          const payload = await startRes.json();
           if (payload.graduated) {
             setCurrentDay(payload.next_day_index ?? 15);
             setPhase('complete');
@@ -228,7 +242,7 @@ export default function DailyGrowth() {
               .eq('user_id', user.id)
               .maybeSingle()
               .then(({ data }) => {
-                if (data?.next_greeting_text) setPeterBrief(data.next_greeting_text);
+                if (active && data?.next_greeting_text) setPeterBrief(data.next_greeting_text);
               });
 
             // Populate journey metadata from response
@@ -246,7 +260,6 @@ export default function DailyGrowth() {
               setJourneyId(session.journey_id);
               if (session.journey_title) setJourneyTitle(session.journey_title);
               if (session.journey_day_index) setJourneyDay(session.journey_day_index);
-              if (session.journey_day_index) setJourneyDay(session.journey_day_index);
             }
             setPracticeMode(session.practice_mode || inferPracticeMode(session.morning_action || ''));
             if (session.evening_reflection_prompt) {
@@ -258,9 +271,13 @@ export default function DailyGrowth() {
 
             if (session.status === 'completed') {
               setPhase('complete');
+            } else if (session.is_locked_for_pause) {
+              setJustReflected(session.evening_reflection || '');
+              setPauseUntil(session.pause_expires_at);
+              setPhase('paused');
             } else if (session.status === 'morning_viewed' || session.status === 'evening_active') {
               // If user came from dashboard evening CTA, use lightweight check-in
-              if (router.query.mode === 'evening-checkin') {
+              if (mode === 'evening-checkin') {
                 setPhase('evening-checkin');
               } else {
                 setPhase('evening');
@@ -272,155 +289,46 @@ export default function DailyGrowth() {
           }
         }
       } catch {
-        // Fallback to legacy local-data flow.
+        // A failed start leaves the practice available to retry.
       }
-
-      // Load user insights (day counter + profile)
-      const { data: insightsRow } = await supabase
-        .from('user_insights')
-        .select('*')
-        .eq('user_id', user.id)
-        .single();
-
-      const day = insightsRow?.onboarding_day ?? 1;
-      if (insightsRow?.skill_tree_unlocked || insightsRow?.onboarding_completed_at || day > 14) {
-        setCurrentDay(Math.max(15, day));
-        setPhase('complete');
-        return;
-      }
-
-      const userInsights: Partial<UserInsights> = {
-        attachment_style: insightsRow?.attachment_style,
-        love_language: insightsRow?.love_language,
-        conflict_style: insightsRow?.conflict_style,
-        emotional_state: insightsRow?.emotional_state ?? 'neutral',
-        onboarding_day: day,
-      };
-      setCurrentDay(day);
-      setInsights(userInsights);
-      if (insightsRow?.next_greeting_text) {
-        setPeterBrief(insightsRow.next_greeting_text);
-      }
-
-      // Load today's daily entry
-      const { data: entry } = await supabase
-        .from('daily_entries')
-        .select('*')
-        .eq('user_id', user.id)
-        .eq('day', day)
-        .single();
-
-      if (entry?.evening_completed_at) {
-        setPhase('complete');
-        return;
-      }
-
-      if (entry?.morning_viewed_at) {
-        setMorningStory(stripMd(entry.morning_story || ''));
-        setMorningAction(stripMd(entry.morning_action || ''));
-        setPracticeMode(inferPracticeMode(entry.morning_action || ''));
-        setPhase('evening');
-        return;
-      }
-
-      // Need morning story — use cached or generate
-      setPhase('morning');
-      if (entry?.morning_story) {
-        setMorningStory(stripMd(entry.morning_story));
-        setMorningAction(stripMd(entry.morning_action || ''));
-        return;
-      }
-
-      // Generate fresh morning story
-      setIsGenerating(true);
-      try {
-        const headers = await buildAuthedHeaders({ 'Content-Type': 'application/json' });
-        const res = await fetch('/api/peter/morning', {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({
-            day,
-            insights: userInsights,
-            local_date: localDateString(),
-            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
-          }),
-        });
-        if (!res.ok) throw new Error('Generation failed');
-        const data = await res.json();
-        const { story, action } = parseMorningContent(data.story);
-        setMorningStory(story);
-        setMorningAction(action);
-        setPracticeMode(inferPracticeMode(action));
-
-        await supabase.from('daily_entries').upsert(
-          { user_id: user.id, day, morning_story: story, morning_action: action },
-          { onConflict: 'user_id,day' }
-        );
-      } catch {
-        setMorningStory("Good morning. 🌅 Your story is still loading. Come back in a moment.");
-        setMorningAction('Tell your partner one true good thing you see in them today.');
-        setPracticeMode('partner_optional');
-      } finally {
-        setIsGenerating(false);
-      }
+      if (active) setPhase('unavailable');
     })();
+
+    return () => { active = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, authLoading]);
+  }, [user, authLoading, loadAttempt, routeReady, mode]);
 
   const handleMorningRead = async () => {
-    if (!user) return;
+    if (!user || !sessionId || isSaving) return;
+    setIsSaving(true);
+    setPracticeError('');
+    try {
+      const headers = await buildAuthedHeaders({ 'Content-Type': 'application/json' });
+      const res = await fetch('/api/daily/session/morning-viewed', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ session_id: sessionId }),
+      });
+      if (!res.ok) throw new Error('Morning practice could not be saved');
 
-    analyticsService.trackEvent('daily_morning_read', {
-      day: currentDay,
-      session_id: sessionId
-    });
-
-    if (sessionId) {
-      try {
-        const headers = await buildAuthedHeaders({ 'Content-Type': 'application/json' });
-        const res = await fetch('/api/daily/session/morning-viewed', {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({ session_id: sessionId }),
-        });
-        if (res.ok) {
-          // Set journey-specific evening opener if available
-          if (eveningReflectionPrompt) {
-            setEveningMessages([{
-              role: 'assistant',
-              content: `Hey, welcome back. 🌙 ${eveningReflectionPrompt}`,
-            }]);
-          }
-          void trackPrimaryPathClientEvent('beta_primary_daily_growth_started', {
-            current_day: currentDay,
-            journey_id: journeyId,
-            trigger_set: false,
-          });
-          setPhase('evening');
-          return;
-        }
-      } catch {
-        // Fallback to legacy write path below.
+      if (eveningReflectionPrompt) {
+        setEveningMessages([{
+          role: 'assistant',
+          content: `Hey, welcome back. 🌙 ${eveningReflectionPrompt}`,
+        }]);
       }
+      analyticsService.trackEvent('daily_morning_read', { day: currentDay, session_id: sessionId });
+      void trackPrimaryPathClientEvent('beta_primary_daily_growth_started', {
+        current_day: currentDay,
+        journey_id: journeyId,
+        trigger_set: false,
+      });
+      setPhase('evening');
+    } catch {
+      setPracticeError('We couldn’t save your morning practice. Try again.');
+    } finally {
+      setIsSaving(false);
     }
-
-    await supabase.from('daily_entries').upsert(
-      {
-        user_id: user.id,
-        day: currentDay,
-        morning_story: morningStory,
-        morning_action: morningAction,
-        morning_viewed_at: new Date().toISOString(),
-      },
-      { onConflict: 'user_id,day' }
-    );
-    void trackPrimaryPathClientEvent('beta_primary_daily_growth_started', {
-      current_day: currentDay,
-      journey_id: journeyId,
-      trigger_set: false,
-    });
-    setJustCommitted(true);
-    setPhase('evening');
   };
 
   const handleEveningMessage = async (text: string) => {
@@ -493,133 +401,85 @@ export default function DailyGrowth() {
     }
   };
 
-  const handleCompleteDay = async () => {
-    if (!user || isSaving) return;
+  const handleCompleteDay = async (checkin?: { reflection: string; reply: string }) => {
+    if (!user || !sessionId || isSaving) return;
     setIsSaving(true);
+    setPracticeError('');
 
     const userMsgs = eveningMessages.filter(m => m.role === 'user');
     const peterMsgs = eveningMessages.filter(m => m.role === 'assistant');
-    const lastUserMsg = userMsgs[userMsgs.length - 1]?.content || '';
-    const lastPeterMsg = peterMsgs[peterMsgs.length - 1]?.content || '';
+    const lastUserMsg = checkin?.reflection ?? userMsgs.at(-1)?.content ?? justReflected;
+    const lastPeterMsg = checkin?.reply ?? peterMsgs.at(-1)?.content;
     setJustReflected(lastUserMsg);
 
     try {
-      if (sessionId) {
-        const headers = await buildAuthedHeaders({ 'Content-Type': 'application/json' });
-        const completeRes = await fetch('/api/daily/session/complete', {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({
-            session_id: sessionId,
-            evening_reflection: lastUserMsg,
-            evening_peter_response: lastPeterMsg,
-            completion_local_date: localDateString(),
-          }),
-        });
-
-        if (completeRes.ok) {
-          const payload = await completeRes.json();
-          setCurrentDay(payload.next_day_index || currentDay + 1);
-          fireElegantConfetti();
-
-          // Read the practice-day count AFTER completion so the celebration shows
-          // today's numbers (the trigger fires on session insert). Fail-soft:
-          // on error the badge falls back to the day count.
-          void (async () => {
-            try {
-              const h = await buildAuthedHeaders();
-              const res = await fetch('/api/me/return-state', { headers: h });
-              if (!res.ok) return;
-              const rs = await res.json();
-              setPracticeDays(Number(rs.practice_days ?? 0));
-              observePracticeDays(rs.practice_days);
-            } catch {
-              /* fail-soft: falls back to the day count */
-            }
-          })();
-
-          // If a journey just completed, show the journey completion screen
-          if (payload.journey_completed && payload.completed_journey_id) {
-            setPhase('journey-complete');
-          } else {
-            setPhase('complete');
-          }
-
-          analyticsService.trackEvent('daily_session_completed', {
-            day: currentDay,
-            session_id: sessionId,
-            is_graduation: currentDay >= 14,
-            journey_completed: payload.journey_completed || false,
-          });
-          if (currentDay === 1) {
-            void trackPrimaryPathClientEvent('beta_primary_day1_completed', {
-              session_id: sessionId,
-            });
-          }
-          return;
-        }
-      }
-
-      // Silent profile analysis
-      const analyzeRes = await fetch('/api/peter/analyze', {
+      const headers = await buildAuthedHeaders({ 'Content-Type': 'application/json' });
+      const completeRes = await fetch('/api/daily/session/complete', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: eveningMessages }),
-      });
-      let updatedInsights = {};
-      if (analyzeRes.ok) {
-        const d = await analyzeRes.json();
-        updatedInsights = d.insights || {};
-      }
-
-      const nextDay = currentDay + 1;
-      const isGraduation = currentDay >= 14;
-
-      await Promise.all([
-        // Save evening entry
-        supabase.from('daily_entries').upsert(
-          {
-            user_id: user.id,
-            day: currentDay,
-            evening_reflection: lastUserMsg,
-            evening_peter_response: lastPeterMsg,
-            evening_completed_at: new Date().toISOString(),
-          },
-          { onConflict: 'user_id,day' }
-        ),
-        // Advance day + update insights
-        supabase.from('user_insights').upsert(
-          {
-            user_id: user.id,
-            ...updatedInsights,
-            onboarding_day: nextDay,
-            skill_tree_unlocked: isGraduation,
-            last_analysis_at: new Date().toISOString(),
-            ...(isGraduation ? { onboarding_completed_at: new Date().toISOString() } : {}),
-          },
-          { onConflict: 'user_id' }
-        ),
-      ]);
-
-      setCurrentDay(nextDay);
-      setPhase('complete');
-
-      analyticsService.trackEvent('daily_session_completed', {
-        day: currentDay,
-        session_id: sessionId,
-        is_graduation: isGraduation
-      });
-      if (currentDay === 1) {
-        void trackPrimaryPathClientEvent('beta_primary_day1_completed', {
+        headers,
+        body: JSON.stringify({
           session_id: sessionId,
-        });
+          evening_reflection: lastUserMsg || undefined,
+          evening_peter_response: phase === 'paused' ? undefined : lastPeterMsg || undefined,
+          completion_local_date: localDateString(),
+        }),
+      });
+
+      const payload = await completeRes.json();
+      if (payload.forced_pause) {
+        setPauseUntil(payload.pause_expires_at);
+        setPhase('paused');
+        return;
       }
+
+      if (completeRes.ok && payload.completed === true) {
+        setCurrentDay(payload.next_day_index || currentDay + 1);
+        fireElegantConfetti();
+
+        // Read the practice-day count AFTER completion so the celebration shows
+        // today's numbers (the trigger fires on session insert). Fail-soft:
+        // on error the badge falls back to the day count.
+        void (async () => {
+          try {
+            const h = await buildAuthedHeaders();
+            const res = await fetch('/api/me/return-state', { headers: h });
+            if (!res.ok) return;
+            const rs = await res.json();
+            setPracticeDays(Number(rs.practice_days ?? 0));
+            observePracticeDays(rs.practice_days);
+          } catch {
+            /* fail-soft: falls back to the day count */
+          }
+        })();
+
+        // If a journey just completed, show the journey completion screen
+        if (payload.journey_completed && payload.completed_journey_id) {
+          setPhase('journey-complete');
+        } else {
+          setPhase('complete');
+        }
+
+        analyticsService.trackEvent('daily_session_completed', {
+          day: currentDay,
+          session_id: sessionId,
+          is_graduation: currentDay >= 14,
+          journey_completed: payload.journey_completed || false,
+        });
+        if (currentDay === 1) {
+          void trackPrimaryPathClientEvent('beta_primary_day1_completed', {
+            session_id: sessionId,
+          });
+        }
+        return;
+      }
+
+      throw new Error('Completion was not confirmed');
     } catch (err) {
       void reportPrimaryPathClientError('daily_complete', err, {
         current_day: currentDay,
         session_id: sessionId,
       });
-      console.error('Complete day error:', err);
+      setPracticeError('We couldn’t finish your practice. Your reflection is still here. Try again.');
     } finally {
       setIsSaving(false);
     }
@@ -630,14 +490,43 @@ export default function DailyGrowth() {
     return <PeterLoading isLoading />;
   }
 
+  if (phase === 'unavailable' || phase === 'paused') {
+    const paused = phase === 'paused';
+    const resumeTime = pauseUntil ? new Date(pauseUntil).toLocaleString() : null;
+    const canResume = paused && (!pauseUntil || Date.parse(pauseUntil) <= Date.now());
+    return (
+      <main className="emotion-page min-h-dvh bg-brand-linen px-4 pt-16 pb-28">
+        <section className="mx-auto max-w-lg space-y-4 rounded-3xl border border-brand-primary/10 bg-brand-parchment p-6">
+          <h1 className="font-serif text-2xl text-brand-espresso">
+            {paused ? 'Your reflection is paused' : weeklyLimitReached ? 'You’ve reached this week’s practice limit' : 'Practice couldn’t load'}
+          </h1>
+          {paused && <p className="text-sm text-brand-taupe">
+            {canResume ? 'Your reflection is saved here. You can finish when you’re ready.' : `Your reflection is saved here. You can finish${resumeTime ? ` after ${resumeTime}` : ' later'}.`}
+          </p>}
+          {practiceError && <p role="alert" className="text-sm text-brand-espresso">{practiceError}</p>}
+          {!weeklyLimitReached && (
+            <button
+              type="button"
+              disabled={isSaving}
+              className="w-full rounded-2xl bg-brand-primary py-3 text-sm font-bold text-white disabled:opacity-50"
+              onClick={() => canResume ? void handleCompleteDay() : setLoadAttempt(attempt => attempt + 1)}
+            >
+              {canResume ? 'Finish reflection' : paused ? 'Check again' : 'Try again'}
+            </button>
+          )}
+          <button type="button" className="block text-sm font-semibold text-brand-hover underline" onClick={() => router.push('/dashboard')}>
+            Back to Home
+          </button>
+        </section>
+      </main>
+    );
+  }
+
   // ─── Home screen ───────────────────────────────────────────────────────────
   // Shown once per session, before the user enters the morning exercise flow.
   // Only applies to the morning phase — evening/complete go straight through.
 
   const practiceCopy = getPracticeSupportCopy(practiceMode);
-
-  const DEFAULT_REFLECTION =
-    'I noticed I jumped to fix things instead of just listening. Next time I want to try staying with them first.';
 
   if (showHome && phase === 'morning') {
     const homeHeadline = journeyTitle
@@ -743,9 +632,9 @@ export default function DailyGrowth() {
             />
           )}
 
-          {(prevReflection || currentDay > 1) && (
+          {prevReflection && (
             <PreviousReflectionCard
-              quote={prevReflection || DEFAULT_REFLECTION}
+              quote={prevReflection}
               onViewJournal={() => router.push('/journal')}
             />
           )}
@@ -785,29 +674,13 @@ export default function DailyGrowth() {
             <div className="flex flex-col items-center gap-4">
               <PeterAvatar mood="morning" size={56} />
               <div className="w-full bg-brand-parchment rounded-3xl p-5 border border-brand-primary/10 shadow-sm">
-                {isGenerating ? (
-                  <div className="flex gap-2 items-center h-6">
-                    {[0, 1, 2].map(i => (
-                      <motion.div
-                        key={i}
-                        className="w-2 h-2 rounded-full bg-brand-primary/40"
-                        animate={{ opacity: [0.3, 1, 0.3] }}
-                        transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.2 }}
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <p
-                    className="font-serif italic leading-relaxed text-brand-espresso text-[15px]"
-                    style={{ whiteSpace: 'pre-wrap' }}
-                  >
-                    {morningStory}
-                  </p>
-                )}
+                <p className="font-serif italic leading-relaxed text-brand-espresso text-[15px] whitespace-pre-wrap">
+                  {morningStory}
+                </p>
               </div>
             </div>
 
-            {!isGenerating && morningAction && (
+            {morningAction && (
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -832,20 +705,20 @@ export default function DailyGrowth() {
               </p>
             </div>
 
-            {!isGenerating && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
+            {practiceError && <p role="alert" className="text-sm text-brand-espresso">{practiceError}</p>}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
+              <button
+                onClick={handleMorningRead}
+                disabled={isSaving}
+                className="w-full bg-brand-primary text-white font-bold py-4 rounded-2xl hover:bg-brand-hover transition-colors disabled:opacity-50 text-base"
               >
-                <button
-                  onClick={handleMorningRead}
-                  className="w-full bg-brand-primary text-white font-bold py-4 rounded-2xl hover:bg-brand-hover transition-colors text-base"
-                >
-                  I&apos;ll do this today
-                </button>
-              </motion.div>
-            )}
+                {isSaving ? 'Saving…' : 'I’ll do this today'}
+              </button>
+            </motion.div>
           </div>
         </motion.div>
       </div>
@@ -879,35 +752,7 @@ export default function DailyGrowth() {
               transition={{ type: 'spring', bounce: 0, duration: 0.6 }}
               className="h-full flex flex-col"
             >
-              {!actionVerified && justCommitted ? (
-                /* ── Send-off: go try it, come back later ── */
-                <div className="flex-1 overflow-y-auto">
-                  <div className="max-w-lg mx-auto px-4 py-8 space-y-6 text-center">
-                    <PeterAvatar mood="morning" size={64} />
-                    <div className="bg-brand-parchment rounded-2xl p-4 text-left border border-brand-primary/10">
-                      <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-1">Your step for today</p>
-                      <p className="text-sm text-brand-taupe leading-relaxed">{morningAction}</p>
-                    </div>
-                    <p className="font-serif italic text-brand-taupe text-[15px] leading-relaxed">
-                      Take it with you. Come back tonight and tell me what happened — even if it didn&apos;t go the way you hoped.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => router.push('/dashboard')}
-                      className="press w-full rounded-2xl bg-brand-primary py-4 text-sm font-bold text-white"
-                    >
-                      Back to Home
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setJustCommitted(false)}
-                      className="press text-sm font-semibold text-brand-text-secondary underline underline-offset-4"
-                    >
-                      I already tried it
-                    </button>
-                  </div>
-                </div>
-              ) : !actionVerified ? (
+              {!actionVerified ? (
                 /* ── Action verification state ── */
                 <div className="flex-1 overflow-y-auto">
                   <div className="max-w-lg mx-auto px-4 py-6 space-y-5">
@@ -997,6 +842,7 @@ export default function DailyGrowth() {
                     />
                   </div>
 
+                  {practiceError && <p role="alert" className="px-4 pt-3 text-sm text-brand-espresso">{practiceError}</p>}
                   {reflectionClosed ? (
                     <motion.div
                       initial={{ opacity: 0, y: 16 }}
@@ -1008,7 +854,7 @@ export default function DailyGrowth() {
                         Your reflection is complete.
                       </p>
                       <button
-                        onClick={handleCompleteDay}
+                        onClick={() => void handleCompleteDay()}
                         disabled={isSaving}
                         className="w-full bg-brand-primary text-white font-bold py-4 rounded-2xl hover:bg-brand-hover transition-colors disabled:opacity-50 text-base"
                       >
@@ -1023,7 +869,7 @@ export default function DailyGrowth() {
                       className="px-4 py-4 border-t border-brand-primary/10 bg-brand-linen"
                     >
                       <button
-                        onClick={handleCompleteDay}
+                        onClick={() => void handleCompleteDay()}
                         disabled={isSaving}
                         className="w-full bg-brand-primary text-white font-bold py-4 rounded-2xl hover:bg-brand-hover transition-colors disabled:opacity-50 text-base"
                       >
@@ -1049,12 +895,10 @@ export default function DailyGrowth() {
               <EveningCheckin
                 sessionId={sessionId ?? ''}
                 morningAction={morningAction}
-                journeyTitle={journeyTitle}
                 triggerMoment={triggerMoment || undefined}
-                onComplete={() => {
-                  fireElegantConfetti();
-                  router.push('/dashboard');
-                }}
+                isCompleting={isSaving}
+                completionError={practiceError}
+                onComplete={(reflection, reply) => void handleCompleteDay({ reflection, reply })}
               />
             </motion.div>
           )}

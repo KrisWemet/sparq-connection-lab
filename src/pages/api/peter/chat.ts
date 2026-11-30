@@ -24,9 +24,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { messages, systemOverride, eveningContext } = req.body as {
+  const { messages, eveningContext } = (req.body ?? {}) as {
     messages: PeterMessage[];
-    systemOverride?: string;
     eveningContext?: {
       day: number;
       morningAction: string;
@@ -36,18 +35,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     };
   };
 
-  if (!messages || !Array.isArray(messages)) {
-    return res.status(400).json({ error: 'messages array is required' });
+  if (!Array.isArray(messages) || messages.length === 0 || messages.some(message =>
+    !message || (message.role !== 'user' && message.role !== 'assistant') || typeof message.content !== 'string'
+  )) {
+    return res.status(400).json({ error: 'Valid chat messages are required' });
   }
 
   try {
     const latestUserMessage = [...messages].reverse().find(m => m.role === 'user')?.content || '';
 
-    // Run auth + crisis detection in parallel
-    const [authed, crisisDetection] = await Promise.all([
-      getAuthedContext(req),
-      detectCrisisIntent(latestUserMessage),
-    ]);
+    const authed = await getAuthedContext(req);
+    if (!authed) return res.status(401).json({ error: 'Unauthorized' });
+
+    const crisisDetection = await detectCrisisIntent(latestUserMessage);
 
     if (crisisDetection.triggered) {
       const countryCode = resolveCountryCode(req);
@@ -65,18 +65,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     // Check entitlements + usage cap
     let remainingDailyMessages: number | null = null;
-    if (authed) {
+    {
       const entitlements = await resolveEntitlements(authed.supabase, authed.userId);
       const cap = entitlements.coach_message_limit_per_day;
       if (cap != null) {
         const today = new Date().toISOString().slice(0, 10);
-        const { data: usageRow } = await authed.supabase
+        const { data: usageRow, error: usageError } = await authed.supabase
           .from('coach_usage_daily')
           .select('message_count')
           .eq('user_id', authed.userId)
           .eq('usage_date', today)
           .maybeSingle();
 
+        if (usageError) throw new Error('Could not check Peter message usage');
         const used = usageRow?.message_count || 0;
         remainingDailyMessages = Math.max(0, cap - used);
 
@@ -92,7 +93,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     // Build personalized system prompt (traits + memories in parallel)
-    let systemPrompt = systemOverride || PETER_SYSTEM_PROMPT;
+    let systemPrompt = PETER_SYSTEM_PROMPT;
 
     // North Star state (spec §4/§5) — resolved inside the personalization
     // block (single loadPrivacyState), consumed at the evening block and
@@ -100,7 +101,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     let ladderState: NorthStarState | null = null;
     let privacyCanStoreMemories = false;
 
-    if (authed && !systemOverride) {
+    {
       try {
         const privacy = await loadPrivacyState(authed.supabase, authed.userId);
         privacyCanStoreMemories = privacy.can_store_memories;
@@ -259,9 +260,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     // Constitution §6: suggest the smallest useful move for this reply.
     // Skipped on ladder nights (the ladder owns the turn), on the evening
-    // closing turn (no questions), and for custom system overrides.
+    // closing turn (no questions).
     const isClosingTurn = Boolean(eveningContext && eveningContext.turnNumber >= 3);
-    if (!systemOverride && !ladderState && !isClosingTurn) {
+    if (!ladderState && !isClosingTurn) {
       const decision = decideMode(latestUserMessage);
       if (decision.instruction) systemPrompt += decision.instruction;
 
@@ -314,7 +315,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // never stay open past it regardless of what the LLM emitted.
     let ladderActive = false;
     let preStripped = rawMessage;
-    if (ladderState && authed && eveningContext) {
+    if (ladderState && eveningContext) {
       const result = await processLadderTurn(
         authed.supabase, authed.userId, ladderState, rawMessage,
         latestUserMessage, privacyCanStoreMemories, eveningContext.turnNumber,
@@ -326,7 +327,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     // Return response immediately — do usage tracking in the background
     // (Vercel will keep the function alive briefly for fire-and-forget promises)
-    if (authed) {
+    {
       const today = new Date().toISOString().slice(0, 10);
       const updateUsage = async () => {
         try {

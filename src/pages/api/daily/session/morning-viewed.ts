@@ -35,6 +35,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     .update(updatePayload)
     .eq('id', body.session_id)
     .eq('user_id', ctx.userId)
+    .in('status', ['morning_ready', 'morning_viewed'])
     .select('*')
     .single();
 
