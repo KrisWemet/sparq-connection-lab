@@ -1,8 +1,8 @@
 # Relationship Model & Private/Shared Boundary
 
 **Constitution steps:** §14.7 · implements §7, §8, §12
-**Migration:** `supabase/migrations/20260930130000_relationship_model.sql`
-**Boundary check:** `supabase/tests/rls_boundaries.sql` (rolls itself back; last run 2026-09-30, all blocked as expected)
+**Migrations:** `supabase/migrations/20260930130000_relationship_model.sql`, `20261130100000_us_requires_mutual_link.sql`
+**Boundary check:** `supabase/tests/rls_boundaries.sql` (rolls itself back; unlink cases added 2026-11-30 and run on a local Postgres mock, all blocked as expected)
 
 Core question (§7): *what happens between these two people, and where does each person have agency?*
 
@@ -19,7 +19,8 @@ Core question (§7): *what happens between these two people, and where does each
 ## Rules (enforced in data access, not prompts — §12)
 
 1. **Nothing crosses from private to shared without an explicit action by its author.** The only way into `shared_items` is an insert where `author_id = auth.uid()`.
-2. **A couple space exists only for a mutual link.** `ensure_couple_space()` (SECURITY DEFINER, only acts on the caller's own link) checks that both profiles point at each other. Clients cannot insert spaces.
+2. **A couple space exists only for a mutual link.** `ensure_couple_space()` (SECURITY DEFINER, only acts on the caller's own link) checks that both profiles point at each other. Clients cannot insert spaces. Reads of `couple_spaces`, `shared_items` and `interaction_cycles`, new shares and cycle changes all go through `is_linked_couple_space()` (SECURITY DEFINER), which checks the same mutual link, so a former or one-sided partner can't reach the space even by id. (Un-sharing stays author-only; it also needs the read rule to find the row.)
+   - **After an unlink (Chris, 2026-11-30): hidden from both.** Neither person can read or add to "Us". The rows are kept, and if the same two people link again, the same space and everything in it come back. Each author still gets their own shared items in Download my data. A new partner gets a new, empty space.
 3. **Private knowledge may shape how Peter helps a user communicate; it never becomes something Peter says *for* them** (§8). Shared-space code paths use only `shared_items` and cycles.
 4. **Both perspectives survive.** Items are authored, never merged; Shared Peter facilitates, it doesn't decide whose account is true.
 
