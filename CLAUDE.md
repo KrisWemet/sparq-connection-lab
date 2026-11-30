@@ -89,16 +89,17 @@ Full character spec, SVG anatomy, poses, voice rules, and copy library: see `spa
 
 ## The Daily Loop
 
-The Daily Loop is the spine of the product — not a feature. It is the daily form of the constitution's Transformation Engine (§1A): learn something, take it into real life, reflect on what happened. Every session completes in 5 minutes.
+The Daily Loop is the spine of the product — not a feature. It is the daily form of the constitution's Transformation Engine (§1A): learn something, take it into real life, reflect on what happened. It lives at `/daily-growth` (`src/pages/daily-growth.tsx`) and stays short — the morning page is pitched as 5 minutes.
 
-**Before the loop begins — emotional check-in:**
-Peter always checks in before any content. "Is there anything you'd like to share before we begin? I'm here to listen." If the user shares something difficult, Peter responds as an interactive journal — empathizing, asking gentle self-reflection questions, and suggesting somatic work before modified daily content begins. Emotional state comes first. Content is always second.
+**What the app runs today:**
+1. **Home card** — Peter's nudge for the day and, from Day 2, the previous day's reflection as a quote (shown, not a step). "Start Morning Story" opens the morning.
+2. **Morning story** — a short story carrying the day's idea. With an active journey it is that journey's day content; otherwise Peter writes it. Both happen in `POST /api/daily/session/start` (`/api/peter/morning` is only a fallback when that call fails).
+3. **Today's Practice** — one small step to try in real life. **"I'll do this today"** commits to it (`/api/daily/session/morning-viewed`, status `morning_viewed`). The day counts toward practice days here (`supabase/migrations/20261003160000_practice_days_count_real_steps.sql`).
+4. **Evening** — the user comes back to say what happened, one of two ways:
+   - **Reflection chat** (`/daily-growth`): hold to mark the step done, then a short chat with Peter ("Finish" appears after 2 turns, the chat closes after 3; North Star ladder nights run longer), then **"Finish Day N"** (`POST /api/daily/session/complete`).
+   - **Light check-in** (`/daily-growth?mode=evening-checkin`, the dashboard's main button once the morning is done): `EveningCheckin` asks whether they tried the step, takes one written reflection, and Peter replies (`/api/daily/session/evening-checkin`).
 
-**Session structure:**
-1. **Yesterday's Reflection** (30 sec)
-2. **Today's Learn** (2 min) — story or psycho-educational content from the day's modality
-3. **Today's Implement** (2 min) — micro-action to practice in real life
-4. **Set Intention** (30 sec)
+**Emotional state first — not built yet in the daily practice.** Constitution §6B calls for a check-in before content ("Is there anything you'd like to share before we begin? I'm here to listen."): when the user arrives struggling, comfort comes before content and challenge waits. `/daily-growth` has no check-in before the morning story. In the daily practice, emotional state is handled only in the evening reflection chat (not the light check-in), where Peter's mode picker (`src/lib/server/conversation-mode.ts`) switches to Stabilize (comfort, no growth step) when the user sounds depleted. Building the check-in before content needs Chris's OK.
 
 Each partner answers independently, and answers stay private. A partner sees an answer only when its author taps **"Share with partner"** — nothing is shared automatically, and whether someone completed a day is visible to their partner only if they opt in (Chris, 2026-10-02; constitution §8). The loop closes with acknowledgment (streak, completion state).
 

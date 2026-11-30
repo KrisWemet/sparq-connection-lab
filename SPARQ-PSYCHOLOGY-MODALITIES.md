@@ -569,18 +569,20 @@ Content adapts based on relationship stage:
 
 ## 7. Daily Loop Integration
 
-### Daily Session Structure (5 minutes)
+### Daily Session Structure
 
-**Morning Session**:
-1. **Yesterday's Reflection** (30 sec) — Quick check on yesterday's micro-action
-2. **Today's Learn** (2 min) — Discovery question or psycho-educational content. Draws from the day's selected modality.
-3. **Today's Implement** (2 min) — Micro-action or exercise to practice throughout the day
-4. **Set Intention** (30 sec) — Brief commitment to today's practice
+What `/daily-growth` runs today (full detail: `CLAUDE.md` → The Daily Loop):
 
-**Optional Evening Reflection** (for advanced users):
-- How did the micro-action go?
-- What did you notice?
-- Brief gratitude moment
+**Morning** (pitched as 5 minutes):
+1. **Home card** — Peter's nudge; from Day 2, the previous day's reflection as a quote (shown, not a step)
+2. **Morning story** — a short story carrying the day's idea (the journey's day content, or written by Peter)
+3. **Today's Practice** — one small step to try in real life; **"I'll do this today"** commits to it
+
+**Evening** — what happened, one of two ways:
+- **Reflection chat** with Peter (2–3 turns), then "Finish Day N"
+- **Light check-in** — did you try it? One written reflection, then Peter's reply
+
+There is no emotional check-in before the morning story yet (constitution §6B asks for one; building it needs Chris's OK).
 
 ### Modality Rotation Strategy
 - Days 1-3: Positive Psychology (warm, approachable, non-threatening entry)
