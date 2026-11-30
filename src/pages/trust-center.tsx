@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
 import { supabase } from '@/lib/supabase';
 import { buildAuthedHeaders } from '@/lib/api-auth';
-import { deriveMemoryWindow } from '@/lib/server/privacy';
 
 type MemoryMode = 'off' | 'rolling_90_days' | 'indefinite';
 type RelationshipMode = 'solo' | 'partnered';
@@ -37,6 +36,7 @@ export default function TrustCenterPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState('');
   const [consent, setConsent] = useState<ConsentState>({ has_consented: false, consent_given_at: null });
 
   useEffect(() => {
@@ -104,10 +104,10 @@ export default function TrustCenterPage() {
   }, [user, authLoading]);
 
   const save = async () => {
-    if (!user) return;
+    if (!user || isSaving) return;
     setIsSaving(true);
     setSaved(false);
-    let savedViaApi = false;
+    setSaveError('');
 
     try {
       const headers = await buildAuthedHeaders({ 'Content-Type': 'application/json' });
@@ -116,37 +116,15 @@ export default function TrustCenterPage() {
         headers,
         body: JSON.stringify(prefs),
       });
-      savedViaApi = response.ok;
-      if (response.ok) {
-        const payload = await response.json();
-        if (payload?.consent) {
-          setConsent({
-            has_consented: payload.consent.has_consented ?? false,
-            consent_given_at: payload.consent.consent_given_at ?? null,
-          });
-        }
-      }
+      if (!response.ok) throw new Error('Privacy preferences could not be saved');
+
+      setSaved(true);
+      setTimeout(() => setSaved(false), 1800);
     } catch {
-      savedViaApi = false;
+      setSaveError('We couldn’t confirm your privacy changes. Try saving again.');
+    } finally {
+      setIsSaving(false);
     }
-
-    if (!savedViaApi) {
-      await supabase
-        .from('user_preferences')
-        .upsert(
-          {
-            user_id: user.id,
-            ...prefs,
-            memory_window: deriveMemoryWindow({ ai_memory_mode: prefs.ai_memory_mode }),
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: 'user_id' }
-        );
-    }
-
-    setIsSaving(false);
-    setSaved(true);
-    setTimeout(() => setSaved(false), 1800);
   };
 
   if (authLoading || isLoading) {
@@ -176,6 +154,12 @@ export default function TrustCenterPage() {
             {isSaving ? 'Saving...' : 'Save'}
           </button>
         </div>
+        {(saved || saveError) && (
+          <div className="mx-auto max-w-3xl px-4 pb-3">
+            {saved && <p role="status" className="text-sm text-success-emphasis">Saved.</p>}
+            {saveError && <p role="alert" className="text-sm text-brand-espresso">{saveError}</p>}
+          </div>
+        )}
       </header>
 
       <main className="mx-auto max-w-3xl px-4 py-6 space-y-4">
@@ -291,7 +275,6 @@ export default function TrustCenterPage() {
 
         <ScienceSection />
 
-        {saved && <p className="text-sm text-success-emphasis">Saved.</p>}
       </main>
     </div>
   );
