@@ -168,7 +168,7 @@ export default function RelationshipRenewalJourney() {
           description: "Choosing your partner again, not out of obligation, but from the deepest place of knowing",
           icon: <Heart className="w-5 h-5 text-rose-500" />,
           color: "rose",
-     example: "Saying (in your own words, in your own time) 'I've seen all of you now. The beautiful parts and the hard parts. And I choose you. Not the you from 10 years ago. The you right now, right here.' This is the most powerful sentence in a long-term relationship.",
+          example: "Saying (in your own words, in your own time) 'I've seen all of you now. The beautiful parts and the hard parts. And I choose you. Not the you from 10 years ago. The you right now, right here.' This is the most powerful sentence in a long-term relationship.",
           story: "On an ordinary Tuesday, Ben said to Rosa, \"I've seen all of you now. The beautiful parts and the hard parts. And I choose you. Not the you from ten years ago. You, right now.\" Rosa didn't say anything. She didn't need to.",
         },
         {

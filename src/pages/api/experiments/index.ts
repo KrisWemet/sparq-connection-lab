@@ -274,7 +274,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       );
     } else if (gotInTheWay && gotInTheWay !== 'not_important_now') {
       await storeLearningMemory(
-        `They planned "${data.intention.slice(0, 160)}" but it didn't happen yet — ${GOT_IN_THE_WAY_LABELS[gotInTheWay].toLowerCase()}. That's information, not failure.`,
+        `They planned "${data.intention.slice(0, 160)}" but it didn't happen yet (${GOT_IN_THE_WAY_LABELS[gotInTheWay].toLowerCase()}). That's information, not failure.`,
         0.4,
       );
     }

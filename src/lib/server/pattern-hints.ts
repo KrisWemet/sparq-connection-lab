@@ -59,10 +59,10 @@ export const MORNING_HINTS: Record<PatternKey, Partial<Record<string, string>>> 
     feels_steady: 'Match a steady, confident tone. Show closeness as a calm, normal daily practice.',
   },
   repair_style: {
-    reaches_out_first: 'Show a small brave reaching gesture — a soft return after something minor went sideways.',
+    reaches_out_first: 'Show a small brave reaching gesture: a soft return after something minor went sideways.',
     needs_space_first: 'Let the action include a beat of breath or a small pause before reconnecting.',
     uses_humor: 'Let the action carry warmth or a small playful note that softens an edge.',
-    wants_direct_talk: 'Show a clear, kind, plain-spoken moment — saying the real thing simply.',
+    wants_direct_talk: 'Show a clear, kind, plain-spoken moment: saying the real thing simply.',
   },
   reassurance_need: {
     frequent_check_ins: 'Let the action be a small intentional check-in or a clear word of presence.',
@@ -71,32 +71,32 @@ export const MORNING_HINTS: Record<PatternKey, Partial<Record<string, string>>> 
     figures_it_out: 'Frame the action as something they do quietly for themselves first, then share if they want.',
   },
   space_preference: {
-    process_together: 'Let the action be something done side by side — not parallel, but together.',
+    process_together: 'Let the action be something done side by side, not parallel, but together.',
     process_alone_first: 'Let the action include a small private moment of noticing before any sharing.',
-    moves_between_both: 'Make the action flexible — could be solo or shared depending on the day\'s feel.',
+    moves_between_both: 'Make the action flexible: could be solo or shared depending on the day\'s feel.',
   },
   stress_communication: {
-    goes_quiet: 'Show calm pacing. A shared silence or a gentle presence — no pressure to fill the air.',
-    talks_it_through: 'Let the action invite a short, warm exchange — voicing one specific real thing.',
+    goes_quiet: 'Show calm pacing. A shared silence or a gentle presence, no pressure to fill the air.',
+    talks_it_through: 'Let the action invite a short, warm exchange: voicing one specific real thing.',
     gets_louder: 'Model a soft start. Show one moment of calm landing before anything bigger.',
-    needs_to_move_first: 'Let the action involve gentle movement together — a short walk, putting something away side by side.',
+    needs_to_move_first: 'Let the action involve gentle movement together: a short walk, putting something away side by side.',
   },
   interpretation_bias: {
     assumes_the_best: 'Reinforce their generosity. Show a small honest moment that meets them where they already lean.',
-    looks_for_patterns: 'Show a single specific kind move. Stay concrete — one moment, not a theme.',
+    looks_for_patterns: 'Show a single specific kind move. Stay concrete, one moment, not a theme.',
     takes_it_personally: 'Keep the tone extra warm. Show care that doesn\'t need to be earned.',
-    asks_directly: 'Show a clear, plain-spoken moment — asking the simple, real question.',
+    asks_directly: 'Show a clear, plain-spoken moment: asking the simple, real question.',
   },
   vulnerability_pace: {
     opens_up_early: 'Honor the openness. Show a small steady response that meets it without rushing past.',
     opens_slowly: 'Keep the action small and unhurried. One quiet shared moment is plenty.',
-    needs_full_safety: 'Lead with safety. Show the small predictable kind thing — consistency before softening.',
+    needs_full_safety: 'Lead with safety. Show the small predictable kind thing: consistency before softening.',
     struggles_to_open: 'Make the action almost wordless. A small kind gesture instead of a feelings conversation.',
   },
   worth_pattern: {
     tied_to_being_needed: 'Show care that arrives without being asked for, and worth that doesn\'t depend on having a job to do.',
-    tied_to_being_chosen: 'Show one small daily choosing — picking the partner on purpose in a simple way.',
-    tied_to_achieving: 'Make the action about presence over performance — being there beats getting it perfect.',
+    tied_to_being_chosen: 'Show one small daily choosing: picking the partner on purpose in a simple way.',
+    tied_to_achieving: 'Make the action about presence over performance: being there beats getting it perfect.',
     relatively_stable: 'Match a brighter, confident tone. Keep the action simple and grounded.',
   },
 };
@@ -107,10 +107,10 @@ export const MORNING_HINTS: Record<PatternKey, Partial<Record<string, string>>> 
  */
 export const CHAT_TONE_VARIANTS: Record<PatternKey, Partial<Record<string, string>>> = {
   attachment_style: {
-    reaches_out: 'Open warmly and quickly. They steady themselves through closeness — let them feel you\'re right here before exploring anything harder.',
+    reaches_out: 'Open warmly and quickly. They steady themselves through closeness: let them feel you\'re right here before exploring anything harder.',
     steps_back: 'Give them room. One soft invitation, then wait. Don\'t crowd the space they need to find themselves.',
     feels_torn: 'Move slowly and hold both sides. Acknowledge the pull toward closeness and the pull toward space before suggesting anything.',
-    feels_steady: 'Match their grounded tone. Stay calm and curious — they don\'t need over-softening.',
+    feels_steady: 'Match their grounded tone. Stay calm and curious. They don\'t need over-softening.',
   },
   repair_style: {
     reaches_out_first: 'Honor the reaching. Affirm that it takes something to be the one who comes back first.',
@@ -120,9 +120,9 @@ export const CHAT_TONE_VARIANTS: Record<PatternKey, Partial<Record<string, strin
   },
   reassurance_need: {
     frequent_check_ins: 'Open warmer than usual. Let them feel you\'re here before any reflection or question.',
-    words_matter_most: 'Speak the care clearly. Don\'t make them read between the lines — say the warm thing plainly.',
+    words_matter_most: 'Speak the care clearly. Don\'t make them read between the lines: say the warm thing plainly.',
     actions_over_words: 'Keep talk light. Lean toward one concrete thing they can do or notice in real life.',
-    figures_it_out: 'Trust them to find their own thread. Hold space without filling it — don\'t over-reassure.',
+    figures_it_out: 'Trust them to find their own thread. Hold space without filling it: don\'t over-reassure.',
   },
   space_preference: {
     process_together: 'Invite shared reflection. They land best when working it through with someone beside them.',
@@ -131,27 +131,27 @@ export const CHAT_TONE_VARIANTS: Record<PatternKey, Partial<Record<string, strin
   },
   stress_communication: {
     goes_quiet: 'Be patient. Short, warm prompts. Don\'t fill the quiet with more questions.',
-    talks_it_through: 'Make room for them to think out loud. Reflect back what you hear — don\'t redirect.',
+    talks_it_through: 'Make room for them to think out loud. Reflect back what you hear: don\'t redirect.',
     gets_louder: 'Hold steady. Acknowledge the size of the feeling without matching or amplifying it.',
     needs_to_move_first: 'Suggest something physical or doable as a first step. Words come easier after movement.',
   },
   interpretation_bias: {
     assumes_the_best: 'Honor their generosity. Gently invite curiosity about what else might be true without scolding the openness.',
-    looks_for_patterns: 'Be specific and concrete. One moment at a time — not themes or abstractions.',
+    looks_for_patterns: 'Be specific and concrete. One moment at a time, not themes or abstractions.',
     takes_it_personally: 'Lead with care. Help separate this moment from any bigger story about who they are.',
-    asks_directly: 'Match their directness. Be specific and clear — they appreciate plain language.',
+    asks_directly: 'Match their directness. Be specific and clear. They appreciate plain language.',
   },
   vulnerability_pace: {
     opens_up_early: 'Hold the depth gently. Reflect back warmly before moving on.',
     opens_slowly: 'Let them set the pace. Small openings, no pressure to go deeper than they offered.',
     needs_full_safety: 'Lead with safety. Name what\'s already steady before inviting anything tender.',
-    struggles_to_open: 'Use gentle, low-stakes prompts. Honor partial answers — a fragment is real progress.',
+    struggles_to_open: 'Use gentle, low-stakes prompts. Honor partial answers: a fragment is real progress.',
   },
   worth_pattern: {
     tied_to_being_needed: 'Affirm them as a person, not only as a giver. Notice what they bring beyond what they do.',
-    tied_to_being_chosen: 'Affirm the small daily choosing — showing up on purpose — over big declarations.',
+    tied_to_being_chosen: 'Affirm the small daily choosing, showing up on purpose, over big declarations.',
     tied_to_achieving: 'Celebrate presence and effort, not just outcome. Worth doesn\'t need a performance to be real.',
-    relatively_stable: 'Match their steadiness. No need to over-affirm — keep it real and warm.',
+    relatively_stable: 'Match their steadiness. No need to over-affirm: keep it real and warm.',
   },
 };
 
@@ -162,9 +162,9 @@ export const CHAT_TONE_VARIANTS: Record<PatternKey, Partial<Record<string, strin
  */
 export const INSIGHT_SKELETONS: Record<PatternKey, Partial<Record<string, string>>> = {
   attachment_style: {
-    reaches_out: "I've noticed you tend to lean toward your partner when things feel uncertain — like closeness helps you find your footing",
-    steps_back: "I've noticed you tend to pull back a little when things feel unsettled — like you need a moment to find yourself before coming back",
-    feels_torn: "I've noticed you tend to feel pulled in two directions sometimes — wanting closeness and wanting space at the same time",
+    reaches_out: "I've noticed you tend to lean toward your partner when things feel uncertain, like closeness helps you find your footing",
+    steps_back: "I've noticed you tend to pull back a little when things feel unsettled, like you need a moment to find yourself before coming back",
+    feels_torn: "I've noticed you tend to feel pulled in two directions sometimes: wanting closeness and wanting space at the same time",
     feels_steady: "I've noticed you tend to stay pretty grounded when things between you and your partner shift",
   },
   repair_style: {
@@ -185,10 +185,10 @@ export const INSIGHT_SKELETONS: Record<PatternKey, Partial<Record<string, string
     moves_between_both: "I've noticed you tend to move between wanting space and wanting closeness depending on how the day is going",
   },
   stress_communication: {
-    goes_quiet: "I've noticed you tend to get quieter when things feel heavy — like you're sorting it out inside first",
-    talks_it_through: "I've noticed you tend to talk things out when stress shows up — saying it out loud is how it lands",
+    goes_quiet: "I've noticed you tend to get quieter when things feel heavy, like you're sorting it out inside first",
+    talks_it_through: "I've noticed you tend to talk things out when stress shows up: saying it out loud is how it lands",
     gets_louder: "I've noticed you tend to feel things big in the moment, with the feeling right there in your voice",
-    needs_to_move_first: "I've noticed you tend to need to move your body — a walk, the dishes — before the right words come",
+    needs_to_move_first: "I've noticed you tend to need to move your body (a walk, the dishes) before the right words come",
   },
   interpretation_bias: {
     assumes_the_best: "I've noticed you tend to give your partner the benefit of the doubt when something feels off",

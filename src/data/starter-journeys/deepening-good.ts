@@ -23,7 +23,7 @@ export const deepeningGood: StarterJourney = {
           'Jordan does things like that all the time. Moves her shoes out of the rain. Charges her phone when she forgets. ' +
           'Turns the porch light on when she\'s coming home late.\n\n' +
           'None of it was ever announced. None of it asked for a thank you.\n\n' +
-     'She\'d been so focused on the big stuff (the vacation they couldn\'t afford, the argument about the in-laws) that she\'d stopped seeing the small stuff. ' +
+          'She\'d been so focused on the big stuff (the vacation they couldn\'t afford, the argument about the in-laws) that she\'d stopped seeing the small stuff. ' +
           'And the small stuff? That was the relationship. That was the whole thing, happening quietly every single day.',
         keyInsight:
           'The good stuff doesn\'t shout. It hums in the background, and the moment you start listening for it, you hear it everywhere.',
@@ -74,7 +74,7 @@ export const deepeningGood: StarterJourney = {
         story:
           'Priya was reading on the couch when Eli said, "Wow, look at that sunset."\n\n' +
           'She almost didn\'t look up. She was mid-paragraph. The book was good. ' +
-     'But something (maybe the way his voice sounded, a little soft, a little hopeful) made her glance toward the window.\n\n' +
+          'But something (maybe the way his voice sounded, a little soft, a little hopeful) made her glance toward the window.\n\n' +
           'It was a nice sunset. Not the best she\'d ever seen. But Eli was smiling at it like a kid.\n\n' +
           '"It really is beautiful," she said. And she meant it, not about the sunset, but about this. ' +
           'Him wanting to share a small, ordinary moment. Her choosing to be in it.\n\n' +

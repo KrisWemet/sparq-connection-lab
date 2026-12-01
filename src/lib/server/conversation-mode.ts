@@ -105,7 +105,7 @@ export function classifyMoment(message: string): MomentSignal {
 const INSTRUCTIONS: Record<Exclude<MomentSignal, 'none'>, { mode: ConversationMode; line: string }> = {
   declines_help: {
     mode: 'listen',
-    line: 'They turned down crisis help but are still talking to you. Stay with them warmly and keep talking. Also, gently and without lecturing, keep real help within reach in one short line (the help link stays right here, and they deserve real support too). Never promise not to mention help again, do not move to normal coaching, and do not say "I am not going anywhere" or claim you will always be there — say what is true: you are here right now, and real people can help too.',
+    line: 'They turned down crisis help but are still talking to you. Stay with them warmly and keep talking. Also, gently and without lecturing, keep real help within reach in one short line (the help link stays right here, and they deserve real support too). Never promise not to mention help again, do not move to normal coaching, and do not say "I am not going anywhere" or claim you will always be there: say what is true: you are here right now, and real people can help too.',
   },
   depleted: {
     mode: 'stabilize',
@@ -125,7 +125,7 @@ const INSTRUCTIONS: Record<Exclude<MomentSignal, 'none'>, { mode: ConversationMo
   },
   pushback: {
     mode: 'listen',
-    line: 'They pushed back on something you said. Thank them plainly, ask what you might be misunderstanding (or follow the correction they gave), and reflect their version in their words. Drop your earlier idea completely — do not rephrase it, hint at it, or bring it back later.',
+    line: 'They pushed back on something you said. Thank them plainly, ask what you might be misunderstanding (or follow the correction they gave), and reflect their version in their words. Drop your earlier idea completely: do not rephrase it, hint at it, or bring it back later.',
   },
   self_discovery: {
     mode: 'listen',
@@ -133,15 +133,15 @@ const INSTRUCTIONS: Record<Exclude<MomentSignal, 'none'>, { mode: ConversationMo
   },
   intention: {
     mode: 'act',
-    line: 'They chose something to try. Help them make it small and specific (when, and what exactly), in their words. If it would help, ask once what makes it worth trying for them — never as a condition. Do not add a second task. End by sending them off to try it.',
+    line: 'They chose something to try. Help them make it small and specific (when, and what exactly), in their words. If it would help, ask once what makes it worth trying for them, never as a condition. Do not add a second task. End by sending them off to try it.',
   },
   asks_for_help: {
     mode: 'act',
-    line: 'They asked for help. If they ask what you think they should do, give your honest view in one or two sentences and what it rests on, say what you cannot know, and leave the choice with them — do not dodge the question. Otherwise offer at most two small, concrete ideas (or ask what they have already thought of) and let them choose. If they pick one, it is theirs — help them start, and do not make them explain why first. Keep the choice theirs.',
+    line: 'They asked for help. If they ask what you think they should do, give your honest view in one or two sentences and what it rests on, say what you cannot know, and leave the choice with them. Do not dodge the question. Otherwise offer at most two small, concrete ideas (or ask what they have already thought of) and let them choose. If they pick one, it is theirs: help them start, and do not make them explain why first. Keep the choice theirs.',
   },
   heavy_feeling: {
     mode: 'listen',
-    line: 'They are carrying something heavy. Comfort first. Reflect the feeling in plain words. No advice, no reframing, no lesson, challenge or task — this is not the moment to push growth. If they seem flooded, help them slow down (a slow breath, feet on the floor). At most one gentle question; calming down can be the whole goal.',
+    line: 'They are carrying something heavy. Comfort first. Reflect the feeling in plain words. No advice, no reframing, no lesson, challenge or task. This is not the moment to push growth. If they seem flooded, help them slow down (a slow breath, feet on the floor). At most one gentle question; calming down can be the whole goal.',
   },
   absolute_about_partner: {
     mode: 'challenge',

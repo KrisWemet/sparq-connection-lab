@@ -24,13 +24,13 @@ function describeMoment(m: SurfaceMoment): string {
     case 'pattern_shift':
       return `Their way of handling things has shifted: where they used to lean toward "${(m.evidence.before_value || '').replace(/_/g, ' ')}", lately they've been showing "${(m.evidence.after_value || '').replace(/_/g, ' ')}", and it has held for weeks.`;
     case 'practice_consistency':
-      return `They have practiced ${m.evidence.stats?.attempted_this_week ?? 5} times this week — far more consistently than the weeks before.`;
+      return `They have practiced ${m.evidence.stats?.attempted_this_week ?? 5} times this week, far more consistently than the weeks before.`;
     case 'csi_delta':
       return `Their own check-in scores about the relationship have meaningfully risen since they started.`;
     case 'tone_trend':
       return `Their evening reflections have been landing in a warmer place lately than they did two weeks ago.`;
     case 'moment_pair':
-      return `A situation similar to one from weeks ago came up — and they handled it differently this time.`;
+      return `A situation similar to one from weeks ago came up, and they handled it differently this time.`;
     default:
       return '';
   }
@@ -110,7 +110,7 @@ export function buildGrowthMomentBlock(m: SurfaceMoment): string {
   if (m.evidence.before_quote) evidence.push(`Something they said back then: "${m.evidence.before_quote}"`);
   if (m.evidence.after_quote) evidence.push(`Something they said recently: "${m.evidence.after_quote}"`);
   const stance = m.tentative
-    ? `Phrase it tentatively — "it feels like something's shifting" — never as a settled fact.`
+    ? `Phrase it tentatively (like "it feels like something's shifting"), never as a settled fact.`
     : `Name it plainly and specifically, grounded in the evidence.`;
   return (
     `\n\nVERIFIED GROWTH OBSERVATION (you may use this at most once, only if the moment fits naturally):\n` +

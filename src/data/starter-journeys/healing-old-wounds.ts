@@ -306,7 +306,7 @@ export const healingOldWounds: StarterJourney = {
         keyInsight: 'You\'re the same person with more room inside, and that makes all the difference.',
       },
       action: {
-    prompt: "Tell someone (your partner, a friend, or yourself in the mirror) one thing you're proud of from this journey. Let yourself hear it said out loud.",
+        prompt: "Tell someone (your partner, a friend, or yourself in the mirror) one thing you're proud of from this journey. Let yourself hear it said out loud.",
       },
       reflection: {
         prompt: 'As you finish this journey, what do you want to carry forward? And what are you finally ready to set down?',

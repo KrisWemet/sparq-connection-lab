@@ -97,7 +97,7 @@ export const openingHeart: StarterJourney = {
       },
       action: {
         prompt:
-     'At one point today, when you notice a feeling (any feeling, even a small one), let yourself sit with it for ten seconds before moving on.',
+          'At one point today, when you notice a feeling (any feeling, even a small one), let yourself sit with it for ten seconds before moving on.',
       },
       reflection: {
         prompt:

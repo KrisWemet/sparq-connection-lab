@@ -55,7 +55,7 @@ export function buildDoNotRepushBlock(rows: RejectionRow[]): string {
   const lines = rows
     .filter(r => r.offered_text)
     .slice(0, 5)
-    .map(r => `- You offered: "${(r.offered_text ?? '').slice(0, 160)}"${r.user_response ? ` — they said: "${r.user_response.slice(0, 160)}"` : ''}`);
+    .map(r => `- You offered: "${(r.offered_text ?? '').slice(0, 160)}"${r.user_response ? `. They said: "${r.user_response.slice(0, 160)}"` : ''}`);
   if (lines.length === 0) return '';
   return `\n\nThings they told you don't fit (never offer these again, in any wording, unless they bring it up themselves):\n${lines.join('\n')}`;
 }

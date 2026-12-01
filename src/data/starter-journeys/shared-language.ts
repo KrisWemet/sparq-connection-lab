@@ -134,7 +134,7 @@ export const sharedLanguage: StarterJourney = {
           `They both went quiet. Tom went to the garage. Aisha stayed in the kitchen.\n\n` +
           `Twenty minutes later, Tom came back. He stood in the doorway. "I don't want to fight about dishes," he said. ` +
           `"I think I'm just tired and I took it out on you. I'm sorry."\n\n` +
-     `That moment (standing in the doorway, saying the true thing) was the hardest part. ` +
+          `That moment (standing in the doorway, saying the true thing) was the hardest part. ` +
           `Not because the words were complicated. Because it meant going back before the argument was resolved. ` +
           `It meant reaching out when part of him still felt justified in being upset.\n\n` +
           `Aisha could have held on to her frustration. But she saw what he was doing. ` +

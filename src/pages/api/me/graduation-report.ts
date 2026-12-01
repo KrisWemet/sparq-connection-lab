@@ -94,27 +94,27 @@ ${userName} just completed 14 days of their relationship growth journey. Based o
 Their 14 days of reflections:
 ${reflectionSummary || '(reflections not available)'}
 
-Things they have confirmed about themselves: ${traitSummary || 'none yet — rely only on their own words above'}
+Things they have confirmed about themselves: ${traitSummary || 'none yet. Rely only on their own words above'}
 
-Verified evidence for the reveal (use ONLY this — never invent):
+Verified evidence for the reveal (use ONLY this, never invent):
 ${beforeQuote ? `What they said when they started: "${beforeQuote}"` : '(no baseline quote on record)'}
 ${afterQuote ? `What they said recently: "${afterQuote}"` : '(no recent quote on record)'}
-${strongMoment ? `Verified change: ${strongMoment.kind.replace(/_/g, ' ')}` : 'Verified change: NONE — use the effort fallback.'}
+${strongMoment ? `Verified change: ${strongMoment.kind.replace(/_/g, ' ')}` : 'Verified change: NONE. Use the effort fallback.'}
 Days they showed up: ${daysShowedUp} of 14
 
 Generate JSON with exactly this shape:
 {
-  "what_i_learned": "<2-3 sentences: what you noticed across their reflections, tied to things they actually said, offered as your guess (e.g. 'Here's what I noticed — tell me if it fits'). Never state who they are.>",
+  "what_i_learned": "<2-3 sentences: what you noticed across their reflections, tied to things they actually said, offered as your guess (e.g. 'Here's what I noticed. Tell me if it fits'). Never state who they are.>",
   "biggest_growth": "<1-2 sentences: one change you saw in their own words or actions. If you are not sure, name their effort instead. End by asking what they make of it.>",
   "relationship_superpower": "<1 sentence: one strength you saw, pointing to a specific thing they did ('One strength I saw: ...'). No labels, no superlatives.>",
   "focus_next": "<1-2 sentences: an open question about what they might want to explore next, drawn from what they said matters to them. Their choice, not your assignment.>",
-  "reveal_narrative": "<2-3 sentences. ${strongMoment && beforeQuote ? 'A verified change happened — name it plainly using ONLY the evidence provided, then hand ownership back with a light question.' : `NO verified change is on record — honor effort with the real number: they showed up ${daysShowedUp} of 14 days. Never claim a change that is not in the evidence.`}>"
+  "reveal_narrative": "<2-3 sentences. ${strongMoment && beforeQuote ? 'A verified change happened: name it plainly using ONLY the evidence provided, then hand ownership back with a light question.' : `NO verified change is on record. Honor effort with the real number: they showed up ${daysShowedUp} of 14 days. Never claim a change that is not in the evidence.`}>"
 }
 
 Rules:
 - Use "I" (Peter speaking to them) and "you" language
-- Everything you say about them is a guess they can correct — they write what it means (constitution: discovery before direction)
-- Be specific to their actual reflections — not generic
+- Everything you say about them is a guess they can correct. They write what it means (constitution: discovery before direction)
+- Be specific to their actual reflections, not generic
 - No clinical terms
 - Return ONLY the JSON object`;
 

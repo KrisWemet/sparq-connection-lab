@@ -170,25 +170,25 @@ export function buildLadderPromptBlock(
     ? `At their graduation they told you their "becoming" line ("${row?.line ?? ''}") might be shifting. Tonight, gently ask what feels true now.`
     : row?.seed_text
       ? `When you first met, they said they wanted: "${row.seed_text}". Tonight, after warmly receiving their reflection, get genuinely curious: ask why that is important to them.`
-      : `Tonight, after warmly receiving their reflection, get genuinely curious about what they're really here for — ask what they're hoping changes, then ask why that is important to them.`;
+      : `Tonight, after warmly receiving their reflection, get genuinely curious about what they're really here for: ask what they're hoping changes, then ask why that is important to them.`;
 
   // Seven askings + distill + confirm (+ one adjustment) fit inside turn 10.
   const hardClose = turnNumber >= 11
     ? `\nThis conversation has gone long. Warmly wrap up NOW: thank them, no more questions, end with [[NORTH_STAR_DEFERRED]].`
     : '';
 
-  return `\n\nTONIGHT'S SPECIAL FOCUS (Day ${day} — values conversation, woven into the evening check-in):
+  return `\n\nTONIGHT'S SPECIAL FOCUS (Day ${day}: values conversation, woven into the evening check-in):
 ${opening}
 
-How to ladder — the Seven Layers of Why (one layer per reply, seven layers in all):
-- Each reply: reflect a few of their own words back warmly, then ask ONE question: "Why is that important to you?" — always about the answer they just gave. Small variations are fine ("And why is that important to you?"), but keep the question.
-- Ask it seven times in total. Do not stop early just because an answer sounds emotional — the deepest layers are often the ones that matter most. If they have answered every layer so far, you have asked ${Math.min(Math.max(turnNumber - 1, 0), 7)} of 7 before this reply.
+How to ladder: the Seven Layers of Why (one layer per reply, seven layers in all):
+- Each reply: reflect a few of their own words back warmly, then ask ONE question: "Why is that important to you?" Always ask it about the answer they just gave. Small variations are fine ("And why is that important to you?"), but keep the question.
+- Ask it seven times in total. Do not stop early just because an answer sounds emotional. The deepest layers are often the ones that matter most. If they have answered every layer so far, you have asked ${Math.min(Math.max(turnNumber - 1, 0), 7)} of 7 before this reply.
 - It is an offer, never an interrogation. If they say "I don't know", "that's enough", or want to stop, stop asking right away and go to the distill step with what they have shared.
-- After the seventh answer (or when they stop): distill the deepest answer into one warm identity sentence in THEIR language — "So it sounds like you're becoming someone who ___." Ask "Did I get that right?" and end that message with the hidden line [[NORTH_STAR_PROPOSED: someone who ___]].
+- After the seventh answer (or when they stop): distill the deepest answer into one warm identity sentence in THEIR language, "So it sounds like you're becoming someone who ___." Ask "Did I get that right?" and end that message with the hidden line [[NORTH_STAR_PROPOSED: someone who ___]].
 - If they confirm (yes / that's it / exactly): respond warmly, bridge into one short normal reflection question about their day, and end the message with [[NORTH_STAR_CONFIRMED]].
 - If they adjust your wording: re-distill ONCE using their adjustment, end with a new [[NORTH_STAR_PROPOSED: ...]].
-- If they deflect twice in a row (change the subject, joke it away, or say they'd rather not): let it go completely with warmth ("That's okay — it'll come when it comes"), continue as a normal evening reflection, and end that message with [[NORTH_STAR_DEFERRED]].
-- The hidden [[...]] lines are for the system, not the user — always place them at the very end of the message.${hardClose}`;
+- If they deflect twice in a row (change the subject, joke it away, or say they'd rather not): let it go completely with warmth ("That's okay: it'll come when it comes"), continue as a normal evening reflection, and end that message with [[NORTH_STAR_DEFERRED]].
+- The hidden [[...]] lines are for the system, not the user. Always place them at the very end of the message.${hardClose}`;
 }
 
 export interface LadderTurnResult {

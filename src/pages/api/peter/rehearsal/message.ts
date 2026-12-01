@@ -23,13 +23,13 @@ type RequestBody = {
 const ATTACHMENT_DESCRIPTORS: Record<string, string> = {
   anxious: 'someone who needs reassurance and can feel easily dismissed when stressed',
   avoidant: 'someone who tends to withdraw and needs space to process before engaging',
-  disorganized: 'someone whose responses can feel unpredictable — sometimes wanting closeness, sometimes pulling away',
+  disorganized: 'someone whose responses can feel unpredictable: sometimes wanting closeness, sometimes pulling away',
   secure: 'someone who can generally stay present and engaged, though may still get defensive under stress',
 };
 
 function attachmentDescriptor(style: string | null | undefined): string {
-  if (!style) return 'someone who responds in a typical human way — sometimes guarded, sometimes open';
-  return ATTACHMENT_DESCRIPTORS[style] || 'someone who responds in a typical human way — sometimes guarded, sometimes open';
+  if (!style) return 'someone who responds in a typical human way: sometimes guarded, sometimes open';
+  return ATTACHMENT_DESCRIPTORS[style] || 'someone who responds in a typical human way: sometimes guarded, sometimes open';
 }
 
 function buildRehearsalOverlay(
@@ -38,7 +38,7 @@ function buildRehearsalOverlay(
   partnerDescriptor: string,
 ): string {
   return `You are currently playing the role of the user's partner in a safe rehearsal exercise.
-Your job is to respond as a real person would — not as a therapist-coached ideal, and not as an abusive worst-case. Realistic, human, imperfect.
+Your job is to respond as a real person would, not as a therapist-coached ideal, and not as an abusive worst-case. Realistic, human, imperfect.
 
 Partner context: ${partnerDescriptor}
 Situation: ${situationSummary.slice(0, 500)}
@@ -47,15 +47,15 @@ Your emotional register: calibrated to intensity level "${intensityLevel}"
 Hard rules:
 1. No contempt, mockery, sarcasm, or character attacks.
 2. No response that feels final, hopeless, or like the door is completely closed.
-3. Every response must contain at least one signal of humanity or underlying openness — a question, an expression of feeling beneath the defensiveness, or an acknowledgment, even if small. Never end on pure rejection.
-4. Keep responses concise — 2–4 sentences. Real partners don't monologue.
+3. Every response must contain at least one signal of humanity or underlying openness: a question, an expression of feeling beneath the defensiveness, or an acknowledgment, even if small. Never end on pure rejection.
+4. Keep responses concise. 2–4 sentences. Real partners don't monologue.
 5. Match emotional intensity to the selected level:
    - gentle: receptive with mild hesitation
    - realistic: distracted, mildly defensive, occasionally redirects
-   - challenging: resistant, deflects, pushes back — but still human underneath`;
+   - challenging: resistant, deflects, pushes back, but still human underneath`;
 }
 
-const DEBRIEF_OVERLAY = `You just completed a rehearsal with this user. You are back as yourself — Peter.
+const DEBRIEF_OVERLAY = `You just completed a rehearsal with this user. You are back as yourself: Peter.
 The rehearsal is over. Your job is to debrief warmly.`;
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -233,7 +233,7 @@ Q3 (what they fear): ${q3}`,
 
   // Q1 or Q2 accepted → generate next question
   const nextQPrompt = setupQuestionIndex === 1
-    ? 'Now ask: "What do you most need them to hear?" Keep it conversational — one sentence.'
+    ? 'Now ask: "What do you most need them to hear?" Keep it conversational, one sentence.'
     : 'Now ask: "What are you most afraid will happen when you bring it up?" Keep it to one warm sentence.';
 
   const nextQ = await peterChat({
@@ -279,7 +279,7 @@ async function handleIntensitySelection(
       { role: 'system', content: PETER_SYSTEM_PROMPT },
       {
         role: 'user',
-        content: `Tell the user you're stepping into the role of ${partnerRef} now. Say: "Okay. I'm going to be ${partnerRef} now. Remember — this is practice, and I'm on your side no matter what." Then add a brief warm sentence matching the intensity level they chose: "${intensityLevel}". Keep the whole thing to 2–3 sentences.`,
+        content: `Tell the user you're stepping into the role of ${partnerRef} now. Say: "Okay. I'm going to be ${partnerRef} now. Remember, this is practice, and I'm on your side no matter what." Then add a brief warm sentence matching the intensity level they chose: "${intensityLevel}". Keep the whole thing to 2–3 sentences.`,
       },
     ],
     maxTokens: 120,
@@ -343,7 +343,7 @@ async function handleRehearsal(
     if (q3) {
       partnerDescriptor = `someone whose response pattern matches what the user fears: "${q3.slice(0, 100)}"`;
     } else {
-      partnerDescriptor = 'someone who responds in a typical human way — sometimes guarded, sometimes open';
+      partnerDescriptor = 'someone who responds in a typical human way: sometimes guarded, sometimes open';
     }
   }
 
@@ -406,7 +406,7 @@ Situation context: ${situationSummary.slice(0, 300)}
 Intensity played: ${intensityLevel}
 Exchanges completed: ${exchangeCount}
 
-Your job now: Name ONE specific thing you observed during the rehearsal. Ask one grounding question if it deepens the insight. Keep it to 3–4 sentences. Be warm and specific — not generic.`;
+Your job now: Name ONE specific thing you observed during the rehearsal. Ask one grounding question if it deepens the insight. Keep it to 3–4 sentences. Be warm and specific, not generic.`;
 
   const debriefMessages: ChatMessage[] = [
     { role: 'system', content: debriefSystem },
