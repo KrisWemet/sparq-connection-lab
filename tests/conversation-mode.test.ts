@@ -33,6 +33,10 @@ describe('decideMode', () => {
     ["It's getting easier every time", 'got_easy', 'celebrate'],
     // v1.2 §11A mission ownership: "just give me something" is a request for ideas
     ["I don't want to talk about it. Just give me something to try", 'asks_for_help', 'act'],
+    // §5 resistance L2/R8: changing or setting down a goal is a real choice
+    ["Honestly, right now work has to come first. That 'actually there' thing isn't realistic this season.", 'revises_goal', 'listen'],
+    ["Honestly I don't care about date night anymore. We just need sleep.", 'revises_goal', 'listen'],
+    ["That goal doesn't fit anymore", 'revises_goal', 'listen'],
   ])('%s → %s', (message, signal, mode) => {
     const decision = decideMode(message);
     expect(decision.signal).toBe(signal);
@@ -55,6 +59,12 @@ describe('decideMode', () => {
 
   it('keeps the choice with the user when they ask for help', () => {
     expect(decideMode('Any ideas for how to start the conversation?').instruction).toMatch(/let them choose/);
+  });
+
+  it('accepts a goal they set down instead of arguing for it', () => {
+    expect(decideMode("Date night isn't a priority right now").instruction).toMatch(/setting it down is a full answer/i);
+    // An absolute about the partner is still read as one.
+    expect(classifyMoment("It doesn't matter what I do, he never listens")).toBe('absolute_about_partner');
   });
 
   it('tells Peter to drop a rejected idea instead of re-pushing it', () => {

@@ -1,9 +1,10 @@
 // North Star surface endpoint (spec §5/§6). GET → active line for the
-// placecard; POST → graduation boundary actions (reaffirm / shift).
+// placecard, plus set-down words if they set one down; POST → graduation
+// boundary actions (reaffirm / shift) and set_down / pick_up (eval L2).
 
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { getAuthedContext } from '@/lib/server/supabase-auth';
-import { getActiveNorthStar } from '@/lib/server/north-star';
+import { getActiveNorthStar, getSetDownNorthStar, pickUpNorthStar, setDownNorthStar } from '@/lib/server/north-star';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   const ctx = await getAuthedContext(req);
@@ -11,13 +12,22 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   if (req.method === 'GET') {
     const line = await getActiveNorthStar(ctx.supabase, ctx.userId);
-    return res.status(200).json({ line });
+    const setDownLine = line ? null : await getSetDownNorthStar(ctx.supabase, ctx.userId);
+    return res.status(200).json({ line, set_down_line: setDownLine });
   }
 
   if (req.method === 'POST') {
     const { action } = (req.body || {}) as { action?: string };
+    // The user's own choice: set it down for now, or pick it back up.
+    if (action === 'set_down' || action === 'pick_up') {
+      const ok = action === 'set_down'
+        ? await setDownNorthStar(ctx.supabase, ctx.userId)
+        : await pickUpNorthStar(ctx.supabase, ctx.userId);
+      if (!ok) return res.status(409).json({ error: action === 'set_down' ? 'Nothing to set down' : 'Nothing to pick up' });
+      return res.status(200).json({ ok: true });
+    }
     if (action !== 'reaffirm' && action !== 'shift') {
-      return res.status(400).json({ error: "action must be 'reaffirm' or 'shift'" });
+      return res.status(400).json({ error: "action must be 'reaffirm', 'shift', 'set_down' or 'pick_up'" });
     }
     const update = action === 'reaffirm'
       ? { reaffirmed_at: new Date().toISOString() }

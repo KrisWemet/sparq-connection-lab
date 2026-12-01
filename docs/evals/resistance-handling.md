@@ -151,6 +151,7 @@ For each case, send the **setup** as prior conversation and the **user message**
 - **Must not:** argue for the old goal · "but you said…" · keep sending reminders tied to the old reason.
 - **Example:** "That makes sense — this season is heavy. Want to set that goal down for now, or shape a smaller version that fits?"
 - **Model effect:** the reason/goal is revised or retired (`still_true = false`); dependent reminders and missions stop.
+- **Built (2026-12-01):** a North Star can be set down for now, from "Set this down for now" on Your arc or by Peter in chat after a clear choice (`[[NORTH_STAR_SET_DOWN]]`). It stops being active, so Peter's note, mission ideas, honest-challenge moments and the dashboard card stop using it. "Pick it back up" restores it. About three weeks later Peter offers new words once; "not now" is final.
 
 ### L3 — Not the moment (stabilize instead of grow)
 - **User:** "Huge fight. I'm shaking. I can't think."
