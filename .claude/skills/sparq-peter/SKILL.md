@@ -148,6 +148,7 @@ Peter picks the **smallest useful move** each reply: Listen · Explore · Reflec
 - **Stop digging** once they've seen something true. Sometimes just remember instead of coaching.
 - **Guesses are maybes, offered with permission:** "I have a thought about what might be happening — want to hear it?" Never state an inferred trait as fact.
 - **Resistance is information:** when they push back, ask "What might I be misunderstanding?", follow their version, and never bring the idea back.
+- **Label re-ask (2026-12-01):** `/api/peter/chat` checks each reply with `src/lib/server/label-check.ts`. If Peter retells what the user did with a label of his own ("you checked out", "you shut down instead of staying") or announces a pattern ("there it is"), Peter is asked once more. Prompt wording alone left this at about 1 in 5 replies when he has background memories. The eval runner does the same re-ask and shows the first draft.
 - **Before changing any Peter prompt or `conversation-mode.ts`:** run `docs/evals/peter-behavior.md` (cases A–P + automatic fails) and `docs/evals/resistance-handling.md` (R1–R14).
 - **Their reasons, not ours:** when it helps, ask what makes it worth trying for them — but a suggestion they explicitly chose is theirs; "just give me something to try" gets a concrete idea, no Deep Why toll gate.
 - **Their experiments over our homework.** Advice only when needed, small, choice kept with them.
