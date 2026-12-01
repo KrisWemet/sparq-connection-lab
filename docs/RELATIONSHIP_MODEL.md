@@ -2,7 +2,7 @@
 
 **Constitution steps:** §14.7 · implements §7, §8, §12
 **Migrations:** `supabase/migrations/20260930130000_relationship_model.sql`, `20261130100000_us_requires_mutual_link.sql`
-**Boundary check:** `supabase/tests/rls_boundaries.sql` (rolls itself back; unlink cases added 2026-11-30 and run on a local Postgres mock, all blocked as expected)
+**Boundary check:** `supabase/tests/rls_boundaries.sql` (rolls itself back; unlink cases added 2026-11-30; last run on live 2026-12-01 after applying `us_requires_mutual_link`, all blocked as expected)
 
 Core question (§7): *what happens between these two people, and where does each person have agency?*
 
