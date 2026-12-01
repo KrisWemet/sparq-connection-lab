@@ -83,7 +83,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         .eq('user_id', ctx.userId).not('skill_key', 'is', null)
         .order('resolved_at', { ascending: false }).limit(60),
       getActiveNorthStar(db, ctx.userId),
+      // Reasons tied to a North Star only speak through that North Star, so a
+      // goal they set down stops driving mission ideas (eval L2).
       db.from('user_reasons').select('reason_text').eq('user_id', ctx.userId).eq('still_true', true)
+        .neq('attached_type', 'north_star')
         .order('created_at', { ascending: false }).limit(1).maybeSingle(),
       db.from('user_preferences').select('conversation_prefs').eq('user_id', ctx.userId).maybeSingle(),
     ]);

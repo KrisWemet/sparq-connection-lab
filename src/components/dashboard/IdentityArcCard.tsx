@@ -32,6 +32,12 @@ export function IdentityArcCard() {
   const [identity, setIdentity] = useState<IdentityState | null>(null);
   const [answer, setAnswer] = useState('');
   const [answered, setAnswered] = useState('');
+  // Their North Star, kept apart from their own statement so it can be set
+  // down for now and picked back up (eval L2, constitution §5).
+  const [northStarLine, setNorthStarLine] = useState('');
+  const [ownStatement, setOwnStatement] = useState('');
+  const [setDownLine, setSetDownLine] = useState('');
+  const [nsBusy, setNsBusy] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -39,7 +45,7 @@ export function IdentityArcCard() {
         const { data: { user } } = await supabase.auth.getUser();
         if (!user) return;
 
-        const [{ data }, { data: northStar }] = await Promise.all([
+        const [{ data }, { data: northStar }, { data: setDown }] = await Promise.all([
           supabase
             .from('user_insights')
             .select('arc_stage, arc_statement')
@@ -54,6 +60,15 @@ export function IdentityArcCard() {
             .order('confirmed_at', { ascending: false })
             .limit(1)
             .maybeSingle(),
+          supabase
+            .from('north_stars')
+            .select('line')
+            .eq('user_id', user.id)
+            .eq('status', 'set_down')
+            .not('line', 'is', null)
+            .order('created_at', { ascending: false })
+            .limit(1)
+            .maybeSingle(),
         ]);
 
         const stage = Math.max(1, Math.min(4, data?.arc_stage ?? 1));
@@ -61,21 +76,11 @@ export function IdentityArcCard() {
         const ownStatement =
           data?.arc_statement && !LEGACY_ASSIGNED_STATEMENTS.has(data.arc_statement) ? data.arc_statement : '';
         setArcStatement(northStar?.line || ownStatement);
+        setOwnStatement(ownStatement);
+        setNorthStarLine(northStar?.line || '');
+        setSetDownLine(northStar?.line ? '' : setDown?.line || '');
 
-        // Deep Why + identity evidence (constitution v1.2 §5B, §11B). Fail-soft.
-        if (northStar?.line) {
-          try {
-            const headers = await buildAuthedHeaders();
-            const [whyRes, idRes] = await Promise.all([
-              fetch('/api/me/deep-why', { headers }),
-              fetch('/api/me/identity-evidence', { headers }),
-            ]);
-            if (whyRes.ok) setLayers((await whyRes.json()).layers || []);
-            if (idRes.ok) setIdentity(await idRes.json());
-          } catch {
-            /* the card still shows their line */
-          }
-        }
+        if (northStar?.line) await loadNorthStarExtras();
       } catch {
         setArcStatement('');
       } finally {
@@ -83,6 +88,47 @@ export function IdentityArcCard() {
       }
     })();
   }, []);
+
+  // Deep Why + identity evidence (constitution v1.2 §5B, §11B). Fail-soft.
+  async function loadNorthStarExtras() {
+    try {
+      const headers = await buildAuthedHeaders();
+      const [whyRes, idRes] = await Promise.all([
+        fetch('/api/me/deep-why', { headers }),
+        fetch('/api/me/identity-evidence', { headers }),
+      ]);
+      if (whyRes.ok) setLayers((await whyRes.json()).layers || []);
+      if (idRes.ok) setIdentity(await idRes.json());
+    } catch {
+      /* the card still shows their line */
+    }
+  }
+
+  // Their choice: set their North Star down for now, or pick it back up.
+  async function northStarAction(action: 'set_down' | 'pick_up') {
+    setNsBusy(true);
+    try {
+      const headers = await buildAuthedHeaders({ 'Content-Type': 'application/json' });
+      const res = await fetch('/api/me/north-star', { method: 'POST', headers, body: JSON.stringify({ action }) });
+      if (!res.ok) return;
+      if (action === 'set_down') {
+        setSetDownLine(northStarLine);
+        setNorthStarLine('');
+        setArcStatement(ownStatement);
+        setLayers([]);
+        setIdentity(null);
+      } else {
+        setNorthStarLine(setDownLine);
+        setArcStatement(setDownLine);
+        setSetDownLine('');
+        await loadNorthStarExtras();
+      }
+    } catch {
+      /* nothing changed */
+    } finally {
+      setNsBusy(false);
+    }
+  }
 
   async function retireLayer(id: string) {
     try {
@@ -189,6 +235,24 @@ export function IdentityArcCard() {
         </div>
       )}
       {answered && <p className="mb-5 -mt-2 text-sm text-brand-text-secondary">{answered}</p>}
+
+      {/* Their goal is theirs to change: "that doesn't fit right now" is a full answer. */}
+      {northStarLine && arcStatement === northStarLine && (
+        <button type="button" disabled={nsBusy} onClick={() => northStarAction('set_down')}
+          className="mb-4 -mt-3 inline-flex min-h-11 items-center text-xs text-brand-text-secondary hover:text-brand-espresso active:text-brand-espresso disabled:opacity-50">
+          Set this down for now
+        </button>
+      )}
+      {setDownLine && !northStarLine && (
+        <div className="mb-5 rounded-2xl border border-brand-border bg-white/50 p-4">
+          <p className="text-sm text-brand-text-secondary">You set this down for now:</p>
+          <p className="mt-1 font-serif text-reading leading-snug text-brand-espresso">{setDownLine}</p>
+          <button type="button" disabled={nsBusy} onClick={() => northStarAction('pick_up')}
+            className="mt-3 min-h-11 rounded-full border border-brand-border px-5 text-sm font-medium text-brand-espresso hover:bg-white/60 active:bg-white/60 disabled:opacity-50">
+            Pick it back up
+          </button>
+        </div>
+      )}
 
       {/* Stage dots */}
       <div className="flex items-center gap-3">

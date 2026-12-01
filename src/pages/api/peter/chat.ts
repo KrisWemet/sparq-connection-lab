@@ -17,7 +17,7 @@ import { buildPatternContext, buildLegacyTraits, buildPatternLevels, patternCont
 import { getPatternHints } from '@/lib/server/pattern-hints';
 import { logFinalPrompt } from '@/lib/server/dev-prompt-log';
 import { getActiveGrowthMomentForChat, markMomentSurfaced, buildGrowthMomentBlock } from '@/lib/server/growth-moments';
-import { getNorthStarState, buildLadderPromptBlock, processLadderTurn, getActiveNorthStar, buildNorthStarOrientation, type NorthStarState } from '@/lib/server/north-star';
+import { getNorthStarState, buildLadderPromptBlock, processLadderTurn, getActiveNorthStar, buildNorthStarOrientation, buildSetDownBlock, offeredSetDown, setDownNorthStar, SET_DOWN_MARKER, type NorthStarState } from '@/lib/server/north-star';
 import { findLabelLine, labelRewriteNote } from '@/lib/server/label-check';
 import { isCalmForChallenge, loadTodayArrival, loadValueGapToRaise, markValueGapRaised } from '@/lib/server/value-gap';
 import { buildValueGapBlock } from '@/lib/value-gap';
@@ -105,6 +105,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // Honest challenge for this reply (value-gap.ts). Appended after the
     // evening context so tonight's usual reflection lines don't drown it out.
     let valueGapBlock = '';
+    // Set their North Star down in this reply if they clearly choose it (eval L2).
+    let setDownBlock = '';
 
     if (authed && !systemOverride) {
       try {
@@ -213,9 +215,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           // evening closing turn, which asks no questions.
           // Also skipped when they are changing or setting down a goal: "let it
           // shape what you encourage" would argue for the old one (eval L2).
-          if (!ladderState && classifyMoment(latestUserMessage) !== 'revises_goal') {
+          if (!ladderState) {
             const northStarLine = await getActiveNorthStar(authed.supabase, authed.userId);
-            if (northStarLine) {
+            const revising = classifyMoment(latestUserMessage) === 'revises_goal';
+            const previousPeter = [...messages].reverse().find(m => m.role === 'assistant')?.content || '';
+            // They are setting a goal down, or answering Peter's offer to:
+            // this reply may set it down, but only on a clear choice.
+            if (northStarLine && (revising || offeredSetDown(previousPeter))) {
+              setDownBlock = buildSetDownBlock(northStarLine);
+            }
+            if (northStarLine && !revising) {
               const closingTurn = Boolean(eveningContext && eveningContext.turnNumber >= 3);
               const calm = !closingTurn && privacy.can_store_memories
                 && isCalmForChallenge(classifyMoment(latestUserMessage), insightsResult.data?.emotional_state, await loadTodayArrival(authed.supabase, authed.userId));
@@ -282,6 +291,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     if (valueGapBlock) systemPrompt += valueGapBlock;
+    if (setDownBlock) systemPrompt += setDownBlock;
 
     // Constitution §6: suggest the smallest useful move for this reply.
     // Skipped on ladder nights (the ladder owns the turn), on the evening
@@ -349,6 +359,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           console.error('Peter label re-ask failed (keeping first reply):', retryError instanceof Error ? retryError.message : retryError);
         }
       }
+    }
+
+    // Their clear choice to set their goal down (eval L2): act on it only when
+    // this reply was allowed to, and never show the marker.
+    if (rawMessage.includes('[[NORTH_STAR_SET_DOWN]]')) {
+      if (setDownBlock && authed) await setDownNorthStar(authed.supabase, authed.userId);
+      rawMessage = rawMessage.replace(SET_DOWN_MARKER, ' ').replace(/ {2,}/g, ' ').trim();
     }
 
     // North Star markers parse on RAW output before stripMarkdown (spec §4).

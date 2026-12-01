@@ -5,17 +5,24 @@
 
 import { deepWhyLayersFromTranscript, saveDeepWhyChain } from '@/lib/server/reasons';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { withSchemaFallback } from '@/lib/server/schema-fallback';
 
 export interface NorthStarRow {
   id: string;
-  status: 'seeded' | 'laddering' | 'active' | 'retired' | 'declined';
+  status: 'seeded' | 'laddering' | 'active' | 'retired' | 'declined' | 'set_down';
   seed_text: string | null;
   line: string | null;
   proposed_line: string | null;
   attempt_count: number;
   needs_reladder: boolean;
   last_attempt_at: string | null;
+  /** When they set it down for now (eval L2). Kept while a later offer of new words runs. */
+  set_down_at?: string | null;
 }
+
+/** After they set a North Star down, Peter may offer new words once, this many days later (Chris, 2026-12-01). */
+export const OFFER_NEW_WORDS_AFTER_DAYS = 21;
+const ROW_COLUMNS = 'id, status, seed_text, line, proposed_line, attempt_count, needs_reladder, last_attempt_at';
 
 export interface NorthStarState {
   row: NorthStarRow | null;
@@ -33,14 +40,16 @@ async function getCurrentRow(
   supabase: SupabaseClient,
   userId: string,
 ): Promise<NorthStarRow | null> {
-  const { data } = await supabase
+  // set_down_at arrives with migration 20261201160000; read without it before then.
+  const query = (columns: string) => supabase
     .from('north_stars')
-    .select('id, status, seed_text, line, proposed_line, attempt_count, needs_reladder, last_attempt_at')
+    .select(columns)
     .eq('user_id', userId)
     .neq('status', 'retired')
     .order('created_at', { ascending: false })
     .limit(1)
     .maybeSingle();
+  const { data } = await withSchemaFallback<unknown>(() => query(`${ROW_COLUMNS}, set_down_at`), () => query(ROW_COLUMNS));
   return (data as NorthStarRow) || null;
 }
 
@@ -106,12 +115,20 @@ export async function getNorthStarState(
       const last = row.last_attempt_at ? new Date(row.last_attempt_at).getTime() : 0;
       if (Date.now() - last > 86400000) {
         await supabase.from('north_stars').update({
-          status: row.needs_reladder ? 'active' : (row.attempt_count >= 3 ? 'declined' : 'seeded'),
+          status: row.set_down_at ? 'set_down' : row.needs_reladder ? 'active' : (row.attempt_count >= 3 ? 'declined' : 'seeded'),
           proposed_line: null,
         }).eq('id', row.id);
         return { row, shouldLadderTonight: false, isReladder: false };
       }
       return { row, shouldLadderTonight: true, isReladder: row.needs_reladder };
+    }
+    if (row?.status === 'set_down') {
+      // They set it down for now. A few weeks later, offer new words once;
+      // the attempt count records that the offer was made, so "not now"
+      // is final.
+      const since = row.set_down_at ? Date.parse(row.set_down_at) : 0;
+      const ready = row.attempt_count === 0 && since > 0 && Date.now() - since >= OFFER_NEW_WORDS_AFTER_DAYS * 86400000;
+      return { row, shouldLadderTonight: ready, isReladder: ready };
     }
     if (row?.status === 'active' && row.needs_reladder) {
       // Re-ladder eligibility (b) — same courtesy rules as first capture:
@@ -166,7 +183,9 @@ export function buildLadderPromptBlock(
   day: number,
 ): string {
   const row = state.row;
-  const opening = state.isReladder
+  const opening = row?.set_down_at
+    ? `A few weeks ago they set down their old words for who they want to become ("${row.line ?? ''}"). Tonight Sparq offers, once, to find new words. If they want to, ladder as below, starting from what matters to them now.`
+    : state.isReladder
     ? `At their graduation they told you their "becoming" line ("${row?.line ?? ''}") might be shifting. Tonight, gently ask what feels true now.`
     : row?.seed_text
       ? `When you first met, they said they wanted: "${row.seed_text}". Tonight, after warmly receiving their reflection, get genuinely curious: ask why that is important to them.`
@@ -175,6 +194,11 @@ export function buildLadderPromptBlock(
   // Seven askings + distill + confirm (+ one adjustment) fit inside turn 10.
   const hardClose = turnNumber >= 11
     ? `\nThis conversation has gone long. Warmly wrap up NOW: thank them, no more questions, end with [[NORTH_STAR_DEFERRED]].`
+    : '';
+
+  // The one offer after a set-down goes last so the laddering rules don't bury it.
+  const offerOnce = row?.set_down_at
+    ? `\n\nTHIS REPLY, IF YOU HAVE NOT OFFERED YET IN THIS CONVERSATION: say one warm line about what they just told you, then ask only this, in your own simple words: "A while back you set down '${row.line ?? ''}'. Would you like to find new words for who you want to become, or leave it for now?" No other question in this reply. If they say not now, or anything like it, let it go completely, continue as a normal evening reflection, and end that message with [[NORTH_STAR_DEFERRED]].`
     : '';
 
   return `\n\nTONIGHT'S SPECIAL FOCUS (Day ${day}: values conversation, woven into the evening check-in):
@@ -188,7 +212,7 @@ How to ladder: the Seven Layers of Why (one layer per reply, seven layers in all
 - If they confirm (yes / that's it / exactly): respond warmly, bridge into one short normal reflection question about their day, and end the message with [[NORTH_STAR_CONFIRMED]].
 - If they adjust your wording: re-distill ONCE using their adjustment, end with a new [[NORTH_STAR_PROPOSED: ...]].
 - If they deflect twice in a row (change the subject, joke it away, or say they'd rather not): let it go completely with warmth ("That's okay: it'll come when it comes"), continue as a normal evening reflection, and end that message with [[NORTH_STAR_DEFERRED]].
-- The hidden [[...]] lines are for the system, not the user. Always place them at the very end of the message.${hardClose}`;
+- The hidden [[...]] lines are for the system, not the user. Always place them at the very end of the message.${hardClose}${offerOnce}`;
 }
 
 export interface LadderTurnResult {
@@ -229,10 +253,14 @@ export async function processLadderTurn(
     // 'laddering' (line preserved on the row; needs_reladder stays true as
     // the re-ladder flag) so continuation works identically for both paths
     // and eligibility (b)'s cooldown can't kill a mid-conversation ladder.
-    if (row.status === 'seeded' || (row.status === 'active' && row.needs_reladder)) {
+    if (row.status === 'seeded' || row.status === 'set_down' || (row.status === 'active' && row.needs_reladder)) {
+      // The one offer after a set-down runs as a re-ladder (needs_reladder),
+      // so a confirmed new line retires the old row instead of overwriting it.
+      const fromSetDown = row.status === 'set_down';
       await supabase
         .from('north_stars')
         .update({
+          ...(fromSetDown ? { needs_reladder: true } : {}),
           status: 'laddering',
           attempt_count: row.attempt_count + 1,
           last_attempt_at: new Date().toISOString(),
@@ -241,7 +269,7 @@ export async function processLadderTurn(
           ladder_transcript: [],
         })
         .eq('id', row.id);
-      row = { ...row, status: 'laddering', attempt_count: row.attempt_count + 1 };
+      row = { ...row, status: 'laddering', attempt_count: row.attempt_count + 1, needs_reladder: row.needs_reladder || fromSetDown };
     }
 
     if (canStoreTranscript) {
@@ -307,7 +335,10 @@ export async function processLadderTurn(
       // retry, so it resumes "on a later evening", never nightly, and gives
       // up entirely after 3 attempts (eligibility clears the flag).
       // First capture: back to 'seeded' (cooldown applies) or 'declined' at cap.
-      const update = state.isReladder
+      // After a set-down, "not now" leaves it set down (the offer was once).
+      const update = row.set_down_at
+        ? { status: 'set_down' as const, needs_reladder: false, proposed_line: null }
+        : state.isReladder
         ? { status: 'active' as const, proposed_line: null }
         : {
             status: row.attempt_count >= 3 ? ('declined' as const) : ('seeded' as const),
@@ -351,4 +382,77 @@ export function buildNorthStarOrientation(line: string): string {
     `Never quote this at them or mention you know it; let it quietly shape ` +
     `what you notice, the stories you choose, and what you encourage.`
   );
+}
+
+/**
+ * The user sets their North Star down for now (eval L2). It stops being
+ * active, so Peter, mission ideas and honest-challenge moments stop using it;
+ * the words stay so they can pick it back up. Returns whether one was set down.
+ */
+export async function setDownNorthStar(supabase: SupabaseClient, userId: string): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.from('north_stars')
+      .update({
+        status: 'set_down',
+        set_down_at: new Date().toISOString(),
+        needs_reladder: false,
+        attempt_count: 0,
+        last_attempt_at: null,
+        proposed_line: null,
+      })
+      .eq('user_id', userId)
+      .eq('status', 'active')
+      .select('id');
+    return !error && (data?.length ?? 0) > 0;
+  } catch {
+    return false;
+  }
+}
+
+// Peter may set it down in chat only after a clear choice (Chris, 2026-12-01).
+export const SET_DOWN_MARKER = /\s*\[\[NORTH_STAR_SET_DOWN\]\]\s*/g;
+/** Peter's last message offered to set a goal down ("set it down for now, or…"). */
+export function offeredSetDown(peterMessage: string): boolean {
+  return /\bset (it|that|this)( goal)? (down|aside)\b/i.test(peterMessage);
+}
+
+/** Lets this reply set their North Star down, only if they clearly choose it. */
+export function buildSetDownBlock(line: string): string {
+  return `\n\nTHEIR GOAL: "${line}" (their words for who they want to become). `
+    + 'If, in their own words, they clearly choose to set this down for now (like "set it down", "let\'s drop it for now", "yes, put it aside"), '
+    + 'confirm it warmly in one short line, like "Okay. We\'ll set it down for now. You can pick it back up anytime from Your arc in your journal.", '
+    + 'and end your message with [[NORTH_STAR_SET_DOWN]]. '
+    + 'Only when they have clearly chosen it: if they only said it is hard, not realistic or not a priority right now, do not add it, and offer the choice instead. '
+    + 'The [[...]] line is for the system and is never shown.';
+}
+
+/** They pick a set-down North Star back up. Returns whether one was restored. */
+export async function pickUpNorthStar(supabase: SupabaseClient, userId: string): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.from('north_stars')
+      .update({ status: 'active', set_down_at: null, attempt_count: 0, last_attempt_at: null })
+      .eq('user_id', userId)
+      .eq('status', 'set_down')
+      .select('id');
+    return !error && (data?.length ?? 0) > 0;
+  } catch {
+    return false;
+  }
+}
+
+/** Their set-down words, if they set one down. Null-safe, fail-soft. */
+export async function getSetDownNorthStar(supabase: SupabaseClient, userId: string): Promise<string | null> {
+  try {
+    const { data } = await supabase.from('north_stars')
+      .select('line')
+      .eq('user_id', userId)
+      .eq('status', 'set_down')
+      .not('line', 'is', null)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    return data?.line ?? null;
+  } catch {
+    return null;
+  }
 }
