@@ -521,7 +521,7 @@ export default function RehearsalRoom() {
             className="mt-4"
           >
             <p className="text-center text-brand-espresso text-reading mb-4 font-serif">
-              Before we begin — how ready do you feel to have this conversation right now?
+              Before we begin, how ready do you feel to have this conversation right now?
             </p>
             <div className="flex justify-center gap-3">
               {[1, 2, 3, 4, 5].map(n => (
@@ -532,7 +532,7 @@ export default function RehearsalRoom() {
                     setPhase('intensity_dial');
                     const peterMsg: ChatMessage = {
                       role: 'assistant',
-                      content: `I'm going to step into your partner's shoes. I won't be perfect — but I'll be real. How much resistance do you want me to bring?`,
+                      content: `I'm going to step into your partner's shoes. I won't be perfect, but I'll be real. How much resistance do you want me to bring?`,
                     };
                     setMessages(prev => [...prev, peterMsg]);
                   }}
@@ -565,7 +565,7 @@ export default function RehearsalRoom() {
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-brand-espresso font-semibold text-sm">{opt.label}</span>
                   {opt.default && (
-                    <span className="text-xs text-brand-hover font-semibold tracking-widest uppercase">Default</span>
+                    <span className="text-sm text-brand-hover font-semibold">Default</span>
                   )}
                 </div>
                 <span className="text-brand-text-secondary text-xs">{opt.desc}</span>
@@ -600,7 +600,7 @@ export default function RehearsalRoom() {
             {/* Anchor card */}
             {peterAnchor && (
               <div className="bg-popover border border-brand-primary/15 rounded-2xl p-5 mb-6 shadow-sm">
-                <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-3">
+                <p className="text-sm font-semibold text-brand-hover mb-3">
                   Your anchor
                 </p>
                 <p className="text-brand-espresso font-serif text-reading leading-relaxed mb-4">

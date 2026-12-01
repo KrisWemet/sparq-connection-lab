@@ -89,7 +89,7 @@ export default function Translator() {
           >
             ← Back to Connect
           </button>
-          <span className="text-xs uppercase tracking-wide text-brand-hover font-semibold">
+          <span className="text-sm text-brand-hover font-semibold">
             Translator
           </span>
         </div>

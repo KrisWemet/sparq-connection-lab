@@ -109,14 +109,14 @@ export function TimeOutOverlay() {
                 style={{ width: '80%', height: '80%' }}
               />
               
-              <div className="z-10 text-white text-2xl font-serif tracking-widest uppercase opacity-90">
+              <div className="z-10 text-white text-2xl font-serif opacity-90">
                 {breathState}
               </div>
             </div>
 
             {/* Quick Action Text */}
             <div className="max-w-xs text-center space-y-8">
-              <p className="text-white/60 text-sm font-medium uppercase tracking-widest">
+              <p className="text-white/60 text-sm font-medium">
                 Send to partner
               </p>
               <div className="bg-popover/10 p-5 rounded-2xl border border-popover/20">

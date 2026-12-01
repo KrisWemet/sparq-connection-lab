@@ -44,7 +44,6 @@ export function WelcomeBackCard() {
       animate={{ opacity: 1, y: 0 }}
       className="bg-brand-parchment rounded-3xl border border-brand-primary/10 shadow-sm p-6 relative overflow-hidden"
     >
-      <div className="absolute -top-10 -right-10 w-32 h-32 bg-brand-primary/5 rounded-full blur-2xl pointer-events-none" />
       <div className="flex items-center gap-3 mb-3 relative z-10">
         <PeterAvatar mood="morning" size={32} />
         <p className="text-lg font-serif text-brand-espresso tracking-tight">{copy.headline}</p>

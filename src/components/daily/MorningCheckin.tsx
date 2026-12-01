@@ -144,7 +144,7 @@ export function MorningCheckin({
     >
       <div className="flex items-center gap-3">
         <PeterAvatar state={peterState} size={44} />
-        <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover">{C.eyebrow}</p>
+        <p className="text-sm font-semibold text-brand-hover">{C.eyebrow}</p>
       </div>
 
       <AnimatePresence mode="wait">

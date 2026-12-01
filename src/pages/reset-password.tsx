@@ -98,7 +98,7 @@ export default function ResetPasswordPage() {
       <AuthCardLayout
         title="Link expired"
         heading="This link has run out"
-        intro="Reset links only work once, and only for a little while. No problem — you can get a fresh one."
+        intro="Reset links only work once, and only for a little while. No problem. You can get a fresh one."
       >
         <div className="flex flex-col gap-3">
           <Link

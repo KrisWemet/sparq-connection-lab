@@ -77,7 +77,7 @@ export function CsiBaseline({ onComplete }: CsiBaselineProps) {
           <div className="flex items-center gap-3 mb-5">
             <PeterAvatar mood="morning" size={40} />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-brand-hover">
+              <p className="text-sm font-semibold text-brand-hover">
                 Before we start
               </p>
               <p className="text-sm text-brand-taupe">
@@ -87,7 +87,7 @@ export function CsiBaseline({ onComplete }: CsiBaselineProps) {
           </div>
 
           <p className="text-sm leading-relaxed text-brand-taupe mb-6">
-            I want to know where things stand today — not to grade anything, just so
+            I want to know where things stand today. Not to grade anything, just so
             that later on we can both see what actually changed. There are no wrong
             answers here.
           </p>

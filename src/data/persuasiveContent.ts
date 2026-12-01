@@ -28,12 +28,12 @@ export const futurePacingTimeframes: FuturePacingCategory[] = [
     timeframes: [
       {
         label: "1 Month",
-        vision: "It's a quiet evening, one month from now. Something small comes up — a plan, a worry. You say it plainly. Your partner turns toward you and listens all the way to the end. Nobody is waiting for their turn to talk.",
+        vision: "It's a quiet evening, one month from now. Something small comes up, like a plan or a worry. You say it plainly. Your partner turns toward you and listens all the way to the end. Nobody is waiting for their turn to talk.",
         reflection: "When your partner listens like that, what's the first thing you feel?"
       },
       {
         label: "6 Months",
-        vision: "Six months from now, a hard talk starts to heat up. This time one of you slows it down: \"Wait — say that again. I want to get it right.\" You still don't agree on everything. But you both walk away feeling heard.",
+        vision: "Six months from now, a hard talk starts to heat up. This time one of you slows it down: \"Wait. Say that again. I want to get it right.\" You still don't agree on everything. But you both walk away feeling heard.",
         reflection: "In that moment, what do you hear yourself say?"
       },
       {
@@ -60,7 +60,7 @@ export const futurePacingTimeframes: FuturePacingCategory[] = [
       },
       {
         label: "1 Year",
-        vision: "A year from now, closeness isn't something you have to plan. It's in how you say good morning. It's in the way you both ask for what you want — and hear it with kindness.",
+        vision: "A year from now, closeness isn't something you have to plan. It's in how you say good morning. It's in the way you both ask for what you want, and hear it with kindness.",
         reflection: "When closeness feels that easy, what's different about your mornings?"
       }
     ]
@@ -104,7 +104,7 @@ export const futurePacingTimeframes: FuturePacingCategory[] = [
       },
       {
         label: "1 Year",
-        vision: "A year from now, you look back at what you built. Some plans changed. New ones showed up. What stands out most is how you did it — together.",
+        vision: "A year from now, you look back at what you built. Some plans changed. New ones showed up. What stands out most is that you did it together.",
         reflection: "What do you want to remember most about this year?"
       }
     ]

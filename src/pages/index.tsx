@@ -41,8 +41,7 @@ export default function Home() {
           <div className={styles.actions}><Link href="/signup" className={styles.primary}>Start free <ArrowUpRight size={17} aria-hidden="true" /></Link><a href="#how-a-day-works" className={styles.secondary}>See how a day works <ArrowDown size={16} aria-hidden="true" /></a></div>
           <p className={styles.reassurance}>No partner needed to begin. Nothing is shared unless you choose.</p>
         </div>
-        <div className={styles.heroArt}><MetaphorVisual kind="bridge" /><p>A little space. A new connection.</p></div>
-        <a href="#how-a-day-works" className={styles.scrollNote}><span aria-hidden="true" />There is room to begin here<ArrowDown size={13} aria-hidden="true" /></a>
+        <div className={styles.heroArt}><MetaphorVisual kind="bridge" /></div>
       </section>
 
       <section id="how-a-day-works" className={styles.section}>

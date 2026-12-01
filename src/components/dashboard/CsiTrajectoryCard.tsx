@@ -45,24 +45,24 @@ function readTrajectory(delta: number): { headline: string; body: string } {
   if (delta >= 3) {
     return {
       headline: 'Something moved.',
-      body: `Your own answers came back ${delta} points higher than the day you started. That's your read on your relationship, not mine — and it went up.`,
+      body: `Your own answers came back ${delta} points higher than the day you started. That's your read on your relationship, not mine. And it went up.`,
     };
   }
   if (delta >= 1) {
     return {
       headline: 'A small lift.',
-      body: `Up ${delta} ${delta === 1 ? 'point' : 'points'} from where you started. Small, but two weeks is a short window — and small compounds.`,
+      body: `Up ${delta} ${delta === 1 ? 'point' : 'points'} from where you started. Small, but two weeks is a short window. Small things add up.`,
     };
   }
   if (delta === 0) {
     return {
-      headline: 'Level — and that\'s worth saying plainly.',
+      headline: 'Steady, and that\'s worth saying plainly.',
       body: 'Your answers landed exactly where they did two weeks ago. I\'m not going to dress that up. Most of what you practiced works underneath the surface first; the felt part often arrives later.',
     };
   }
   return {
     headline: 'It reads a little lower right now.',
-    body: `Down ${Math.abs(delta)} from where you started. That happens — sometimes paying closer attention makes you notice more, and honest noticing can feel worse before it feels better. It doesn't mean you did this wrong.`,
+    body: `Down ${Math.abs(delta)} from where you started. That happens. Paying closer attention can make you notice more, and honest noticing can feel worse before it feels better. It doesn't mean you did this wrong.`,
   };
 }
 
@@ -134,8 +134,8 @@ export function CsiTrajectoryCard() {
         {view.state === 'remeasure_due' ? (
           <motion.div key={`q-${step}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             <p className="mb-4 text-sm leading-relaxed text-brand-text-secondary">
-              You answered these on day one. Same four, honestly as you feel today —
-              then I&apos;ll show you both side by side. ({step + 1} of {QUESTIONS.length})
+              You answered these on day one. Answer the same four, honestly, as you feel today.
+              Then I&apos;ll show you both side by side. ({step + 1} of {QUESTIONS.length})
             </p>
             <p className="mb-3 font-serif text-reading leading-snug text-brand-espresso">
               {QUESTIONS[step].text}
@@ -159,12 +159,12 @@ export function CsiTrajectoryCard() {
               <>
                 <div className="mb-4 flex items-end gap-4">
                   <div>
-                    <p className="text-xs uppercase tracking-widest text-brand-taupe">Day one</p>
+                    <p className="text-sm text-brand-taupe">Day one</p>
                     <p className="font-serif text-2xl text-brand-espresso">{view.baseline}</p>
                   </div>
                   <div className="pb-2 text-brand-taupe">→</div>
                   <div>
-                    <p className="text-xs uppercase tracking-widest text-brand-taupe">Today</p>
+                    <p className="text-sm text-brand-taupe">Today</p>
                     <p className="font-serif text-2xl text-brand-espresso">{view.latest}</p>
                   </div>
                 </div>
@@ -172,7 +172,7 @@ export function CsiTrajectoryCard() {
                 <p className="text-sm leading-relaxed text-brand-text-secondary">{result.body}</p>
                 <p className="mt-3 text-xs leading-relaxed text-brand-taupe">
                   Measured with the CSI-4, a short standard relationship-satisfaction
-                  scale. Two weeks is a small window — this is a first data point, not a verdict.
+                  scale. Two weeks is a small window. This is a first data point, not a verdict.
                 </p>
               </>
             )}

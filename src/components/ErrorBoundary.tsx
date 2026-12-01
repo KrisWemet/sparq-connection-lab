@@ -49,7 +49,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="flex max-w-sm flex-col items-center text-center">
           <PeterAvatar mood="curious" size={96} />
           <h1 className="mt-6 font-serif text-2xl text-brand-text-primary">
-            Oops — I tripped over my tail.
+            Oops. I tripped over my tail.
           </h1>
           <p className="mt-2 text-brand-text-secondary">
             Something went sideways on this page. Your progress is safe. 🦦

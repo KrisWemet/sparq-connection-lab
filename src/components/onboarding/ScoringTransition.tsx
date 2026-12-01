@@ -28,7 +28,7 @@ export function ScoringTransition({ progress, onComplete, onError, userId }: Sco
     const watchdog = setTimeout(() => {
       if (finished.current) return;
       finished.current = true;
-      onError('That took longer than it should. Your answers are saved — tap Try again.');
+      onError('That took longer than it should. Your answers are saved. Tap Try again.');
     }, OVERALL_TIMEOUT_MS);
     run().finally(() => clearTimeout(watchdog));
   // eslint-disable-next-line react-hooks/exhaustive-deps

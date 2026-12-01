@@ -234,7 +234,7 @@ Output ONLY valid JSON. No text outside the JSON object.`;
   } catch (error) {
     const errMsg = error instanceof Error ? error.message : String(error);
     console.error('Evening check-in error:', errMsg);
-    return res.status(500).json({ error: 'Peter is taking a nap — try again in a moment' });
+    return res.status(500).json({ error: 'Peter is taking a nap. Try again in a moment.' });
   }
 }
 

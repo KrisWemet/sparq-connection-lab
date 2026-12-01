@@ -143,7 +143,7 @@ export function PeterSession({ profile, onComplete, userId }: PeterSessionProps)
           <div className="flex items-start gap-3 mb-4" role="status">
             <PeterAvatar mood="curious" size={40} />
             <div className="max-w-[80%] px-4 py-3 rounded-2xl rounded-tl-sm text-reading leading-relaxed bg-popover border border-border text-foreground font-serif">
-              I&apos;m having a moment — give me a second and try again. 🦦
+              I&apos;m having a moment. Give me a second and try again. 🦦
               {messages.length === 0 && (
                 <button type="button" onClick={() => sendMessage(null)}
                   className="press mt-3 block rounded-full bg-brand-primary px-4 py-2 text-sm font-bold not-italic text-white">

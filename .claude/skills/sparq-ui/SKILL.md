@@ -121,7 +121,7 @@ Keep coral and gold rare: they mean something only because most of the app is pl
 
 | Class | Size | Usage |
 |---|---|---|
-| `text-xs` | 12px | Labels, timestamps, metadata — always small caps with `tracking-widest`. The smallest size in the app |
+| `text-xs` | 12px | Timestamps, metadata. The smallest size in the app |
 | `text-sm` | 14px | Secondary body, card descriptions |
 | `text-base` | 16px | Primary body text |
 | `text-chat` | 17px | Chat bubbles (Peter chat, rehearsal) |
@@ -132,7 +132,7 @@ Keep coral and gold rare: they mean something only because most of the app is pl
 | `text-2xl` | 24px | Page titles |
 | `text-5xl` | 48px | Hero numbers (Relationship OS score) |
 
-> **Sizes are roles, not pixels (Chris, 2026-12-01).** Use the named sizes above (`chat`, `reading`, `prompt` are defined in `tailwind.config.ts`). Reading text never uses ad-hoc `text-[15px]`-style values (a few large page headlines still do), nothing is below 12px, and uppercase labels always use `tracking-widest`, never one-off `tracking-[0.22em]` values. Serif reading text uses the main text colour (`text-brand-espresso`), not mauve.
+> **Sizes are roles, not pixels (Chris, 2026-12-01).** Use the named sizes above (`chat`, `reading`, `prompt` are defined in `tailwind.config.ts`). Reading text never uses ad-hoc `text-[15px]`-style values (a few large page headlines still do), nothing is below 12px, and no one-off `tracking-[0.22em]` values. Serif reading text uses the main text colour (`text-brand-espresso`), not mauve.
 
 ### Weight Patterns
 
@@ -143,11 +143,13 @@ Keep coral and gold rare: they mean something only because most of the app is pl
 
 ### Label Pattern
 
-All category labels, modality names, section headers:
+Section and card labels (Chris, 2026-12-01: the tiny, widely spaced capitals on every card read as AI-built):
 ```
-text-xs font-semibold tracking-widest uppercase text-brand-primary
+text-sm font-semibold text-brand-hover
 ```
-Never sentence case for labels. Always small caps.
+Sentence case ("Today's nudge", not "TODAY'S NUDGE" or "Today's Nudge"). No `uppercase`, no letter-spacing. `EditorialEyebrow` already uses this style.
+
+Use a label only when it tells the reader something the screen doesn't already show. Don't label Peter's line "A note from Peter" when his face is right there, and don't put a "Journal" label above a "Journal" heading.
 
 ### The Typography Hierarchy on Any Screen
 
@@ -436,7 +438,7 @@ ease: [0.22, 1, 0.36, 1] // Fast start, gentle settle
 Sparq uses subtle organic elements to avoid the flat SaaS feel:
 
 - **Noise texture**: `.texture-bg` — SVG fractal noise at 3% opacity
-- **Blur orbs**: `absolute w-32 h-32 bg-brand-primary/5 rounded-full blur-2xl` in card corners
+- **No decorative blur orbs** in card corners (removed 2026-12-01). Depth comes from the card surface and spacing.
 - **Gradient overlays**: `bg-gradient-to-br from-brand-linen to-brand-parchment` on cards
 - **Accent bars**: `absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-primary/40 to-brand-primary/10`
 
@@ -515,10 +517,10 @@ When building a new Sparq component:
 3. **Border**: `border border-brand-primary/10` for warm tinted borders
 4. **Text**: `brand-espresso` for headings, `brand-text-primary` for body, `brand-text-secondary` for supporting copy
 5. **Emotional text**: Always `font-serif` (upright, never `italic`) for questions, quotes, reflections
-6. **Labels**: Always `text-xs font-semibold tracking-widest uppercase text-brand-primary`
+6. **Labels**: Only when needed. `text-sm font-semibold text-brand-hover`, sentence case
 7. **Animation entrance**: `motion.div` with `initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}`
 8. **Interactive**: `whileHover={{ scale: 1.01 }}` and `whileTap={{ scale: 0.98 }}`
-9. **Organic depth**: `absolute w-32 h-32 bg-brand-primary/5 rounded-full blur-2xl` in corner
+9. **No decorative blur orbs**: let the card surface and spacing carry the depth
 10. **Loading**: Return `<PeterLoading isLoading />` — never skeleton alone
 11. **Choices**: Two options only, large full-width tap targets
 12. **Spacing**: `p-5` to `p-6` card padding, `space-y-5` between cards, `pb-24` page bottom

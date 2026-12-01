@@ -195,9 +195,6 @@ export default function Dashboard() {
           className="flex items-center justify-between"
         >
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-hover">
-              Home
-            </p>
             <SparqLogo />
           </div>
           <div className="flex items-center gap-3">
@@ -244,7 +241,7 @@ export default function Dashboard() {
           <div className="relative">
             <EditorialEyebrow className="mb-3 text-brand-hover">
               {activeJourney
-                ? `${activeJourney.title} — Day ${Math.min(activeJourney.journey_day, activeJourney.days)}`
+                ? `${activeJourney.title} · Day ${Math.min(activeJourney.journey_day, activeJourney.days)}`
                 : `Day ${currentDay}`}
             </EditorialEyebrow>
             <p className="max-w-[16rem] font-serif text-[28px] leading-[1.15] text-brand-espresso">

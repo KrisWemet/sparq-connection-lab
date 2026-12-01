@@ -15,19 +15,19 @@ export interface JourneyRecommendation {
 // Pre-written recommendation reasons keyed by journeyId
 const REASONS: Record<string, string> = {
   'safe-in-love':
-    "it works with the part of you that learned to watch instead of rest — so you can finally feel safe enough to stop watching.",
+    "it works with the part of you that learned to watch instead of rest, so you can finally feel safe enough to stop watching.",
   'building-trust':
     "it starts with small moments of trust you can build yourself, one day at a time.",
   'calm-before-closeness':
-    "finding your ground before you let someone in — that's quiet, powerful work.",
+    "finding your ground before you let someone in is quiet, powerful work.",
   'opening-heart':
-    "this journey helps you open the door on your own terms — no pressure, just practice.",
+    "this journey helps you open the door on your own terms. No pressure, just practice.",
   'healing-old-wounds':
-    "we're going to work gently with the things that stayed with you — at your pace, always.",
+    "we're going to work gently with the things that stayed with you, always at your pace.",
   'mixed-feelings':
     "making sense of the push and pull inside you is the first step toward steadier ground.",
   'deepening-good':
-    "you're not here because something is broken — you're here because you want more of what's good.",
+    "you're not here because something is broken. You're here because you want more of what's good.",
   'shared-language':
     "it's practice in saying the real thing, before distance creeps in.",
   'staying-grounded':
@@ -43,7 +43,7 @@ function getReason(journeyId: string): string {
 // Peter's note on the Journey Detail screen — keyed by journeyId
 const PETER_NOTES: Record<string, string> = {
   'safe-in-love':
-    "This is where your real work starts. We're going to build safety from the inside — one day at a time. Come back tomorrow. 🦦",
+    "This is where your real work starts. We're going to build safety from the inside, one day at a time. Come back tomorrow. 🦦",
   'building-trust':
     "Trust gets built one small moment at a time. Tomorrow we start with one. 🦦",
   'calm-before-closeness':
@@ -57,7 +57,7 @@ const PETER_NOTES: Record<string, string> = {
   'deepening-good':
     "There's more here than you think. Let's find it together. 🦦",
   'shared-language':
-    "Saying the true thing — that's the practice. We'll start small. 🦦",
+    "Saying the true thing is the practice. We'll start small. 🦦",
   'staying-grounded':
     "When everything feels like a lot, we go back to basics. One breath, one day. Tomorrow we begin. 🦦",
 };

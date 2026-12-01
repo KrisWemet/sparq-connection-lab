@@ -209,7 +209,7 @@ export function QuestionFlow({ initialProgress, onComplete, knownNames }: Questi
   // When the name question was skipped, Peter still introduces himself.
   const skippedNameIntro = currentIndex === 1 && Boolean(knownFirstName) && !progress.answers[0];
   const peterText = skippedNameIntro
-    ? `Hi ${progress.firstName} — I'm Peter. I'll walk you through the first part. Couple of quick ones first—`
+    ? `Hi ${progress.firstName}, I'm Peter. I'll walk you through the first part. A couple of quick ones first.`
     : getPeterText(question, progress.firstName, progress.partnerName);
   const showBack = currentIndex > 0 && !isBridging;
 
@@ -296,7 +296,7 @@ export function QuestionFlow({ initialProgress, onComplete, knownNames }: Questi
         {question.index === 1 && !isBridging && (
           <div className="space-y-4">
             <div>
-              <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-2">How old are you?</p>
+              <p className="text-sm font-semibold text-brand-hover mb-2">How old are you?</p>
               <div className="flex flex-col gap-2">
                 {['Under 25', '25–34', '35–44', '45+'].map(label => (
                   <button
@@ -314,7 +314,7 @@ export function QuestionFlow({ initialProgress, onComplete, knownNames }: Questi
               </div>
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-2">Your pronouns</p>
+              <p className="text-sm font-semibold text-brand-hover mb-2">Your pronouns</p>
               <div className="flex flex-col gap-2">
                 {['She / Her', 'He / Him', 'They / Them', 'Prefer not to say'].map(label => (
                   <button
@@ -388,7 +388,7 @@ export function QuestionFlow({ initialProgress, onComplete, knownNames }: Questi
 
         {question.index === 2 && !isBridging && awaitingPartnerName && (
           <div className="flex flex-col gap-3">
-            <label className="text-xs font-semibold tracking-widest uppercase text-brand-hover">
+            <label className="text-sm font-semibold text-brand-hover">
               Partner&apos;s name
             </label>
             <input
@@ -435,7 +435,7 @@ export function QuestionFlow({ initialProgress, onComplete, knownNames }: Questi
                   freeTextAnswers: { ...p.freeTextAnswers, [13]: textInput.trim() },
                 }));
                 // Bridge first, then show frequency buttons after it clears
-                playBridge("That matters. Hold onto that — it's exactly why you're here.", () => {
+                playBridge("That matters. Hold onto that. It's exactly why you're here.", () => {
                   setGrowthGoalSubmitted(true);
                 });
               }}

@@ -129,7 +129,7 @@ export function Day14Graduation() {
                         {/* Compound Reveal — the user's own words, then and now (spec §5.3) */}
                         {report.reveal?.narrative && (
                             <div className="rounded-2xl bg-popover border border-growth/20 p-4 shadow-sm">
-                                <p className="text-xs font-bold text-growth-emphasis uppercase tracking-wider mb-3">
+                                <p className="text-sm font-bold text-growth-emphasis mb-3">
                                     Something I kept for you
                                 </p>
                                 {report.reveal.verified && report.reveal.before_quote && (
@@ -183,7 +183,7 @@ export function Day14Graduation() {
 
                         {/* What Peter Noticed */}
                         <div className="rounded-2xl bg-brand-linen border border-brand-primary/10 p-4">
-                            <p className="text-xs font-bold text-brand-hover uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <p className="text-sm font-bold text-brand-hover mb-2 flex items-center gap-1.5">
                                 <Sparkles size={12} />
                                 What Peter Noticed
                             </p>
@@ -193,7 +193,7 @@ export function Day14Graduation() {
 
                         {/* Biggest Growth */}
                         <div className="rounded-2xl bg-growth-subtle border border-growth/20 p-4">
-                            <p className="text-xs font-bold text-growth-emphasis uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <p className="text-sm font-bold text-growth-emphasis mb-2 flex items-center gap-1.5">
                                 <TrendingUp size={12} />
                                 A Change Peter Saw
                             </p>
@@ -202,16 +202,16 @@ export function Day14Graduation() {
 
                         {/* Superpower */}
                         <div className="rounded-2xl bg-insight-subtle border border-insight/20 p-4">
-                            <p className="text-xs font-bold text-growth-emphasis uppercase tracking-wider mb-2">
-                                ✨ One Strength Peter Saw
+                            <p className="text-sm font-bold text-growth-emphasis mb-2">
+                                One strength Peter saw
                             </p>
                             <p className="text-sm text-foreground leading-relaxed">{report.relationship_superpower}</p>
                         </div>
 
                         {/* Next Focus */}
                         <div className="rounded-2xl bg-background border border-border p-4">
-                            <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
-                                Something You Might Explore Next
+                            <p className="text-sm font-bold text-muted-foreground mb-2">
+                                Something you might explore next
                             </p>
                             <p className="text-sm text-foreground leading-relaxed">{report.focus_next}</p>
                         </div>
@@ -219,8 +219,8 @@ export function Day14Graduation() {
                         {/* Recommended Track */}
                         {report.recommended_track && (
                             <div className="rounded-2xl bg-brand-primary p-4 text-white font-bold">
-                                <p className="text-xs font-bold uppercase tracking-wider mb-1 text-white/70">
-                                    Recommended Skill Track
+                                <p className="text-sm font-bold mb-1 text-white/70">
+                                    A skill track to try
                                 </p>
                                 <p className="font-semibold text-base">
                                     {TRACK_LABELS[report.recommended_track] || report.recommended_track}

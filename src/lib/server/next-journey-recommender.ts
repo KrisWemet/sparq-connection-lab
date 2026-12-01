@@ -15,11 +15,11 @@ const PETER_TRANSITION_REASONS: Record<string, string> = {
   'safe-in-love':
     "Now that you've built some safety inside, this one goes deeper into how you connect.",
   'building-trust':
-    "You've been practicing trust — this one builds on that foundation beautifully.",
+    "You've been practicing trust. This one builds on that.",
   'calm-before-closeness':
     "You found your calm. Now let's explore what happens when you bring that calm closer.",
   'opening-heart':
-    "You've been opening up — this one helps you stay open even when it's hard.",
+    "You've been opening up. This one helps you stay open even when it's hard.",
   'healing-old-wounds':
     "That was brave, gentle work. This next one builds on the ground you've made.",
   'mixed-feelings':

@@ -11,7 +11,7 @@ import { PeterAvatar } from '@/components/dashboard/PeterAvatar';
  * no account data is read here.
  */
 const card = 'bg-brand-parchment rounded-3xl border border-brand-primary/10 shadow-sm p-6 space-y-3';
-const eyebrow = 'text-xs font-semibold tracking-widest uppercase text-brand-hover';
+const eyebrow = 'text-sm font-semibold text-brand-hover';
 const item = 'text-sm text-brand-espresso leading-relaxed';
 
 const DESIGNED: Array<[string, string]> = [
@@ -19,12 +19,12 @@ const DESIGNED: Array<[string, string]> = [
   ['Warm pictures and colours', 'Soft light and calm colours are there to help you slow down. Gold shows up when you grow; quieter colours when things are hard.'],
   ['Small steps', 'We make the next step small on purpose, so it is easy to try in real life.'],
   ['"When X happens, I’ll try Y"', 'Tying a step to a moment makes it easier to remember. You pick the moment.'],
-  ['Your own words', 'We show you your own words back — who you want to become, and why it matters to you — at the moments they might help.'],
+  ['Your own words', 'At the moments it might help, we show you your own words: who you want to become, and why it matters to you.'],
   ['Check-ins', 'A few days after you plan something, we ask how it went. If it didn’t happen, that’s information, not failure.'],
   ['One idea at a time', 'Sometimes we offer one idea for something to try. It is always tied to something you said matters, and you can change it or say not now.'],
   ['Next steps', 'When something gets easy for you, we may offer a next step. You can always stay where you are.'],
   ['Stories that fit you', 'Sometimes stories vary so Peter can learn what fits you. Anything he guesses about you is a guess you can see and correct on your Insight Profile.'],
-  ['Honest questions', 'Peter may sometimes point out when what you did and what you said matters to you pulled apart. Once, kindly — and “that doesn’t fit me anymore” is always a good answer.'],
+  ['Honest questions', 'Peter may sometimes point out when what you did and what you said matters to you pulled apart. Once, kindly. “That doesn’t fit me anymore” is always a good answer.'],
 ];
 
 const NEVER: string[] = [
