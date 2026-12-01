@@ -93,7 +93,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       setSession(newSession);
 
-      if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+      // TOKEN_REFRESHED only swaps the token, so don't re-query the profile.
+      // Re-querying fed a loop when a device clock runs ahead: each fresh token
+      // looks expired, so the query refreshed again, which fired this again —
+      // 30 refreshes in 2s, a 429, and a lost reset session (2026-12-01).
+      if (event === 'SIGNED_IN') {
         if (newSession?.user) {
           // Never await Supabase calls inside this callback: supabase-js runs it
           // while holding its auth lock, so a query here waits on the lock and
