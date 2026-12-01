@@ -410,7 +410,14 @@ export function buildPersonalizedPrompt(
 }
 
 // Prompt for silent profile analysis (run after evening reflections)
-export function getProfileAnalysisPrompt(conversationHistory: PeterMessage[]): string {
+export function getProfileAnalysisPrompt(conversationHistory: PeterMessage[], northStarLine?: string | null): string {
+  // The honest challenge (value-gap.ts) needs moments the USER described that
+  // pull against who they said they want to become, in their words.
+  const line = northStarLine?.trim() || null;
+  const gapField = line ? ',\n  "value_gap":            string | null' : '';
+  const gapRule = line
+    ? `\n- "value_gap": ONLY if the USER described something they did, or did not do, recently that pulls against who they said they want to become: "${line}". A short note under 20 words in their words, about what they did (for example "my phone came to dinner"). Never from their mood, never from what Peter said, never about their partner. If it fits that goal, or you are unsure, null.`
+    : '';
   const transcript = conversationHistory
     .map(m => `${m.role === 'user' ? 'User' : 'Peter'}: ${m.content}`)
     .join('\n');
@@ -442,7 +449,7 @@ Return a JSON object with your estimates.
   "memories":             [{ "text": string, "kind": "fact" | "context" | "pattern" | "discovery" | "intention" | "growth", "importance": number }],
   "self_discovery":       string | null,
   "intention":            string | null,
-  "intention_reason":     string | null
+  "intention_reason":     string | null${gapField}
 }
 
 Memory rules (most conversations have nothing worth remembering; an empty list is the normal answer):
@@ -451,7 +458,7 @@ Memory rules (most conversations have nothing worth remembering; an empty list i
 - "importance": 0.2 minor, 0.5 useful, 0.8 central to who they are or what they want.
 - "self_discovery": ONLY a realization the USER stated in their own words (for example "I think I shut down because I'm scared of letting her down"). Keep their wording, under 30 words. Peter's interpretations never count. Otherwise null.
 - "intention": ONLY something the USER chose to try, in their words (for example "Tomorrow I'll ask before I assume"). A plan Peter suggested counts only if the user clearly took it on. Otherwise null.
-- "intention_reason": ONLY if there is an intention AND the USER said why it matters to them, in their words (for example "because I want her to feel heard"). Never write a reason for them. Otherwise null.
+- "intention_reason": ONLY if there is an intention AND the USER said why it matters to them, in their words (for example "because I want her to feel heard"). Never write a reason for them. Otherwise null.${gapRule}
 
 Field meanings (use these to interpret what to infer. Do NOT use these labels in your response):
 - attachment_style: how the user seeks or creates distance when uncertain

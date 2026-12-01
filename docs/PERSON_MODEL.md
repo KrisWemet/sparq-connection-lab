@@ -240,6 +240,7 @@ A setback is represented here (status + learning) — there is no failure table.
 - **Desired identity** reuses `north_stars` (confirmed line) and the identity statement. No new store.
 - **Identity evidence** — new conceptual rows (or `growth_moments` with extra fields): `identity_ref`, `direction` (`consistent` · `inconsistent`), `evidence_ref` (mission/experiment/reflection), `user_interpretation` (what the user said it means, if anything), `asked_at`.
 - Peter only asks about identity evidence for an identity the user named; inconsistent evidence is held privately until the right moment (§6B) and raised as a question.
+  *Built 2026-12-01 (`src/lib/value-gap.ts`):* the evening analysis saves a moment the user described that pulls against their North Star, in their words, as an `inconsistent` row (only with memory on). Peter raises the gap once, kindly, when there are 2+ fresh moments this week, they are calm, it has not been raised for this goal in 14 days, and they have not pushed back on it.
 
 ### 9.4 Environment & conditions, receptivity, capacity — Insight Profile facets
 

@@ -7,6 +7,8 @@ import { maybeExtractBaseline } from '@/lib/server/baseline-snapshot';
 import { loadPrivacyState } from '@/lib/server/privacy';
 import { assessReflectionQuality, getConfidenceBoost } from '@/lib/server/reflection-quality';
 import { VALID_PATTERN_VALUES } from '@/lib/server/attachment-context';
+import { getActiveNorthStar } from '@/lib/server/north-star';
+import { isMissingSchemaError } from '@/lib/server/schema-fallback';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 interface TraitAnalysis {
@@ -30,6 +32,8 @@ interface TraitAnalysis {
   self_discovery?: string | null;
   intention?: string | null;
   intention_reason?: string | null;
+  // Something they did that pulls against their North Star, in their words (value-gap.ts)
+  value_gap?: string | null;
 }
 
 // Traits that would hurt if said clumsily (docs/PERSON_MODEL.md §2).
@@ -102,7 +106,9 @@ export async function analyzeProfileTraits(
       { role: 'assistant', content: eveningPeterResponse },
     ];
 
-    const prompt = getProfileAnalysisPrompt(messages);
+    // Their North Star, only when moments can be stored (value-gap.ts).
+    const northStarLine = privacy.can_store_memories ? await getActiveNorthStar(supabase, userId) : null;
+    const prompt = getProfileAnalysisPrompt(messages, northStarLine);
 
     const raw = await peterChat({
       messages: [
@@ -217,6 +223,20 @@ export async function analyzeProfileTraits(
         if (experiment?.id && reason) {
           await saveExperimentReason(supabase, userId, experiment.id, reason, 'evening');
         }
+      }
+
+      // A moment that pulls against who they want to become, in their words.
+      // Private; Peter may raise it once, kindly, later (value-gap.ts).
+      const gapNote = northStarLine ? cleanUserText(analysis.value_gap, 200) : null;
+      if (northStarLine && gapNote) {
+        const { error: gapError } = await supabase.from('identity_evidence').insert({
+          user_id: userId,
+          identity_line: northStarLine,
+          direction: 'inconsistent',
+          evidence_type: 'reflection',
+          note: gapNote,
+        });
+        if (gapError && !isMissingSchemaError(gapError)) console.error('Value gap save error (non-blocking):', gapError.message);
       }
 
       // Growth Engine — one-time baseline extraction (spec §3.2).

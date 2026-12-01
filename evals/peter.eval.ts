@@ -2,6 +2,7 @@ import { describe, it } from 'vitest';
 import { mkdirSync, writeFileSync } from 'fs';
 import path from 'path';
 import { PETER_SYSTEM_PROMPT as PETER_SHARED_RULES, buildPersonalizedPrompt } from '@/lib/peterService';
+import { buildValueGapBlock } from '@/lib/value-gap';
 import { decideMode } from '@/lib/server/conversation-mode';
 import { peterChat, PETER_MODELS } from '@/lib/openrouter';
 import { findLabelLine, labelRewriteNote } from '@/lib/server/label-check';
@@ -29,6 +30,7 @@ describe.runIf(hasKey)('Peter live evals', () => {
         : PETER_SHARED_RULES;
       const system = base
         + (c.context ? `\n\nContext you already know (do not quote it unless it fits): ${c.context}` : '')
+        + (c.valueGap ? buildValueGapBlock(c.valueGap.line, c.valueGap.notes) : '')
         + (mode.instruction ?? '');
       let reply = '';
       let firstDraft = '';
