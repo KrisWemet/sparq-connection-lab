@@ -414,6 +414,7 @@ Managed via Supabase. Schema defined in `supabase/schema.sql`.
 | `user_reasons` | The user's own reasons, in their words; Deep Why chains (`parent_reason_id`, `depth`, `is_bedrock`) |
 | `identity_evidence` / `growth_arcs` | Steps the user linked to who they want to become; rites of passage they wrote (private, v1.2) |
 | `couple_spaces` / `shared_items` / `interaction_cycles` | "Us" — only what a partner explicitly shared (RLS-enforced; see `docs/RELATIONSHIP_MODEL.md`) |
+| `couple_answers` | Same question, two answers: private until both partners tap Open together (RLS-enforced; `docs/RELATIONSHIP_MODEL.md`) |
 
 ### Row Level Security
 

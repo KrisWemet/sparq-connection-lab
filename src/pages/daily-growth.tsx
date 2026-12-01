@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon, ChevronLeft, CheckCircle, Settings, Flame } from 'lucide-react';
@@ -18,6 +18,7 @@ import { PeterAvatar } from '@/components/dashboard/PeterAvatar';
 import { DayProgressArc } from '@/components/daily/DayProgressArc';
 import { PreviousReflectionCard } from '@/components/daily/PreviousReflectionCard';
 import { EveningCheckin } from '@/components/daily/EveningCheckin';
+import { ShortMorning } from '@/components/daily/ShortMorning';
 import { JourneyCompletion } from '@/components/daily/JourneyCompletion';
 import { BetaFeedbackDialog } from '@/components/beta/BetaFeedbackDialog';
 import { reportPrimaryPathClientError, trackPrimaryPathClientEvent } from '@/lib/beta/primaryPath';
@@ -28,6 +29,7 @@ import { EditorialEyebrow } from '@/components/editorial/EditorialSurface';
 import { TONE } from '@/lib/moment-tone';
 import { cn } from '@/lib/utils';
 import { SharePrompt } from '@/components/shared/SharePrompt';
+import { CoupleQuestionCard } from '@/components/shared/CoupleQuestionCard';
 import { SceneAccent } from '@/components/emotion/EmotionalEnvironment';
 import { SparqLogo } from '@/components/brand/SparqMark';
 import { useVisualEmotion } from '@/components/emotion/VisualEmotionProvider';
@@ -129,6 +131,10 @@ export default function DailyGrowth() {
 
   // Home screen state — shown before the user enters the morning session
   const [showHome, setShowHome] = useState(true);
+  // The short version of the morning (busy or heavy days). The user's choice,
+  // for today only; it counts the day exactly like the full morning.
+  const [shortMorning, setShortMorning] = useState(false);
+  const shortStartedAt = useRef(0);
   const [prevReflection, setPrevReflection] = useState<string | null>(null);
   const [favoriteUsPrompt, setFavoriteUsPrompt] = useState<PlayfulPrompt | null>(null);
   const [playfulDateKey, setPlayfulDateKey] = useState<string | null>(null);
@@ -372,7 +378,8 @@ export default function DailyGrowth() {
 
     analyticsService.trackEvent('daily_morning_read', {
       day: currentDay,
-      session_id: sessionId
+      session_id: sessionId,
+      short_version: shortMorning,
     });
 
     if (sessionId) {
@@ -381,7 +388,12 @@ export default function DailyGrowth() {
         const res = await fetch('/api/daily/session/morning-viewed', {
           method: 'POST',
           headers,
-          body: JSON.stringify({ session_id: sessionId }),
+          body: JSON.stringify({
+            session_id: sessionId,
+            ...(shortMorning
+              ? { short_version: true, short_seconds: Math.round((Date.now() - shortStartedAt.current) / 1000) }
+              : {}),
+          }),
         });
         if (res.ok) {
           // Set journey-specific evening opener if available
@@ -396,6 +408,8 @@ export default function DailyGrowth() {
             journey_id: journeyId,
             trigger_set: false,
           });
+          // Short version: send them out with the step ("come back tonight").
+          if (shortMorning) setJustCommitted(true);
           setPhase('evening');
           return;
         }
@@ -493,13 +507,15 @@ export default function DailyGrowth() {
     }
   };
 
-  const handleCompleteDay = async () => {
+  // `shortEvening` comes from the one-line evening check-in. It finishes the
+  // day the same way the full chat does, so the journey moves forward.
+  const handleCompleteDay = async (shortEvening?: { reflection: string; seconds: number }) => {
     if (!user || isSaving) return;
     setIsSaving(true);
 
     const userMsgs = eveningMessages.filter(m => m.role === 'user');
     const peterMsgs = eveningMessages.filter(m => m.role === 'assistant');
-    const lastUserMsg = userMsgs[userMsgs.length - 1]?.content || '';
+    const lastUserMsg = shortEvening ? shortEvening.reflection : userMsgs[userMsgs.length - 1]?.content || '';
     const lastPeterMsg = peterMsgs[peterMsgs.length - 1]?.content || '';
     setJustReflected(lastUserMsg);
 
@@ -512,7 +528,10 @@ export default function DailyGrowth() {
           body: JSON.stringify({
             session_id: sessionId,
             evening_reflection: lastUserMsg,
-            evening_peter_response: lastPeterMsg,
+            // The check-in already saved Peter's reply to the short evening.
+            ...(shortEvening
+              ? { short_version: true, short_seconds: shortEvening.seconds }
+              : { evening_peter_response: lastPeterMsg }),
             completion_local_date: localDateString(),
           }),
         });
@@ -550,6 +569,7 @@ export default function DailyGrowth() {
             session_id: sessionId,
             is_graduation: currentDay >= 14,
             journey_completed: payload.journey_completed || false,
+            short_version: Boolean(shortEvening),
           });
           if (currentDay === 1) {
             void trackPrimaryPathClientEvent('beta_primary_day1_completed', {
@@ -558,6 +578,12 @@ export default function DailyGrowth() {
           }
           return;
         }
+      }
+
+      // The check-in itself was saved; if finishing failed, go home as before.
+      if (shortEvening) {
+        router.push('/dashboard');
+        return;
       }
 
       // Silent profile analysis
@@ -701,10 +727,23 @@ export default function DailyGrowth() {
             <div className="relative mt-6 flex items-center justify-between gap-3 border-t border-brand-primary/10 pt-4">
               <span className="text-sm text-brand-taupe">5 min morning page</span>
               <button
-                onClick={() => setShowHome(false)}
+                onClick={() => { setShortMorning(false); setShowHome(false); }}
                 className="rounded-[22px] bg-brand-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 Start Morning Story
+              </button>
+            </div>
+            <div className="relative mt-1 text-right">
+              <button
+                type="button"
+                onClick={() => {
+                  shortStartedAt.current = Date.now();
+                  setShortMorning(true);
+                  setShowHome(false);
+                }}
+                className="press inline-flex min-h-[44px] items-center text-sm font-semibold text-brand-text-secondary underline underline-offset-4"
+              >
+                Busy day? Try the short version.
               </button>
             </div>
           </motion.section>
@@ -735,13 +774,16 @@ export default function DailyGrowth() {
             </p>
           </div>
 
-          {favoriteUsPrompt && playfulDateKey && (
-            <FavoriteUsCard
-              prompt={favoriteUsPrompt}
-              dateKey={playfulDateKey}
-              surface="daily_growth"
-            />
-          )}
+          {/* Linked couples get the shared question; everyone else keeps Favorite Us. */}
+          <CoupleQuestionCard
+            whenUnlinked={favoriteUsPrompt && playfulDateKey ? (
+              <FavoriteUsCard
+                prompt={favoriteUsPrompt}
+                dateKey={playfulDateKey}
+                surface="daily_growth"
+              />
+            ) : null}
+          />
 
           {(prevReflection || currentDay > 1) && (
             <PreviousReflectionCard
@@ -751,6 +793,19 @@ export default function DailyGrowth() {
           )}
         </div>
       </div>
+    );
+  }
+
+  if (phase === 'morning' && shortMorning && !isGenerating) {
+    return (
+      <ShortMorning
+        day={currentDay}
+        morningAction={morningAction}
+        morningStory={morningStory}
+        onCommit={handleMorningRead}
+        onChooseFull={() => setShortMorning(false)}
+        onBack={() => setShowHome(true)}
+      />
     );
   }
 
@@ -972,6 +1027,18 @@ export default function DailyGrowth() {
                       <p className="mt-3 text-center text-xs leading-relaxed text-brand-taupe">
                         {practiceCopy.reminder}
                       </p>
+
+                      {sessionId && (
+                        <div className="mt-2 text-center">
+                          <button
+                            type="button"
+                            onClick={() => setPhase('evening-checkin')}
+                            className="press inline-flex min-h-[44px] items-center text-sm font-semibold text-brand-text-secondary underline underline-offset-4"
+                          >
+                            Short on time? Answer in one line.
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -1008,7 +1075,7 @@ export default function DailyGrowth() {
                         Your reflection is complete.
                       </p>
                       <button
-                        onClick={handleCompleteDay}
+                        onClick={() => handleCompleteDay()}
                         disabled={isSaving}
                         className="w-full bg-brand-primary text-white font-bold py-4 rounded-2xl hover:bg-brand-hover transition-colors disabled:opacity-50 text-base"
                       >
@@ -1023,7 +1090,7 @@ export default function DailyGrowth() {
                       className="px-4 py-4 border-t border-brand-primary/10 bg-brand-linen"
                     >
                       <button
-                        onClick={handleCompleteDay}
+                        onClick={() => handleCompleteDay()}
                         disabled={isSaving}
                         className="w-full bg-brand-primary text-white font-bold py-4 rounded-2xl hover:bg-brand-hover transition-colors disabled:opacity-50 text-base"
                       >
@@ -1051,10 +1118,9 @@ export default function DailyGrowth() {
                 morningAction={morningAction}
                 journeyTitle={journeyTitle}
                 triggerMoment={triggerMoment || undefined}
-                onComplete={() => {
-                  fireElegantConfetti();
-                  router.push('/dashboard');
-                }}
+                onComplete={(reflection, seconds) => handleCompleteDay({ reflection, seconds })}
+                onSwitchToFull={() => setPhase('evening')}
+                isFinishing={isSaving}
               />
             </motion.div>
           )}

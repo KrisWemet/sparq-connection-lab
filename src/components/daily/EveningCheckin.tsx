@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Moon, CheckCircle } from 'lucide-react';
 import { PeterAvatar } from '@/components/dashboard/PeterAvatar';
@@ -9,11 +9,16 @@ interface EveningCheckinProps {
   morningAction: string;
   journeyTitle?: string | null;
   triggerMoment?: string;
-  onComplete: () => void;
+  /** Called with the user's words and how long the check-in took, in seconds. */
+  onComplete: (reflection: string, seconds: number) => void;
+  /** Offered on the first step: go to the full reflection chat instead. */
+  onSwitchToFull?: () => void;
+  isFinishing?: boolean;
 }
 
-export function EveningCheckin({ sessionId, morningAction, journeyTitle, triggerMoment, onComplete }: EveningCheckinProps) {
-  const [step, setStep] = useState<'practice' | 'reflect' | 'response' | 'done'>('practice');
+export function EveningCheckin({ sessionId, morningAction, journeyTitle, triggerMoment, onComplete, onSwitchToFull, isFinishing = false }: EveningCheckinProps) {
+  const startedAt = useRef(Date.now());
+  const [step, setStep] = useState<'practice' | 'reflect' | 'response'>('practice');
   const [practiceAttempted, setPracticeAttempted] = useState<boolean | null>(null);
   const [reflectionText, setReflectionText] = useState('');
   const [peterResponse, setPeterResponse] = useState('');
@@ -127,6 +132,18 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
                   Not today — and that&apos;s okay
                 </button>
               </div>
+
+              {onSwitchToFull && (
+                <div className="text-center">
+                  <button
+                    type="button"
+                    onClick={onSwitchToFull}
+                    className="press inline-flex min-h-[44px] items-center text-sm font-semibold text-brand-text-secondary underline underline-offset-4"
+                  >
+                    Want the full reflection instead?
+                  </button>
+                </div>
+              )}
             </motion.div>
           )}
 
@@ -193,15 +210,14 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
                 transition={{ delay: 1.5, duration: 0.6 }}
               >
                 <button
-                  onClick={() => {
-                    setStep('done');
-                    onComplete();
-                  }}
-                  className="w-full bg-brand-primary text-white font-bold py-4 rounded-2xl hover:bg-brand-hover transition-colors text-base"
+                  // Stays on this step while the day is saved; the page moves on.
+                  onClick={() => onComplete(reflectionText.trim(), Math.round((Date.now() - startedAt.current) / 1000))}
+                  disabled={isFinishing}
+                  className="w-full bg-brand-primary text-white font-bold py-4 rounded-2xl hover:bg-brand-hover transition-colors disabled:opacity-50 text-base"
                 >
                   <span className="flex items-center justify-center gap-2">
                     <CheckCircle size={18} />
-                    Done for today
+                    {isFinishing ? 'Saving...' : 'Done for today'}
                   </span>
                 </button>
               </motion.div>

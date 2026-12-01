@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { ChevronLeft } from 'lucide-react';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import { PeterAvatar } from '@/components/dashboard/PeterAvatar';
+import { CoupleQuestionCard } from '@/components/shared/CoupleQuestionCard';
 import { buildAuthedHeaders } from '@/lib/api-auth';
 import { useAuth } from '@/lib/auth-context';
 import { cn } from '@/lib/utils';
@@ -131,6 +132,7 @@ export default function UsPage() {
               <p className="text-center text-xs text-brand-text-secondary">
                 Linked with {partnerName} · <Link href="/join-partner" className="underline underline-offset-2">Manage link</Link>
               </p>
+              <CoupleQuestionCard showHistory />
               <section className={cn(card, 'space-y-3')}>
                 <div className="flex items-center gap-3">
                   <PeterAvatar mood="afternoon" size={32} />
