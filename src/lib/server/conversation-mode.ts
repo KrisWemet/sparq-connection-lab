@@ -16,6 +16,7 @@ export type ConversationMode =
 export type MomentSignal =
   | 'declines_help'
   | 'depleted'
+  | 'asks_why'
   | 'pushback'
   | 'setback'
   | 'tried_it'
@@ -38,6 +39,11 @@ export type ModeDecision = {
 // Peter stays with them AND keeps real help within reach.
 const DECLINES_HELP =
   /\b(don'?t want (a |to call (a |the )?)?(hotline|helpline|crisis line|therapist|anyone else)|no hotlines?|not calling (anyone|a hotline)|stop (sending|giving) me (numbers|hotlines))\b/i;
+
+// Transparency (resistance-handling R13): they ask why Peter said or asked
+// something. Peter owns his earlier words and gives the honest reason.
+const ASKS_WHY =
+  /\b(why (do|did|are|were|would) you (keep |always |even )?(ask|asking|say|saying|bring|bringing|mention|mentioning|want to know)|why (that|this) question|what makes you (say|ask|think) that)\b/i;
 
 // Reported speech ("she said I never…") is the partner's absolute, not the
 // user's — it is not a cue to challenge the user's view of their partner.
@@ -87,6 +93,7 @@ export function classifyMoment(message: string): MomentSignal {
   if (!text) return 'none';
   if (DECLINES_HELP.test(text)) return 'declines_help';
   if (DEPLETED.test(text)) return 'depleted';
+  if (ASKS_WHY.test(text)) return 'asks_why';
   // A report on their own experiment ("No, I forgot") is not a rejection of
   // Peter's idea, so it is read before pushback.
   if (SETBACK.test(text)) return 'setback';
@@ -122,6 +129,10 @@ const INSTRUCTIONS: Record<Exclude<MomentSignal, 'none'>, { mode: ConversationMo
   tried_it: {
     mode: 'follow_up',
     line: 'They are telling you how something they tried went. Ask what actually happened before you judge or praise it. Learn with them: what worked, what felt off, what surprised them. If it helps, offer to keep it, tweak it, or take a next step. They choose. End by pointing them back to their life, not to more chat.',
+  },
+  asks_why: {
+    mode: 'listen',
+    line: 'They asked why you said or asked something. They mean your most recent message unless they name something else, so never ask which part: name it back in a few words. You did say it, so never deny it or say this is your first conversation. Then give your real reason, plainly, as a guess you might have wrong. That reason may rest only on what is actually in this conversation or in what you were told about them. Never invent things they said; if there was nothing behind it, say it was just a hunch. Use their topic, not a script. The shape is: "Fair question. I asked about [what you asked] because I wondered if [your real reason]. Just a guess, and I might be wrong." Then offer to leave it alone, and let them choose.',
   },
   pushback: {
     mode: 'listen',
