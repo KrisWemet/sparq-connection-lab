@@ -113,21 +113,21 @@ function getLearningContent(concept: ConceptItem, cycle: number, tierDepth: numb
 
   if (tierDepth === 0) {
     // Roots — awareness and understanding
-    if (cycle === 0) return `Today we explore **${concept.title}** — ${base.toLowerCase()}.\n\n${example}\n\nThis is one of the foundational skills for ${contextLower}. You don't need to master it today — just begin to notice how it shows up in your life.`;
+    if (cycle === 0) return `Today we explore **${concept.title}**: ${base.toLowerCase()}.\n\n${example}\n\nThis is one of the foundational skills for ${contextLower}. You don't need to master it today, just begin to notice how it shows up in your life.`;
     if (cycle === 1) return `Welcome back to **${concept.title}**. Now that you've been introduced, it's time to observe it more intentionally within the context of ${contextLower}.\n\n${example}\n\nToday, focus on noticing one specific moment where this shows up naturally. Awareness is the first step toward growth.`;
     return `You've been sitting with **${concept.title}** for a while now. Today, reflect on what you've noticed about your habits regarding ${contextLower}.\n\n${base}. What patterns are emerging? What surprises you about your own relationship with this concept?`;
   }
 
   if (tierDepth === 1) {
     // Growth — practice and application
-    if (cycle === 0) return `You've built awareness of **${concept.title}** — now it's time to practice it deliberately.\n\n${base}.\n\nThe difference between knowing and doing is practice. Today, you'll move from understanding to intentional action. Growth happens in the doing.`;
-    if (cycle === 1) return `Today we push deeper into **${concept.title}**. You've practiced the basics — now let's add nuance.\n\n${example}\n\nNotice the edges: where does this skill feel natural? Where does it still feel effortful? The friction points are where the real growth lives.`;
-    return `You're building real skill with **${concept.title}**. Today, apply it in a situation that feels slightly challenging.\n\n${base}. Stretch beyond your comfort zone — not recklessly, but courageously. This is how practice becomes capability.`;
+    if (cycle === 0) return `You've built awareness of **${concept.title}**. Now it's time to practice it deliberately.\n\n${base}.\n\nThe difference between knowing and doing is practice. Today, you'll move from understanding to intentional action. Growth happens in the doing.`;
+    if (cycle === 1) return `Today we push deeper into **${concept.title}**. You've practiced the basics. Now let's add nuance.\n\n${example}\n\nNotice the edges: where does this skill feel natural? Where does it still feel effortful? The friction points are where the real growth lives.`;
+    return `You're building real skill with **${concept.title}**. Today, apply it in a situation that feels slightly challenging.\n\n${base}. Stretch beyond your comfort zone, not recklessly, but courageously. This is how practice becomes capability.`;
   }
 
   // Bloom — integration and embodiment
-  if (cycle === 0) return `You've practiced **${concept.title}** extensively. Now it's time to make it part of who you are — not just something you do.\n\n${base}.\n\nAt this stage, the goal is fluency. When this skill becomes natural, it transforms not just conversations but the entire texture of your relationship.`;
-  if (cycle === 1) return `Today, explore how **${concept.title}** connects to other skills you've developed.\n\n${example}\n\nMastery isn't about perfecting one skill in isolation — it's about weaving skills together so they reinforce each other naturally.`;
+  if (cycle === 0) return `You've practiced **${concept.title}** extensively. Now it's time to make it part of who you are, not just something you do.\n\n${base}.\n\nAt this stage, the goal is fluency. When this skill becomes natural, it transforms not just conversations but the entire texture of your relationship.`;
+  if (cycle === 1) return `Today, explore how **${concept.title}** connects to other skills you've developed.\n\n${example}\n\nMastery isn't about perfecting one skill in isolation. It's about weaving skills together so they reinforce each other naturally.`;
   return `You're ready to own **${concept.title}** fully. Today, consider how you'd share this skill with someone else.\n\n${base}. Teaching deepens understanding. When you can articulate why this matters in your own words, it's truly yours.`;
 }
 
@@ -135,17 +135,17 @@ function getWhyItMatters(concept: ConceptItem, cycle: number, tierDepth: number,
   const contextLower = journeyTitle ? journeyTitle.toLowerCase() : 'relationship';
 
   if (tierDepth === 0) {
-    if (cycle === 0) return `Noticing comes first. You can't change what you can't see — and every time you spot ${concept.title.toLowerCase()} in a real moment, you're already practicing. This isn't about getting it perfect. It's about showing up on purpose.`;
+    if (cycle === 0) return `Noticing comes first. You can't change what you can't see, and every time you spot ${concept.title.toLowerCase()} in a real moment, you're already practicing. This isn't about getting it perfect. It's about showing up on purpose.`;
     if (cycle === 1) return `The more you notice ${concept.title.toLowerCase()} in your daily life, the more naturally it improves ${contextLower}. Awareness is the seed of change.`;
     return `You're building the foundation that ${contextLower} rests on. Without awareness of ${concept.title.toLowerCase()}, deeper practice would be guesswork.`;
   }
   if (tierDepth === 1) {
-    if (cycle === 0) return `Knowledge without practice fades. Practice is where understanding ${concept.title.toLowerCase()} becomes yours — even when it feels a little uncomfortable.`;
+    if (cycle === 0) return `Knowledge without practice fades. Practice is where understanding ${concept.title.toLowerCase()} becomes yours, even when it feels a little uncomfortable.`;
     if (cycle === 1) return `You're in the messy middle, where practice feels a little awkward. That awkward feeling is what learning feels like. Every time you choose ${concept.title.toLowerCase()}, it becomes a little more like you.`;
     return `The more you practice ${concept.title.toLowerCase()}, the less effort it takes. One day you'll notice you did it without even thinking. You're closer than you think.`;
   }
   if (cycle === 0) return `When ${concept.title.toLowerCase()} becomes second nature, it stops being a skill you deploy and becomes part of your relational identity. That's the shift from practice to presence.`;
-  if (cycle === 1) return `Integration means you don't have to think about ${concept.title.toLowerCase()} — you just live it. This is the level of mastery that creates lasting, deeply satisfying partnerships.`;
+  if (cycle === 1) return `Integration means you don't have to think about ${concept.title.toLowerCase()}. You just live it. This is the level of mastery that creates lasting, deeply satisfying partnerships.`;
   return `You're at the level where ${concept.title.toLowerCase()} is woven into everything. And it often ripples into other relationships in your life, too.`;
 }
 
@@ -167,8 +167,8 @@ function getActivityInstructions(concept: ConceptItem, cycle: number, tierDepth:
 
   if (tierDepth === 0) {
     // Roots — observation and awareness
-    if (cycle === 0) return `**Step 1:** Take a quiet moment (2-3 minutes) and think about ${concept.title.toLowerCase()} in regards to ${contextLower}. When does it show up naturally? When is it missing?\n\n**Step 2:** Share one observation with your partner. Keep it simple — "I noticed that..." or "I've been thinking about..."\n\n**Step 3:** Listen to their response without planning what to say next. Just receive it.`;
-    if (cycle === 1) return `**Step 1:** Set an intention to notice ${concept.title.toLowerCase()} three times today — once in the morning, once in the afternoon, once in the evening.\n\n**Step 2:** After each moment, jot down a quick note about how it influenced ${contextLower}.\n\n**Step 3:** At the end of the day, share your favorite observation with your partner.`;
+    if (cycle === 0) return `**Step 1:** Take a quiet moment (2-3 minutes) and think about ${concept.title.toLowerCase()} in regards to ${contextLower}. When does it show up naturally? When is it missing?\n\n**Step 2:** Share one observation with your partner. Keep it simple: "I noticed that..." or "I've been thinking about..."\n\n**Step 3:** Listen to their response without planning what to say next. Just receive it.`;
+    if (cycle === 1) return `**Step 1:** Set an intention to notice ${concept.title.toLowerCase()} three times today: once in the morning, once in the afternoon, once in the evening.\n\n**Step 2:** After each moment, jot down a quick note about how it influenced ${contextLower}.\n\n**Step 3:** At the end of the day, share your favorite observation with your partner.`;
     return `**Step 1:** Reflect on everything you've noticed about ${concept.title.toLowerCase()} so far. What pattern stands out most for ${contextLower}?\n\n**Step 2:** Share this pattern with your partner and ask: "Does this match what you see?"\n\n**Step 3:** Together, identify one thing you both want to be more intentional about going forward.`;
   }
 
@@ -180,8 +180,8 @@ function getActivityInstructions(concept: ConceptItem, cycle: number, tierDepth:
   }
 
   // Bloom — integration and teaching
-  if (cycle === 0) return `**Step 1:** Go through an entire day treating ${concept.title.toLowerCase()} as your default mode — not just with your partner, but in all interactions.\n\n**Step 2:** At the end of the day, reflect: Where did it feel natural? Where did you have to consciously remember?\n\n**Step 3:** Share with your partner what you learned about yourself. How has your relationship with this skill evolved?`;
-  if (cycle === 1) return `**Step 1:** Think about how ${concept.title.toLowerCase()} connects to other skills you've practiced. Write down at least two connections.\n\n**Step 2:** Share these connections with your partner. Ask them what connections they see.\n\n**Step 3:** Together, create a "personal practice" — a daily micro-ritual (under 2 minutes) that weaves multiple skills together.`;
+  if (cycle === 0) return `**Step 1:** Go through an entire day treating ${concept.title.toLowerCase()} as your default mode, not just with your partner, but in all interactions.\n\n**Step 2:** At the end of the day, reflect: Where did it feel natural? Where did you have to consciously remember?\n\n**Step 3:** Share with your partner what you learned about yourself. How has your relationship with this skill evolved?`;
+  if (cycle === 1) return `**Step 1:** Think about how ${concept.title.toLowerCase()} connects to other skills you've practiced. Write down at least two connections.\n\n**Step 2:** Share these connections with your partner. Ask them what connections they see.\n\n**Step 3:** Together, create a "personal practice": a daily micro-ritual (under 2 minutes) that weaves multiple skills together.`;
   return `**Step 1:** Imagine you're explaining ${concept.title.toLowerCase()} to a close friend who's struggling in their relationship. What would you say? Write it in your own words.\n\n**Step 2:** Share what you wrote with your partner. Let them add to it or refine it.\n\n**Step 3:** Reflect together: How is your relationship different now than when you started working on this?`;
 }
 

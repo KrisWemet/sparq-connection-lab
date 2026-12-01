@@ -119,7 +119,7 @@ export default function CommunicationJourney() {
           description: "Beginning difficult conversations gently to prevent defensiveness",
           icon: <ShieldCheck className="w-5 h-5 text-emerald-500" />,
           color: "emerald",
-          example: "Instead of 'You forgot to call the plumber again,' starting with 'I know we've both been busy — I'd love to figure out together how we can stay on top of household tasks.'",
+          example: "Instead of 'You forgot to call the plumber again,' starting with 'I know we've both been busy. I'd love to figure out together how we can stay on top of household tasks.'",
           story: "The plumber still hadn't been called, and the drip, drip, drip had kept Zoe up all night. \"You forgot again\" was ready to go. She started softer instead: \"We've both been slammed. Can we figure out who calls the plumber?\" Isaac winced. \"That's on me. I'll call at lunch.\"",
         },
         {
@@ -134,7 +134,7 @@ export default function CommunicationJourney() {
         {
           id: "meta-communication",
           title: "Meta-Communication",
-          description: "Talking about how you communicate — noticing and naming patterns in real time",
+          description: "Talking about how you communicate: noticing and naming patterns in real time",
           icon: <Waypoints className="w-5 h-5 text-brand-primary" />,
           color: "purple",
           example: "Pausing mid-disagreement to say 'I notice we're both getting louder and faster. Can we slow down? I want to actually hear what you're saying.'",
@@ -155,7 +155,7 @@ export default function CommunicationJourney() {
           description: "Making repair attempts during heated moments instead of waiting until you've calmed down",
           icon: <CornerDownRight className="w-5 h-5 text-sky-500" />,
           color: "sky",
-          example: "In the middle of a tense exchange, saying 'Wait — I don't like where this is going. You matter more to me than being right. Can we restart?'",
+          example: "In the middle of a tense exchange, saying 'Wait. I don't like where this is going. You matter more to me than being right. Can we restart?'",
           story: "The fight about the guest list was getting sharp. Jordan felt their heart pounding and heard their own voice rise. They stopped. \"Wait. I don't like where this is going. You matter more to me than being right.\" Priya's face softened into a tired smile. \"Restart?\"",
         },
         {
@@ -180,7 +180,7 @@ export default function CommunicationJourney() {
           description: "Having conversations that create new understanding neither partner had before",
           icon: <Sparkles className="w-5 h-5 text-amber-500" />,
           color: "amber",
-          example: "A conversation about weekend plans evolves into discovering that you both crave more spontaneity — something neither had articulated before — and co-creating a new ritual around it.",
+          example: "A conversation about weekend plans evolves into discovering that you both crave more spontaneity, something neither had articulated before, and co-creating a new ritual around it.",
           story: "Sam and Theo started planning a normal weekend: groceries, laundry, a walk with the dog. Halfway through, Theo said, \"I miss doing things we didn't plan.\" Sam lit up. He'd been feeling the same. They made a new rule on the spot: one surprise Saturday a month.",
         },
         {
@@ -189,7 +189,7 @@ export default function CommunicationJourney() {
           description: "Being fully present with your partner's experience without needing to fix, advise, or redirect",
           icon: <HandHeart className="w-5 h-5 text-rose-500" />,
           color: "rose",
-          example: "When your partner is processing grief, sitting with them in silence, holding their hand, and resisting the urge to say 'It'll be okay' — just being present with what is.",
+          example: "When your partner is processing grief, sitting with them in silence, holding their hand, and resisting the urge to say 'It'll be okay', just being present with what is.",
           story: "When Daniel's father died, Aiko wanted badly to say the right thing. She kept almost saying, \"It'll be okay.\" Instead she sat beside him and held his hand. The quiet didn't need filling. Later he told her it was what helped most.",
         },
         {
@@ -198,8 +198,8 @@ export default function CommunicationJourney() {
           description: "Consciously creating and telling the story of your relationship together",
           icon: <Mic className="w-5 h-5 text-brand-primary" />,
           color: "purple",
-          example: "Regularly revisiting how you met, what you've overcome, and where you're headed — weaving a shared narrative that gives meaning to your journey together.",
-          story: "Every anniversary, Mateo and Clara tell the story of the night they met: the rain, the wrong bus, the soggy umbrella. Then they add one new chapter — what they got through this year. The story keeps growing, and so do they.",
+          example: "Regularly revisiting how you met, what you've overcome, and where you're headed: weaving a shared narrative that gives meaning to your journey together.",
+          story: "Every anniversary, Mateo and Clara tell the story of the night they met: the rain, the wrong bus, the soggy umbrella. Then they add one new chapter. What they got through this year. The story keeps growing, and so do they.",
         },
         {
           id: "communicating-across-difference",
@@ -207,7 +207,7 @@ export default function CommunicationJourney() {
           description: "Communicating effectively across fundamental differences in personality, values, or style",
           icon: <Scale className="w-5 h-5 text-emerald-500" />,
           color: "emerald",
-          example: "One partner processes externally, the other internally. Instead of clashing, saying 'I need to talk this through out loud — can you listen while I think? Then I'd love to hear what comes up for you after you've had a moment.'",
+          example: "One partner processes externally, the other internally. Instead of clashing, saying 'I need to talk this through out loud. Can you listen while I think? Then I'd love to hear what comes up for you after you've had a moment.'",
           story: "Anna thinks out loud. Kofi thinks quietly. For years, that meant clashing. Now Anna says, \"I need to talk this out. Can you just listen?\" And later Kofi says, \"I've had time to think. Here's what came up.\" Two different ways, one team.",
         },
         {
@@ -222,7 +222,7 @@ export default function CommunicationJourney() {
         {
           id: "relational-attunement",
           title: "Relational Attunement",
-          description: "Sensing what your partner needs before they ask — and checking rather than assuming",
+          description: "Sensing what your partner needs before they ask, and checking rather than assuming",
           icon: <Ear className="w-5 h-5 text-sky-500" />,
           color: "sky",
           example: "Noticing your partner seems quieter than usual after a family dinner and gently asking 'You seem like something's on your mind. Want to talk, or would you rather just be together quietly?'",

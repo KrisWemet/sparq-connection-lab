@@ -28,7 +28,7 @@ export default function PowerDynamicsJourney() {
           description: "Seeing the often-invisible ways power flows between you and your partner in daily life",
           icon: <Eye className="w-5 h-5 text-blue-500" />,
           color: "blue",
-          example: "Who decides where to eat? Who manages the calendar? Who initiates sex? Who has the final word on finances? Power isn't always dramatic — it often lives in small, daily decisions. Noticing these patterns is the first step to choosing them consciously.",
+          example: "Who decides where to eat? Who manages the calendar? Who initiates sex? Who has the final word on finances? Power isn't always dramatic. It often lives in small, daily decisions. Noticing these patterns is the first step to choosing them consciously.",
           story: "Hannah and Raj sat down with a list: who picks restaurants, who books the vet, who decides on big purchases. Hannah's name was on almost every line. Neither had planned it that way. \"Huh,\" Raj said. \"That's a lot of deciding for one person.\"",
         },
         {
@@ -55,7 +55,7 @@ export default function PowerDynamicsJourney() {
           description: "Understanding the power dynamic hidden in who pursues and who retreats during conflict",
           icon: <ArrowRightLeft className="w-5 h-5 text-red-500" />,
           color: "red",
-          example: "One partner demands attention or resolution; the other withdraws. The pursuer feels powerless ('They won't engage'); the withdrawer feels powerless ('They won't stop'). Both experience a lack of power — understanding this breaks the cycle.",
+          example: "One partner demands attention or resolution; the other withdraws. The pursuer feels powerless ('They won't engage'); the withdrawer feels powerless ('They won't stop'). Both experience a lack of power: understanding this breaks the cycle.",
           story: "The more Zoe pushed to talk, the more Isaac went silent. The more he went silent, the harder she pushed. Both felt stuck and powerless. One night Zoe said, \"We're both losing here.\" Isaac nodded. \"Let's find a different dance.\"",
         },
         {
@@ -99,7 +99,7 @@ export default function PowerDynamicsJourney() {
           icon: <Scale className="w-5 h-5 text-amber-500" />,
           color: "amber",
           example: "Making the invisible visible: listing every task (mental, emotional, logistical) and jointly deciding who owns what. Not splitting 50/50 necessarily, but creating a system both partners feel is fair and sustainable. Reviewing monthly.",
-          story: "Ellie and Jo wrote every household task on sticky notes — even the invisible ones, like \"remembers birthdays.\" Then they divided them in a way that felt fair to both. Not exactly half and half. But fair. The fridge door is covered in their system now.",
+          story: "Ellie and Jo wrote every household task on sticky notes, even the invisible ones, like \"remembers birthdays.\" Then they divided them in a way that felt fair to both. Not exactly half and half. But fair. The fridge door is covered in their system now.",
         },
         {
           id: "using-power-well",
@@ -113,7 +113,7 @@ export default function PowerDynamicsJourney() {
         {
           id: "reclaiming-voice",
           title: "Reclaiming Your Voice",
-          description: "For the partner who tends to defer — learning to express opinions, needs, and disagreements directly",
+          description: "For the partner who tends to defer: learning to express opinions, needs, and disagreements directly",
           icon: <Compass className="w-5 h-5 text-brand-hover" />,
           color: "indigo",
           example: "Practicing 'I want' and 'I don't want' statements: 'I want to spend the holiday differently this year.' 'I don't want to take that on right now.' Starting small and building toward bigger assertions. Voice reclamation is a muscle that strengthens with use.",
@@ -122,7 +122,7 @@ export default function PowerDynamicsJourney() {
         {
           id: "making-space",
           title: "Making Space for Your Partner",
-          description: "For the partner who tends to dominate — learning to pause, ask, and truly defer",
+          description: "For the partner who tends to dominate: learning to pause, ask, and truly defer",
           icon: <Shield className="w-5 h-5 text-emerald-500" />,
           color: "emerald",
           example: "Instead of stating your preference first (which often becomes the default), asking 'What do you think?' and sitting with silence while they formulate their answer. Not offering your opinion until they've fully expressed theirs.",
@@ -131,11 +131,11 @@ export default function PowerDynamicsJourney() {
         {
           id: "decision-making-models",
           title: "Shared Decision-Making Models",
-          description: "Creating explicit systems for how you make decisions together — big and small",
+          description: "Creating explicit systems for how you make decisions together: big and small",
           icon: <Lightbulb className="w-5 h-5 text-brand-primary" />,
           color: "purple",
           example: "Establishing categories: Individual decisions (each partner has full autonomy), consultation decisions (one decides after hearing the other), and joint decisions (both must agree). This framework prevents both over-control and under-involvement.",
-          story: "Mateo and Clara sorted decisions into three piles. Some are just Mateo's, like his fishing gear. Some are just Clara's. The big ones — like the house — they only decide together. Fewer fights. More trust.",
+          story: "Mateo and Clara sorted decisions into three piles. Some are just Mateo's, like his fishing gear. Some are just Clara's. The big ones, like the house, they only decide together. Fewer fights. More trust.",
         },
       ],
     },
@@ -150,8 +150,8 @@ export default function PowerDynamicsJourney() {
           description: "Letting power shift naturally between partners depending on context, strength, and situation",
           icon: <ArrowRightLeft className="w-5 h-5 text-blue-500" />,
           color: "blue",
-          example: "In a healthy relationship, power flows like water — one partner leads on finances because they're skilled there; the other leads on social planning. During a health crisis, the well partner takes more. Fluidity, not rigidity, is the goal.",
-          story: "Grace handles the money because she's great at it. Luis plans their social life. When Grace got sick last winter, Luis took over the bills for a while, then handed them back. Power moved like water — to wherever it was needed.",
+          example: "In a healthy relationship, power flows like water, one partner leads on finances because they're skilled there; the other leads on social planning. During a health crisis, the well partner takes more. Fluidity, not rigidity, is the goal.",
+          story: "Grace handles the money because she's great at it. Luis plans their social life. When Grace got sick last winter, Luis took over the bills for a while, then handed them back. Power moved like water, to wherever it was needed.",
         },
         {
           id: "power-in-intimacy",
@@ -168,7 +168,7 @@ export default function PowerDynamicsJourney() {
           description: "Creating a relationship where both partners feel they have genuine voice, choice, and agency",
           icon: <Scale className="w-5 h-5 text-emerald-500" />,
           color: "emerald",
-          example: "Equity isn't identical roles — it's both partners feeling that the arrangement is fair. Regular check-ins: 'Do you feel heard in our relationship? Is there an area where you feel you have too much or too little say?' Equity is an ongoing conversation, not a fixed state.",
+          example: "Equity isn't identical roles. It's both partners feeling that the arrangement is fair. Regular check-ins: 'Do you feel heard in our relationship? Is there an area where you feel you have too much or too little say?' Equity is an ongoing conversation, not a fixed state.",
           story: "Every few months, Wei asks Sophie, \"Do you feel heard in our marriage? Is there anywhere things feel unfair?\" Some months the answer is \"All good.\" Once it was \"Chores.\" Either way, the question itself tells her she matters.",
         },
         {
@@ -177,8 +177,8 @@ export default function PowerDynamicsJourney() {
           description: "Maintaining equitable patterns when life gets hard and old defaults want to return",
           icon: <Shield className="w-5 h-5 text-amber-500" />,
           color: "amber",
-          example: "During a crisis, one partner may naturally take over. This can be helpful temporarily — but recognizing when crisis mode has become the permanent mode. Checking in: 'We've been in survival mode for a while. Are we still sharing power, or has one of us been carrying everything?'",
-          story: "When Kofi's mom got sick, Anna took charge of everything. It helped — at first. Months later, she noticed she was still running it all. \"We've been in crisis mode a long time,\" she said. \"Can we share it again?\"",
+          example: "During a crisis, one partner may naturally take over. This can be helpful temporarily, but recognizing when crisis mode has become the permanent mode. Checking in: 'We've been in survival mode for a while. Are we still sharing power, or has one of us been carrying everything?'",
+          story: "When Kofi's mom got sick, Anna took charge of everything. It helped, at first. Months later, she noticed she was still running it all. \"We've been in crisis mode a long time,\" she said. \"Can we share it again?\"",
         },
         {
           id: "modeling-equity",
@@ -187,7 +187,7 @@ export default function PowerDynamicsJourney() {
           icon: <Sparkles className="w-5 h-5 text-brand-primary" />,
           color: "purple",
           example: "Your children watch how you make decisions together, divide labor, and handle disagreements about power. Without a single lecture, they're absorbing what an equitable relationship looks like. This is one of the most powerful gifts you can give the next generation.",
-          story: "Rosa and Ben's daughter watched them plan the family trip — both talking, both giving a little. Later she told her friend, \"In my house, grown-ups decide stuff together.\" Rosa overheard and smiled.",
+          story: "Rosa and Ben's daughter watched them plan the family trip, both talking, both giving a little. Later she told her friend, \"In my house, grown-ups decide stuff together.\" Rosa overheard and smiled.",
         },
         {
           id: "power-as-generativity",
@@ -195,7 +195,7 @@ export default function PowerDynamicsJourney() {
           description: "Using shared power to create something greater than either partner could alone",
           icon: <Users className="w-5 h-5 text-brand-hover" />,
           color: "indigo",
-          example: "When power is shared consciously, the relationship becomes a creative force. Joint projects, shared visions, co-created rituals. Two people who trust each other's power aren't diminished by sharing it — they're amplified.",
+          example: "When power is shared consciously, the relationship becomes a creative force. Joint projects, shared visions, co-created rituals. Two people who trust each other's power aren't diminished by sharing it. They're amplified.",
           story: "When Jordan and Priya stopped fighting over who was in charge, something opened up. They started a small bakery stall together at the Saturday market. Two people trusting each other's strengths turned out to be a creative force.",
         },
       ],

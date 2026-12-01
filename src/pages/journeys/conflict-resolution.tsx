@@ -39,7 +39,7 @@ export default function ConflictResolutionJourney() {
           description: "Recognizing what activates your fight-or-flight response during disagreements",
           icon: <AlertTriangle className="w-5 h-5 text-amber-500" />,
           color: "amber",
-          example: "Realizing that when your partner says 'you always...' you immediately shut down — not because of this argument, but because it echoes criticism from your childhood. The trigger isn't your partner; it's the echo.",
+          example: "Realizing that when your partner says 'you always...' you immediately shut down, not because of this argument, but because it echoes criticism from your childhood. The trigger isn't your partner; it's the echo.",
           story: "\"You always leave the lights on,\" Nia said. Omar felt his chest go tight, and he wanted to walk away. Later he realized why: his dad used to say \"you always\" before a long lecture. He told Nia. She squeezed his hand. \"I'll say what I mean without the 'always.'\"",
         },
         {
@@ -48,7 +48,7 @@ export default function ConflictResolutionJourney() {
           description: "Recognizing when your nervous system is overwhelmed and you can no longer think clearly",
           icon: <Thermometer className="w-5 h-5 text-red-500" />,
           color: "red",
-          example: "Your heart is pounding, your thoughts are racing, and everything your partner says sounds like an attack. This is flooding — your body has entered survival mode. Gottman's work suggests that once your heart rate climbs past about 100 beats a minute, it gets very hard to really listen.",
+          example: "Your heart is pounding, your thoughts are racing, and everything your partner says sounds like an attack. This is flooding. Your body has entered survival mode. Gottman's work suggests that once your heart rate climbs past about 100 beats a minute, it gets very hard to really listen.",
           story: "Halfway through the talk about money, Daniel's heart was pounding and his face felt hot. Every word from Aiko sounded like an attack, even the kind ones. He put his hand on his chest. \"I'm flooded,\" he said. \"I can't hear you well right now.\" Aiko nodded. Saying it out loud was the first step back.",
         },
         {
@@ -57,7 +57,7 @@ export default function ConflictResolutionJourney() {
           description: "Recognizing criticism, contempt, defensiveness, and stonewalling before they erode connection",
           icon: <Shield className="w-5 h-5 text-slate-500" />,
           color: "slate",
-          example: "Catching yourself rolling your eyes (contempt) or responding to a complaint with 'well, you do it too' (defensiveness). In Gottman's studies, these four patterns were strong warning signs when they became a habit — and habits can change.",
+          example: "Catching yourself rolling your eyes (contempt) or responding to a complaint with 'well, you do it too' (defensiveness). In Gottman's studies, these four patterns were strong warning signs when they became a habit, and habits can change.",
           story: "Jo felt her eyes start to roll when Ellie brought up the guest room again. She caught it halfway. That eye roll said \"you're ridiculous\" louder than any words. Jo stopped, took a breath, and said, \"Okay. Tell me what's bugging you about it.\"",
         },
         {
@@ -66,8 +66,8 @@ export default function ConflictResolutionJourney() {
           description: "Making small gestures during conflict that signal 'we're still on the same team'",
           icon: <RotateCcw className="w-5 h-5 text-emerald-500" />,
           color: "emerald",
-          example: "In the middle of a heated exchange, one partner says 'Wait, I don't want to fight. I love you and I want to figure this out together.' The repair attempt doesn't solve the problem — it keeps the relationship safe while you work on the problem.",
-          story: "The argument about the in-laws was heating up. Then Marcus stopped and said, \"Wait. I don't want to fight with you. I love you, and I want to figure this out together.\" The problem didn't disappear. But Leah's shoulders came down, and they kept talking — gently.",
+          example: "In the middle of a heated exchange, one partner says 'Wait, I don't want to fight. I love you and I want to figure this out together.' The repair attempt doesn't solve the problem. It keeps the relationship safe while you work on the problem.",
+          story: "The argument about the in-laws was heating up. Then Marcus stopped and said, \"Wait. I don't want to fight with you. I love you, and I want to figure this out together.\" The problem didn't disappear. But Leah's shoulders came down, and they kept talking, gently.",
         },
         {
           id: "taking-breaks",
@@ -75,8 +75,8 @@ export default function ConflictResolutionJourney() {
           description: "Learning to pause a conflict productively without abandoning your partner",
           icon: <Pause className="w-5 h-5 text-blue-500" />,
           color: "blue",
-          example: "Instead of storming out, saying 'I'm getting flooded and I need 20 minutes to calm my nervous system. I'm not leaving this conversation — I'm taking care of myself so I can show up better. I'll come back at 8:30.'",
-          story: "Grace felt the fight slipping out of her hands. Instead of storming out, she said, \"I'm getting flooded. I need twenty minutes to calm down. I'm not leaving this talk — I'll be back at 8:30.\" She walked around the block. At 8:30, she came back and sat down next to Luis.",
+          example: "Instead of storming out, saying 'I'm getting flooded and I need 20 minutes to calm my nervous system. I'm not leaving this conversation. I'm taking care of myself so I can show up better. I'll come back at 8:30.'",
+          story: "Grace felt the fight slipping out of her hands. Instead of storming out, she said, \"I'm getting flooded. I need twenty minutes to calm down. I'm not leaving this talk. I'll be back at 8:30.\" She walked around the block. At 8:30, she came back and sat down next to Luis.",
         },
         {
           id: "listening-in-conflict",
@@ -109,8 +109,8 @@ export default function ConflictResolutionJourney() {
           description: "Replacing destructive patterns with their research-backed counterparts",
           icon: <ShieldCheck className="w-5 h-5 text-blue-500" />,
           color: "blue",
-          example: "Catching yourself about to say 'You're so selfish' (criticism) and converting it to 'I felt hurt when my birthday wasn't acknowledged' (complaint about a specific behavior). The antidote isn't suppressing — it's translating.",
-          story: "Zoe almost said, \"You're so selfish.\" She caught it and found the true, specific thing underneath. \"I felt hurt when you forgot my work dinner.\" Isaac winced. \"That's fair. I'm sorry.\" Same feeling, different words — and a totally different talk.",
+          example: "Catching yourself about to say 'You're so selfish' (criticism) and converting it to 'I felt hurt when my birthday wasn't acknowledged' (complaint about a specific behavior). The antidote isn't suppressing. It's translating.",
+          story: "Zoe almost said, \"You're so selfish.\" She caught it and found the true, specific thing underneath. \"I felt hurt when you forgot my work dinner.\" Isaac winced. \"That's fair. I'm sorry.\" Same feeling, different words, and a totally different talk.",
         },
         {
           id: "gridlocked-problems",
@@ -128,7 +128,7 @@ export default function ConflictResolutionJourney() {
           icon: <HandHeart className="w-5 h-5 text-rose-500" />,
           color: "rose",
           example: "Your partner says something hurtful. Everything in you wants to shut down. Instead, you take a breath and say 'That really stung. I know you're upset, but I need you to say that differently.'",
-          story: "In the middle of a tense talk, Sophie said something sharp. Wei felt himself start to shut down. Instead, he took a breath and said, \"That really stung. I know you're upset — can you say it another way?\" Sophie paused. \"You're right. Let me try again.\"",
+          story: "In the middle of a tense talk, Sophie said something sharp. Wei felt himself start to shut down. Instead, he took a breath and said, \"That really stung. I know you're upset. Can you say it another way?\" Sophie paused. \"You're right. Let me try again.\"",
         },
         {
           id: "meta-conflict",
@@ -136,7 +136,7 @@ export default function ConflictResolutionJourney() {
           description: "Having calm conversations about your conflict patterns when you're not in conflict",
           icon: <Brain className="w-5 h-5 text-brand-hover" />,
           color: "indigo",
-          example: "On a peaceful Sunday morning, saying 'I've noticed that when we argue about money, we both get really activated. What if we set some ground rules for those conversations — like sitting side by side and using a timer?'",
+          example: "On a peaceful Sunday morning, saying 'I've noticed that when we argue about money, we both get really activated. What if we set some ground rules for those conversations, like sitting side by side and using a timer?'",
           story: "On a calm Sunday morning, Anna said, \"I've noticed money talks always get heated for us.\" Kofi nodded. \"Maybe we try them side by side on the couch, not across the table?\" They set a few simple rules. The next money talk wasn't easy. But it was kinder.",
         },
         {
@@ -170,7 +170,7 @@ export default function ConflictResolutionJourney() {
           description: "Using disagreement as a catalyst for deeper understanding and creative solutions",
           icon: <Sparkles className="w-5 h-5 text-amber-500" />,
           color: "amber",
-          example: "A disagreement about vacation planning becomes an honest conversation about what 'rest' means to each of you. The conflict generates a new understanding that neither partner had before — and a plan that honors both.",
+          example: "A disagreement about vacation planning becomes an honest conversation about what 'rest' means to each of you. The conflict generates a new understanding that neither partner had before, and a plan that honors both.",
           story: "Ellie wanted a busy vacation. Jo wanted to do nothing. The disagreement turned into a real talk about what \"rest\" means to each of them. They ended up planning something neither had thought of: three quiet mornings, and three full afternoons.",
         },
         {
@@ -197,7 +197,7 @@ export default function ConflictResolutionJourney() {
           description: "Navigating your unresolvable differences with humor, acceptance, and genuine affection",
           icon: <Scale className="w-5 h-5 text-brand-primary" />,
           color: "purple",
-          example: "After 15 years, you can laugh about the thermostat wars. 'Here we are again — the great temperature debate continues.' Gottman calls this 'dialogue with the perpetual problem.' Masters turn gridlock into an inside joke.",
+          example: "After 15 years, you can laugh about the thermostat wars. 'Here we are again. The great temperature debate continues.' Gottman calls this 'dialogue with the perpetual problem.' Masters turn gridlock into an inside joke.",
           story: "Aiko turned the heat up. Daniel turned it down. Aiko turned it up again. Then they both burst out laughing. \"The great thermostat war continues,\" Daniel said. After twelve years, their oldest fight has become an inside joke.",
         },
         {
@@ -206,7 +206,7 @@ export default function ConflictResolutionJourney() {
           description: "Helping your partner learn what repair looks like for you, and learning what it looks like for them",
           icon: <MessageSquare className="w-5 h-5 text-blue-500" />,
           color: "blue",
-          example: "Saying 'When we're in conflict, the thing that helps me most is when you touch my arm and say something gentle. What helps you?' — and then actually doing it next time.",
+          example: "Saying 'When we're in conflict, the thing that helps me most is when you touch my arm and say something gentle. What helps you?' and then actually doing it next time.",
           story: "One quiet evening, Nia said, \"When we fight, it really helps when you touch my arm and say something gentle. What helps you?\" Omar thought about it. \"When you tell me we're okay.\" The next time things got tense, they both remembered.",
         },
         {
@@ -215,8 +215,8 @@ export default function ConflictResolutionJourney() {
           description: "Building the capacity to recover faster and more completely after disagreements",
           icon: <Compass className="w-5 h-5 text-brand-hover" />,
           color: "indigo",
-          example: "Early in your relationship, a big argument took days to recover from. Now, you can have a tough conversation at dinner and genuinely laugh together by bedtime — not because you're avoiding, but because your repair muscles are strong.",
-          story: "In their first year, a big fight would cost Grace and Luis a whole weekend. Last week they had a hard talk over dinner — and were laughing on the couch by bedtime. They hadn't stopped disagreeing. They'd just gotten good at coming back.",
+          example: "Early in your relationship, a big argument took days to recover from. Now, you can have a tough conversation at dinner and genuinely laugh together by bedtime, not because you're avoiding, but because your repair muscles are strong.",
+          story: "In their first year, a big fight would cost Grace and Luis a whole weekend. Last week they had a hard talk over dinner, and were laughing on the couch by bedtime. They hadn't stopped disagreeing. They'd just gotten good at coming back.",
         },
       ],
     },
