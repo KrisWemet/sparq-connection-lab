@@ -21,7 +21,10 @@ export type EvidenceRow = {
  */
 export function identityAskState(rows: EvidenceRow[], now = Date.now()): { steps: number; shouldAsk: boolean } {
   const windowStart = now - STEP_WINDOW_DAYS * 86_400_000;
+  // Only the identity question counts here; raising a value gap
+  // (inconsistent rows, value-gap.ts) must not delay it.
   const lastAsked = rows
+    .filter(r => r.direction === 'consistent')
     .map(r => (r.asked_at ? Date.parse(r.asked_at) : 0))
     .reduce((a, b) => Math.max(a, b), 0);
   const steps = rows.filter(r =>

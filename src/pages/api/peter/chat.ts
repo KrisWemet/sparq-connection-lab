@@ -10,7 +10,7 @@ import { loadPrivacyState } from '@/lib/server/privacy';
 import { assessReflectionQuality } from '@/lib/server/reflection-quality';
 import { stripMarkdown } from '@/lib/strip-markdown';
 import { classifyMoment, decideMode } from '@/lib/server/conversation-mode';
-import { buildDoNotRepushBlock, detectVoicedInsight, loadRecentRejections, recordRejection, rejectedTraitKeys } from '@/lib/server/rejected-hypotheses';
+import { buildDoNotRepushBlock, detectVoicedInsight, loadRecentRejections, recordRejection, rejectedTraitKeys, type RejectionRow } from '@/lib/server/rejected-hypotheses';
 import { applyRejectionEvidence, type TraitRow } from '@/lib/server/trait-revision';
 import { buildConversationPrefsBlock, cleanPrefs } from '@/lib/server/insight-profile';
 import { buildPatternContext, buildLegacyTraits, buildPatternLevels, patternContextToTraits } from '@/lib/server/attachment-context';
@@ -19,6 +19,8 @@ import { logFinalPrompt } from '@/lib/server/dev-prompt-log';
 import { getActiveGrowthMomentForChat, markMomentSurfaced, buildGrowthMomentBlock } from '@/lib/server/growth-moments';
 import { getNorthStarState, buildLadderPromptBlock, processLadderTurn, getActiveNorthStar, buildNorthStarOrientation, type NorthStarState } from '@/lib/server/north-star';
 import { findLabelLine, labelRewriteNote } from '@/lib/server/label-check';
+import { isCalmForChallenge, loadTodayArrival, loadValueGapToRaise, markValueGapRaised } from '@/lib/server/value-gap';
+import { buildValueGapBlock } from '@/lib/value-gap';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') {
@@ -100,6 +102,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // post-LLM marker site.
     let ladderState: NorthStarState | null = null;
     let privacyCanStoreMemories = false;
+    // Honest challenge for this reply (value-gap.ts). Appended after the
+    // evening context so tonight's usual reflection lines don't drown it out.
+    let valueGapBlock = '';
 
     if (authed && !systemOverride) {
       try {
@@ -149,9 +154,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
           // Self-discoveries + chosen experiments (Person Model V1), and the
           // guesses they told Peter don't fit — never re-pushed (v1.1 §6A).
+          let rejections: RejectionRow[] = [];
           if (privacy.can_store_memories) {
             systemPrompt += await buildOwnWordsBlock(authed.supabase, authed.userId);
-            const rejections = await loadRecentRejections(authed.supabase, authed.userId);
+            rejections = await loadRecentRejections(authed.supabase, authed.userId);
             systemPrompt += buildDoNotRepushBlock(rejections);
             for (const key of rejectedTraitKeys(rejections)) patternLevels[key] = 'excluded';
           }
@@ -201,10 +207,25 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
           // North Star orientation (spec §5) — quiet ideal-self shaping.
           // Skipped while a ladder is open (the ladder block handles the line).
+          // On a calm night with at least two fresh moments this week that
+          // pull against it, this one reply names the gap instead (honest
+          // challenge, constitution v1.2 §5; value-gap.ts). Not on the
+          // evening closing turn, which asks no questions.
           if (!ladderState) {
             const northStarLine = await getActiveNorthStar(authed.supabase, authed.userId);
             if (northStarLine) {
-              systemPrompt += buildNorthStarOrientation(northStarLine);
+              const closingTurn = Boolean(eveningContext && eveningContext.turnNumber >= 3);
+              const calm = !closingTurn && privacy.can_store_memories
+                && isCalmForChallenge(classifyMoment(latestUserMessage), insightsResult.data?.emotional_state, await loadTodayArrival(authed.supabase, authed.userId));
+              const gap = calm ? await loadValueGapToRaise(authed.supabase, authed.userId, northStarLine, rejections) : null;
+              if (gap) {
+                valueGapBlock = buildValueGapBlock(northStarLine, gap.map(r => r.note ?? ''));
+                // Marked when appended, like growth moments: Peter may still
+                // judge the moment wrong and not say it (known tradeoff).
+                void markValueGapRaised(authed.supabase, gap.map(r => r.id));
+              } else {
+                systemPrompt += buildNorthStarOrientation(northStarLine);
+              }
             }
           }
         }
@@ -257,6 +278,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         }
       }
     }
+
+    if (valueGapBlock) systemPrompt += valueGapBlock;
 
     // Constitution §6: suggest the smallest useful move for this reply.
     // Skipped on ladder nights (the ladder owns the turn), on the evening
