@@ -1,10 +1,13 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { getAuthedContext } from '@/lib/server/supabase-auth';
-import { trackEvent } from '@/lib/server/analytics';
+import { shortVersionProps, trackEvent } from '@/lib/server/analytics';
 
 type MorningViewedBody = {
   session_id?: string;
   trigger_moment?: string;
+  /** The short version of the morning (step first). Metrics only. */
+  short_version?: boolean;
+  short_seconds?: number;
 };
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -56,6 +59,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   await trackEvent(ctx.supabase, ctx.userId, 'daily_morning_viewed', {
     day_index: updated.day_index,
     session_local_date: updated.session_local_date,
+    ...shortVersionProps(body.short_version, body.short_seconds),
   });
 
   return res.status(200).json({ session: updated });

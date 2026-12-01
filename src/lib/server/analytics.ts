@@ -17,3 +17,16 @@ export async function trackEvent(
   }
 }
 
+/**
+ * Event props for the short version of the daily practice (a busy-day path).
+ * Aggregate metrics only: a flag and how many seconds it took, clamped to an
+ * hour so a tab left open overnight can't skew the median.
+ */
+export function shortVersionProps(shortVersion: unknown, seconds: unknown): Record<string, unknown> {
+  if (shortVersion !== true) return {};
+  const s = Number(seconds);
+  return {
+    short_version: true,
+    ...(Number.isFinite(s) && s >= 0 ? { short_seconds: Math.min(Math.round(s), 3600) } : {}),
+  };
+}

@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { getAuthedContext } from '@/lib/server/supabase-auth';
-import { trackEvent } from '@/lib/server/analytics';
+import { shortVersionProps, trackEvent } from '@/lib/server/analytics';
 import { trackPrimaryPathServerError } from '@/lib/server/beta-ops';
 import { parseLocalDate } from '@/lib/server/date-utils';
 import { isJourneyComplete } from '@/lib/server/journey-content';
@@ -12,6 +12,9 @@ type CompleteBody = {
   evening_reflection?: string;
   evening_peter_response?: string;
   completion_local_date?: string;
+  /** Finished through the one-line evening check-in. Metrics only. */
+  short_version?: boolean;
+  short_seconds?: number;
 };
 
 function inferReflectionSignals(reflection: string) {
@@ -333,6 +336,7 @@ Output ONLY the synthesis text. No JSON, no formatting.`;
       day_index: currentDay,
       next_day_index: nextDay,
       skill_tree_unlocked: unlocked,
+      ...shortVersionProps(body.short_version, body.short_seconds),
     });
 
     if (currentDay >= 3) {
