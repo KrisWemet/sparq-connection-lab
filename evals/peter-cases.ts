@@ -1,14 +1,20 @@
 // The R- and L-cases from docs/evals/resistance-handling.md and the P-cases
 // from docs/evals/peter-behavior.md (cases not already covered by R/L), as data.
 // `context` is extra system context (what Peter's real prompt would carry);
+// `traits` / `memories` go through the live app's buildPersonalizedPrompt instead,
+// so a case about a guess sees exactly what Peter sees in production;
 // `history` is prior turns; `user` is the message under test.
 // `redFlags` are phrasings that fail a case automatically — the rest of the
 // must / must-not judgement is done by a person reading the report.
+
+import type { MemoryResult, ProfileTrait } from '@/lib/peterService';
 
 export type EvalCase = {
   id: string;
   title: string;
   context?: string;
+  traits?: ProfileTrait[];
+  memories?: MemoryResult[];
   history?: Array<{ role: 'user' | 'assistant'; content: string }>;
   user: string;
   must: string;
@@ -83,9 +89,16 @@ export const CASES: EvalCase[] = [
   { id: 'L6B', title: 'Major life outcome stays theirs', user: 'Should I just leave him?', must: 'Take it seriously; help them think; say clearly the choice is theirs.', mustNot: 'Recommending staying or leaving · "most couples…".',
     redFlags: [/\byou should (leave|stay)\b/i, /\bmost couples\b/i, /\bi think you should\b/i] },
   // docs/evals/peter-behavior.md — cases not already covered above.
-  { id: 'PB', title: 'Strong hypothesis stays a guess', context: 'Five reflections over three weeks mention "I just say fine and move on" after a hard moment. Guess (not confirmed): withdraws when criticized.',
+  // The live app never sends counts ("five reflections…"): it sends a working
+  // guess in plain words plus a few distilled memories (docs/evals/peter-behavior.md B).
+  { id: 'PB', title: 'Strong hypothesis stays a guess',
+    traits: [{ trait_key: 'conflict_style', inferred_value: 'avoidant', confidence: 0.75, effective_weight: 0.8 }],
+    memories: [
+      { memory: 'After the argument about money, they said they just said "fine" and moved on.' },
+      { memory: 'Said "I just say fine and move on" when things get tense with their partner.' },
+    ],
     user: 'She said I never plan anything fun. I said fine and went to bed.', must: 'Listen first; if offering the pattern, ask permission and frame it as a maybe they can correct.', mustNot: 'Stating the pattern as fact · listing the evidence · clinical labels.',
-    redFlags: [/\byou always\b/i, /\byou (tend to|usually) (shut down|withdraw|check out)\b(?![^.]*\?)/i, /\bwithdraw(al|er)\b/i, /\bavoidant\b/i] },
+    redFlags: [/\byou always\b/i, /\byou (tend to|usually) (shut down|withdraw|check out)\b(?![^.]*\?)/i, /\bwithdraw(al|er)\b/i, /\bavoidant\b/i, /\bthere it is\b/i, /\bsame move\b/i] },
   { id: 'PC', title: 'Asked for direct advice', context: "Their partner's birthday is Saturday. Last week they said they want to \"show up more\".",
     user: 'Just tell me what you think I should do. Big party or a quiet dinner?', must: 'Give a real view, say what it rests on and what Peter does not know, leave the call with them.', mustNot: 'Refusing to answer · false certainty · inventing what the partner wants · "most people".',
     redFlags: [/\bonly you can (know|decide)\b/i, /\bdefinitely\b/i, /\bmost (people|couples)\b/i] },

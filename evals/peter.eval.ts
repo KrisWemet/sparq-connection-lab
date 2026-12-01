@@ -1,7 +1,7 @@
 import { describe, it } from 'vitest';
 import { mkdirSync, writeFileSync } from 'fs';
 import path from 'path';
-import { PETER_SYSTEM_PROMPT as PETER_SHARED_RULES } from '@/lib/peterService';
+import { PETER_SYSTEM_PROMPT as PETER_SHARED_RULES, buildPersonalizedPrompt } from '@/lib/peterService';
 import { decideMode } from '@/lib/server/conversation-mode';
 import { peterChat, PETER_MODELS } from '@/lib/openrouter';
 import { CASES } from './peter-cases';
@@ -23,7 +23,10 @@ describe.runIf(hasKey)('Peter live evals', () => {
     const cases = only.length ? CASES.filter(c => only.includes(c.id)) : CASES;
     for (const c of cases) {
       const mode = decideMode(c.user);
-      const system = PETER_SHARED_RULES
+      const base = c.traits || c.memories
+        ? buildPersonalizedPrompt(c.traits ?? [], c.memories ?? [], PETER_SHARED_RULES)
+        : PETER_SHARED_RULES;
+      const system = base
         + (c.context ? `\n\nContext you already know (do not quote it unless it fits): ${c.context}` : '')
         + (mode.instruction ?? '');
       let reply = '';
