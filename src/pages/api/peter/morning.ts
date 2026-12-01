@@ -190,6 +190,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
     } catch (e) { /* ignore fallback load error */ }
 
-    return res.status(500).json({ error: 'Peter is still waking up — try again in a moment' });
+    return res.status(500).json({ error: 'Peter is still waking up. Try again in a moment.' });
   }
 }

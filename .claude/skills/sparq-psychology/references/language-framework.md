@@ -77,6 +77,8 @@ This is not a wellness app voice. Not a therapist voice. Not a coach voice. It i
 - No jargon. Ever. Not even "attachment style" or "love language."
 - White space is part of the writing. Short paragraphs feel safe.
 - Read every piece of copy out loud. If you stumble — rewrite it.
+- **No em dashes in user-facing copy (Chris, 2026-12-01).** Heavy dash use reads as AI-written. Use a full stop, a comma or a colon, or split the sentence. Fine for a page-title separator, signing off ("— Peter") or attributing a quote.
+- No product-speak or filler lines ("Quiet doors into the rest of your relationship life", "See your active lane"). Say plainly what the thing is or does.
 
 **Wrong:** "Research indicates that couples who engage in consistent positive reciprocity demonstrate significantly higher relational satisfaction metrics."
 

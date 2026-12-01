@@ -76,10 +76,7 @@ export function PeterGreeting({ firstName }: PeterGreetingProps) {
     >
       <PeterAvatar mood={getPeterMood()} size={50} />
       <div className="flex-1 pt-1">
-        <p className="text-xs font-semibold uppercase tracking-widest text-brand-hover">
-          A note from Peter
-        </p>
-        <p className="pt-2 font-serif text-reading leading-relaxed text-brand-espresso">
+        <p className="font-serif text-reading leading-relaxed text-brand-espresso">
           {displayText}
         </p>
       </div>

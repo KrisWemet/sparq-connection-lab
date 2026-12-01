@@ -30,7 +30,7 @@ export function ShortMorning({ day, morningAction, morningStory, onCommit, onCho
         >
           <ChevronLeft size={20} />
         </button>
-        <span className="text-xs font-semibold tracking-widest uppercase text-brand-hover">
+        <span className="text-sm font-semibold text-brand-hover">
           Day {day} &middot; Morning
         </span>
       </div>
@@ -47,7 +47,7 @@ export function ShortMorning({ day, morningAction, morningStory, onCommit, onCho
           </div>
 
           <div className="bg-brand-parchment rounded-3xl p-5 border border-brand-primary/10 shadow-sm">
-            <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-3">
+            <p className="text-sm font-semibold text-brand-hover mb-3">
               Today&apos;s step
             </p>
             <p className="font-serif text-brand-espresso text-reading leading-relaxed">

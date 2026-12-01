@@ -382,14 +382,14 @@ function ModeOption({
 // Honesty rules baked in: never claim d > 0.5, never claim parity with
 // therapy, never guarantee outcomes, no claims about unbuilt features.
 const SCIENCE_PILLARS: Array<{ name: string; founder: string; note: string }> = [
-  { name: 'Attachment Theory', founder: 'Hazan & Shaver — Cornell / UC Davis', note: 'How early bonds shape how we love as adults.' },
-  { name: 'Gottman Method', founder: 'John Gottman — University of Washington', note: 'Four decades of observing what makes couples last.' },
-  { name: 'Emotionally Focused Therapy', founder: 'Sue Johnson — University of Ottawa', note: 'Reaching for each other underneath the argument.' },
+  { name: 'Attachment Theory', founder: 'Hazan & Shaver, Cornell and UC Davis', note: 'How early bonds shape how we love as adults.' },
+  { name: 'Gottman Method', founder: 'John Gottman, University of Washington', note: 'Four decades of observing what makes couples last.' },
+  { name: 'Emotionally Focused Therapy', founder: 'Sue Johnson, University of Ottawa', note: 'Reaching for each other underneath the argument.' },
   { name: 'Cognitive Behavioral Approaches', founder: 'CBCT research tradition', note: 'How thoughts shape the moments between you.' },
-  { name: 'Acceptance & Commitment Therapy', founder: 'Steven Hayes — emerging evidence for couples', note: 'Making room for hard feelings while acting on your values.' },
-  { name: 'Neuroplasticity & Habit Science', founder: 'Wendy Wood — USC; Peter Gollwitzer — NYU', note: 'Why small daily reps change what feels automatic.' },
-  { name: 'Positive Relationship Science', founder: 'Harry Reis — Rochester; Shelly Gable — UCLA/UCSB', note: 'Responding well to good news matters as much as handling conflict.' },
-  { name: 'Mindfulness-Based Practices', founder: 'Barbara Fredrickson — UNC Chapel Hill', note: 'A few minutes of loving-kindness measurably increases connection.' },
+  { name: 'Acceptance & Commitment Therapy', founder: 'Steven Hayes (emerging evidence for couples)', note: 'Making room for hard feelings while acting on your values.' },
+  { name: 'Neuroplasticity & Habit Science', founder: 'Wendy Wood, USC; Peter Gollwitzer, NYU', note: 'Why small daily reps change what feels automatic.' },
+  { name: 'Positive Relationship Science', founder: 'Harry Reis, Rochester; Shelly Gable, UCLA and UCSB', note: 'Responding well to good news matters as much as handling conflict.' },
+  { name: 'Mindfulness-Based Practices', founder: 'Barbara Fredrickson, UNC Chapel Hill', note: 'A few minutes of loving-kindness measurably increases connection.' },
 ];
 
 function ScienceSection() {
@@ -398,7 +398,7 @@ function ScienceSection() {
       <h2 className="text-sm font-semibold text-foreground">The Science</h2>
       <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
         Sparq is built on decades of relationship science from Harvard, Stanford, Northwestern,
-        University of Washington, University of Rochester, UCLA, and UNC Chapel Hill — translated
+        University of Washington, University of Rochester, UCLA and UNC Chapel Hill, turned
         into short daily practices. The research stays back here; the practice stays simple.
       </p>
 
@@ -408,7 +408,7 @@ function ScienceSection() {
           In a 2013 study in <em>Psychological Science</em>, Northwestern researchers led by Eli Finkel
           had married couples write for 7 minutes, three times a year, about a recent disagreement from
           the eyes of a neutral observer who wants the best for both people. That alone eliminated the
-          normal two-year decline in marital quality — satisfaction, love, intimacy, trust, passion, and
+          normal two-year decline in marital quality. Satisfaction, love, intimacy, trust, passion and
           commitment all held while the control group&apos;s declined. Short, solo, reflection-based practice
           works. That finding is Sparq&apos;s foundation.
         </p>
@@ -436,13 +436,13 @@ function ScienceSection() {
         <div className="mt-2 space-y-2 text-xs text-muted-foreground leading-relaxed">
           <p>
             Digital relationship programs like Sparq produce meaningful but modest improvements in
-            relationship satisfaction — research benchmarks land around d = 0.3–0.5 (Hatch et al., 2023,
+            relationship satisfaction. Research benchmarks land around d = 0.3–0.5 (Hatch et al., 2023,
             found d = 0.52 for fully-automated programs). That&apos;s the bar we design against.
           </p>
           <p>
             Sparq is not therapy and doesn&apos;t replace it. For couples in crisis, in-person couples therapy
             produces larger effects (Roddy et al., 2020). Sparq is a daily practice for couples who want
-            to grow — most of whom will never sit in a therapist&apos;s office.
+            to grow, most of whom will never sit in a therapist&apos;s office.
           </p>
           <p>
             We also tell you what we treat carefully: some frameworks we use (like nervous-system
@@ -453,7 +453,7 @@ function ScienceSection() {
       </details>
 
       <p className="mt-3 text-xs text-muted-foreground">
-        The Harvard Study of Adult Development — the longest-running study of human happiness — found
+        The Harvard Study of Adult Development, the longest-running study of human happiness, found
         that relationship quality is the single strongest predictor of long-term health and happiness.
         That&apos;s why this practice is worth five minutes of your day.
       </p>

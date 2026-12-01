@@ -226,7 +226,7 @@ export default function SettingsPage() {
   };
 
   const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-    <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover px-1 mb-2">
+    <p className="text-sm font-semibold text-brand-hover px-1 mb-2">
       {children}
     </p>
   );
@@ -270,7 +270,7 @@ export default function SettingsPage() {
         >
           <ChevronLeft className="w-5 h-5 text-brand-primary" />
         </button>
-        <span className="text-xs font-semibold tracking-widest uppercase text-brand-hover">
+        <span className="text-sm font-semibold text-brand-hover">
           Settings
         </span>
         {/* Spacer to center title */}

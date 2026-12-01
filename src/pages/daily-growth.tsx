@@ -72,7 +72,7 @@ function inferPracticeMode(action: string): PracticeMode {
 function getPracticeSupportCopy(mode: PracticeMode) {
   if (mode === 'solo') {
     return {
-      home: 'This is a solo-first step. You can do it on your own and still change the relationship.',
+      home: 'You can do this one on your own and still change things between you.',
       evening: 'How did you practice this in the way you showed up today?',
       reminder: 'This step still counts, even if your partner never opens the app.',
     };
@@ -720,13 +720,9 @@ export default function DailyGrowth() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
             className="relative overflow-hidden rounded-[34px] border border-brand-primary/12 bg-brand-parchment px-6 py-6 shadow-[0_24px_54px_hsl(var(--shadow)/0.12)]"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-0 h-32 w-32 rounded-full bg-brand-primary/10 blur-3xl"
-            />
             <div className="relative">
               <EditorialEyebrow className="text-brand-hover">
-                {journeyTitle ? `${journeyTitle} — Day ${journeyDay ?? currentDay}` : 'Morning practice'}
+                {journeyTitle ? `${journeyTitle} · Day ${journeyDay ?? currentDay}` : 'Morning practice'}
               </EditorialEyebrow>
               <p className="mt-3 max-w-[17rem] font-serif text-[31px] leading-[1.08] text-brand-espresso">
                 {homeHeadline}
@@ -768,7 +764,7 @@ export default function DailyGrowth() {
           >
             <PeterAvatar mood="afternoon" size={56} />
             <div className="flex-1 pt-1">
-              <p className="text-xs font-semibold uppercase tracking-widest text-brand-hover">
+              <p className="text-sm font-semibold text-brand-hover">
                 Peter&apos;s nudge
               </p>
               <p className="pt-2 font-serif text-reading leading-relaxed text-brand-espresso">
@@ -778,9 +774,6 @@ export default function DailyGrowth() {
           </motion.div>
 
           <div className="rounded-[28px] border border-brand-primary/10 bg-popover/60 p-5 shadow-[0_14px_34px_hsl(var(--shadow)/0.05)]">
-            <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-3">
-              Solo-first reminder
-            </p>
             <p className="text-sm leading-relaxed text-brand-taupe">
               {practiceCopy.home}
             </p>
@@ -833,7 +826,7 @@ export default function DailyGrowth() {
             >
               <ChevronLeft size={20} />
             </button>
-            <span className="text-xs font-semibold tracking-widest uppercase text-brand-hover">
+            <span className="text-sm font-semibold text-brand-hover">
               Day {currentDay} &middot; Morning
             </span>
           </div>
@@ -881,8 +874,8 @@ export default function DailyGrowth() {
                 transition={{ type: 'spring', bounce: 0, duration: 0.6, delay: 0.15 }}
                 className="bg-brand-parchment rounded-3xl p-5 border border-brand-primary/10 shadow-sm"
               >
-                <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-3">
-                  Today&apos;s Practice
+                <p className="text-sm font-semibold text-brand-hover mb-3">
+                  Today&apos;s practice
                 </p>
                 <p className="text-brand-espresso font-medium leading-relaxed text-[15px]">
                   {morningAction}
@@ -891,9 +884,6 @@ export default function DailyGrowth() {
             )}
 
             <div className="bg-brand-parchment rounded-2xl border border-brand-primary/10 shadow-sm p-5">
-              <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-3">
-                Solo-first reminder
-              </p>
               <p className="text-sm text-brand-taupe leading-relaxed">
                 {practiceCopy.home}
               </p>
@@ -924,7 +914,7 @@ export default function DailyGrowth() {
       {/* Header */}
       <div className="flex items-center justify-between px-5 pt-5 pb-3">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold tracking-widest uppercase text-brand-hover">
+          <span className="text-sm font-semibold text-brand-hover">
             Day {currentDay} &middot; {(phase === 'evening' || phase === 'evening-checkin') ? 'Evening reflection' : phase === 'journey-complete' ? 'Journey complete' : 'Day complete'}
           </span>
         </div>
@@ -952,11 +942,11 @@ export default function DailyGrowth() {
                   <div className="max-w-lg mx-auto px-4 py-8 space-y-6 text-center">
                     <PeterAvatar mood="morning" size={64} />
                     <div className="bg-brand-parchment rounded-2xl p-4 text-left border border-brand-primary/10">
-                      <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-1">Your step for today</p>
+                      <p className="text-sm font-semibold text-brand-hover mb-1">Your step for today</p>
                       <p className="text-sm text-brand-taupe leading-relaxed">{morningAction}</p>
                     </div>
                     <p className="font-serif text-brand-espresso text-reading leading-relaxed">
-                      Take it with you. Come back tonight and tell me what happened — even if it didn&apos;t go the way you hoped.
+                      Take it with you. Come back tonight and tell me what happened, even if it didn&apos;t go the way you hoped.
                     </p>
                     <button
                       type="button"
@@ -983,7 +973,7 @@ export default function DailyGrowth() {
                     <div className="bg-brand-parchment rounded-2xl p-4 flex items-start gap-3 border border-brand-primary/10">
                       <Sun size={16} className="text-brand-hover mt-0.5 flex-shrink-0" />
                       <div>
-                        <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-1">
+                        <p className="text-sm font-semibold text-brand-hover mb-1">
                           Morning step
                         </p>
                         <p className="text-sm text-brand-taupe leading-relaxed">{morningAction}</p>
@@ -996,7 +986,7 @@ export default function DailyGrowth() {
                       <p className="font-serif text-brand-espresso text-reading text-center leading-relaxed">
                         {practiceCopy.evening}
                       </p>
-                      <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover">
+                      <p className="text-sm font-semibold text-brand-hover">
                         Next step: mark today&apos;s practice done
                       </p>
                     </div>

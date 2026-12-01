@@ -60,7 +60,7 @@ export function HabitAnchorPick({ userId, onComplete }: HabitAnchorPickProps) {
         <div className="emotion-paper rounded-[28px] border border-brand-primary/12 bg-brand-parchment px-7 py-8 shadow-[0_20px_50px_hsl(var(--shadow)/0.10)]">
           <div className="mb-5 flex items-center gap-3">
             <PeterAvatar mood="morning" size={40} />
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-hover">
+            <p className="text-sm font-semibold text-brand-hover">
               One last thing
             </p>
           </div>
@@ -70,7 +70,7 @@ export function HabitAnchorPick({ userId, onComplete }: HabitAnchorPickProps) {
           </h2>
           <p className="mb-6 text-sm leading-relaxed text-brand-taupe">
             New things stick better when they ride along with something you already
-            do every day. Pick the moment that&apos;s most reliably yours — I&apos;ll
+            do every day. Pick the moment that&apos;s most reliably yours, and I&apos;ll
             aim for that.
           </p>
 

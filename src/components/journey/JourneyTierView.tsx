@@ -151,7 +151,7 @@ export function JourneyTierView({
           <h1 className="text-3xl font-serif font-bold text-brand-espresso tracking-tight mb-2">{title}</h1>
           <p className="text-brand-text-secondary leading-relaxed">{description}</p>
           <div className="mt-4 rounded-[1.5rem] bg-popover/80 border border-brand-primary/10 p-5 shadow-sm">
-            <p className="text-xs font-bold text-brand-hover uppercase tracking-widest mb-2">Before You Start</p>
+            <p className="text-sm font-bold text-brand-hover mb-2">Before you start</p>
             <p className="text-sm text-brand-taupe leading-relaxed mb-3">
               {overview || description}
             </p>
@@ -165,7 +165,7 @@ export function JourneyTierView({
             </div>
             {benefits && benefits.length > 0 && (
               <div className="space-y-1.5">
-                <p className="text-xs font-semibold uppercase tracking-widest text-brand-text-secondary">What You Will Practice</p>
+                <p className="text-sm font-semibold text-brand-text-secondary">What you&apos;ll practice</p>
                 {benefits.slice(0, 3).map((benefit) => (
                   <p key={benefit} className="text-sm text-muted-foreground leading-relaxed">
                     {benefit}
@@ -187,7 +187,7 @@ export function JourneyTierView({
             {record?.status === 'completed'
               ? 'You walked this whole journey. You can walk any stage again whenever you like.'
               : setAsideOn
-                ? `You set this journey aside on ${setAsideOn}. Your place is saved — pick any open stage to carry on.`
+                ? `You set this journey aside on ${setAsideOn}. Your place is saved. Pick any open stage to carry on.`
                 : `You're on ${otherActive?.title} right now. Starting this one pauses it, and your place there is kept.`}
           </div>
         )}

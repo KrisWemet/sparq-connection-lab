@@ -73,8 +73,8 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
           className="flex items-center gap-2"
         >
           <Moon size={16} className="text-brand-hover" />
-          <span className="text-xs font-semibold tracking-widest uppercase text-brand-hover">
-            Evening Check-in
+          <span className="text-sm font-semibold text-brand-hover">
+            Evening check-in
           </span>
         </motion.div>
 
@@ -109,8 +109,8 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
 
               {/* Morning action reminder */}
               <div className="bg-brand-parchment rounded-3xl p-5 border border-brand-primary/10">
-                <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-3">
-                  Today&apos;s Practice
+                <p className="text-sm font-semibold text-brand-hover mb-3">
+                  Today&apos;s practice
                 </p>
                 <p className="font-serif text-brand-espresso text-reading leading-relaxed">
                   {morningAction}
@@ -129,7 +129,7 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
                   onClick={() => handlePracticeChoice(false)}
                   className="w-full p-4 rounded-2xl border-2 border-brand-primary/20 bg-brand-parchment text-brand-espresso font-medium text-left hover:border-brand-primary hover:bg-brand-primary/5 active:scale-[0.98] transition-all"
                 >
-                  Not today — and that&apos;s okay
+                  Not today, and that&apos;s okay
                 </button>
               </div>
 

@@ -180,7 +180,7 @@ export default function ProfilePage() {
             <ChevronLeft className="h-5 w-5 text-brand-primary" />
           </button>
 
-          <span className="text-xs font-semibold uppercase tracking-widest text-brand-hover">
+          <span className="text-sm font-semibold text-brand-hover">
             Profile
           </span>
 
@@ -227,8 +227,8 @@ export default function ProfilePage() {
                 className="mt-5 space-y-3 text-left"
               >
                 <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-brand-hover">
-                    Your Name
+                  <label className="mb-1 block text-sm font-semibold text-brand-hover">
+                    Your name
                   </label>
                   <input
                     type="text"
@@ -241,8 +241,8 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-brand-hover">
-                    Partner&apos;s Name
+                  <label className="mb-1 block text-sm font-semibold text-brand-hover">
+                    Partner&apos;s name
                   </label>
                   <input
                     type="text"
@@ -255,7 +255,7 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-brand-hover">
+                  <label className="mb-1 block text-sm font-semibold text-brand-hover">
                     Bio
                   </label>
                   <textarea
@@ -295,8 +295,8 @@ export default function ProfilePage() {
             animate="visible"
             className="space-y-3"
           >
-            <p className="px-1 text-xs font-semibold uppercase tracking-widest text-brand-hover">
-              Secondary Access
+            <p className="px-1 text-sm font-semibold text-brand-hover">
+              More settings
             </p>
 
             <SecondaryAccessRow

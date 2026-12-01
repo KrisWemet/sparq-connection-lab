@@ -202,7 +202,7 @@ export function ExperimentsCard({ compact = false }: { compact?: boolean }) {
       await send('POST', { action: 'step', experiment_id: triedId }, '/api/me/identity-evidence');
     }
     setTriedId(null);
-    await finish(linked ? "Noted — in your words, not mine. 🦦" : 'Thank you for trying. That counts, whatever happened. 🦦');
+    await finish(linked ? "Noted, in your words. 🦦" : 'Thank you for trying. That counts, whatever happened. 🦦');
   }
 
   async function saveSetback(action: 'keep' | 'let_go' | 'reshape', way: GotInTheWay | null = gotInTheWay) {
@@ -241,7 +241,7 @@ export function ExperimentsCard({ compact = false }: { compact?: boolean }) {
     setDraftReason('');
     setDraftDomain('self');
     setFromSuggestion(null);
-    setThanks("Saved. Go try it out there — I'll check in with you in a couple of days. 🦦");
+    setThanks("Saved. Go try it out there. I'll check in with you in a couple of days. 🦦");
     await load();
   }
 
@@ -276,7 +276,7 @@ export function ExperimentsCard({ compact = false }: { compact?: boolean }) {
         <div className="w-10 h-10 rounded-full bg-brand-primary/10 text-brand-primary flex items-center justify-center flex-shrink-0">
           <FlaskConical className="w-5 h-5" />
         </div>
-        <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover">Out in your life</p>
+        <p className="text-sm font-semibold text-brand-hover">Out in your life</p>
       </div>
 
       <AnimatePresence mode="wait">

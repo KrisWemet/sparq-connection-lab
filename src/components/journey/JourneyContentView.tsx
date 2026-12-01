@@ -274,7 +274,7 @@ export function JourneyContentView({
   const days = conceptItems ? generateDayContent(conceptItems, totalDays, tierId, title) : [];
   const currentDayContent = days.find(d => d.number === currentDay);
 
-  const displayTitle = tierName ? `${title} — ${tierName}` : (title || journeyId);
+  const displayTitle = tierName ? `${title} · ${tierName}` : (title || journeyId);
 
   const handlePreviousDay = () => {
     if (currentDay > 1) {
@@ -311,7 +311,7 @@ export function JourneyContentView({
     if (completionCriteria.minReflectionLength) {
       const totalLength = Object.values(responses).reduce((sum, r) => sum + r.trim().length, 0);
       if (totalLength < completionCriteria.minReflectionLength) {
-        setValidationError('Try to write a bit more — even a few sentences helps deepen the practice.');
+        setValidationError('Try to write a bit more. Even a few sentences helps.');
         return false;
       }
     }
@@ -584,7 +584,7 @@ export function JourneyContentView({
                 {currentDayContent.conceptIcon}
               </div>
               <div>
-                <p className="text-xs font-semibold text-brand-hover uppercase tracking-widest">Day {currentDay}</p>
+                <p className="text-sm font-semibold text-brand-hover">Day {currentDay}</p>
                 <h2 className="text-lg font-bold text-brand-taupe">{currentDayContent.title}</h2>
               </div>
             </motion.div>
@@ -600,7 +600,7 @@ export function JourneyContentView({
                 <div className="w-8 h-8 rounded-full bg-brand-sand/10 flex items-center justify-center">
                   <Lightbulb className="w-4 h-4 text-brand-gold-deep" />
                 </div>
-                <p className="text-xs font-bold text-brand-gold-deep uppercase tracking-widest">Today&apos;s Learning</p>
+                <p className="text-sm font-bold text-brand-gold-deep">Today&apos;s learning</p>
               </div>
               <div className="text-sm text-foreground leading-relaxed space-y-3">
                 {currentDayContent.learning.split('\n\n').map((p, i) => (
@@ -640,7 +640,7 @@ export function JourneyContentView({
                   <div className="w-8 h-8 rounded-full bg-brand-primary/10 flex items-center justify-center">
                     <Pencil className="w-4 h-4 text-brand-primary" />
                   </div>
-                  <p className="text-xs font-bold text-brand-hover uppercase tracking-widest">Activity</p>
+                  <p className="text-sm font-bold text-brand-hover">Activity</p>
                 </div>
                 <h3 className="text-lg font-bold text-brand-taupe">{currentDayContent.activity.title}</h3>
               </div>
@@ -660,7 +660,7 @@ export function JourneyContentView({
                 {/* Reflection questions */}
                 {currentDayContent.activity.reflectionQuestions.length > 0 && (
                   <div className="mt-4 space-y-4">
-                    <p className="text-xs font-semibold text-brand-hover uppercase tracking-widest">
+                    <p className="text-sm font-semibold text-brand-hover">
                       Reflection
                     </p>
                     {currentDayContent.activity.reflectionQuestions.map((question, index) => (

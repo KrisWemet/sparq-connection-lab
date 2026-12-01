@@ -79,7 +79,6 @@ export function CsiPulseCard() {
       animate={{ opacity: 1, y: 0 }}
       className="bg-brand-parchment rounded-3xl border border-brand-primary/10 shadow-sm p-6 relative overflow-hidden"
     >
-      <div className="absolute -top-10 -right-10 w-32 h-32 bg-brand-primary/5 rounded-full blur-2xl pointer-events-none" />
       <AnimatePresence mode="wait">
         {done ? (
           <motion.div
@@ -104,7 +103,7 @@ export function CsiPulseCard() {
             <div className="flex items-center gap-3 mb-3">
               <PeterAvatar mood="afternoon" size={32} />
               <p className="text-sm text-brand-text-secondary">
-                30 seconds, just between us — there are no grades here. ({step + 1}/4)
+                30 seconds, just between us. There are no grades here. ({step + 1}/4)
               </p>
             </div>
             <p className="mb-3 text-prompt font-serif text-brand-espresso">{QUESTIONS[step].text}</p>

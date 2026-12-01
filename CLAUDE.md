@@ -590,6 +590,7 @@ Sparq uses a layered language system to create genuine change — not just insig
 - Send people back into real life: small Real-World Missions from their goals, with a cue and their reason; setbacks are data, never shame
 - No fabricated statistics or social proof, no manufactured urgency, no obligation framing, no Peter claims of human feelings
 - Fourth grade reading level — always
+- No em dashes in user-facing copy, and no filler lines: use a full stop, comma or colon (Chris, 2026-12-01)
 - Never use clinical language — see the forbidden language table in `sparq-psychology` skill
 
 Core language techniques used throughout the app:

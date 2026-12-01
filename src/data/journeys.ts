@@ -209,7 +209,7 @@ export const journeys: Journey[] = [
       "Interpersonal Neurobiology (Siegel)"
     ],
     benefits: [
-      "See how you learned to love — and where it started",
+      "See how you learned to love, and where it started",
       "Catch old fears before they take over",
       "Build a steady, safe feeling through small daily practice",
       "Grow a bond where you both feel secure"
@@ -221,7 +221,7 @@ export const journeys: Journey[] = [
       { name: "Practice", days: "Days 22-35", description: "Try new ways of reaching for each other", icon: "🌱" },
       { name: "Secure", days: "Days 36-42", description: "Feel safe, close, and steady together", icon: "🏠" }
     ],
-    overview: "Over 42 days, you'll see how the love you grew up with shapes the way you love now — and, through small daily practices together, grow a bond where you both feel safe."
+    overview: "Over 42 days, you'll see how the love you grew up with shapes the way you love now. Through small daily practices together, you'll grow a bond where you both feel safe."
   },
   {
     id: "trust-rebuilding",
@@ -249,7 +249,7 @@ export const journeys: Journey[] = [
       { name: "Rebuild", days: "Days 22-35", description: "Establish new trust behaviors", icon: "🧱" },
       { name: "Renew", days: "Days 36-42", description: "Create a new chapter together", icon: "🌅" }
     ],
-    overview: "This 42-day journey provides a structured, compassionate framework for healing after trust has been broken — whether through dishonesty, infidelity, or other breaches."
+    overview: "This 42-day journey provides a structured, compassionate framework for healing after trust has been broken, whether through dishonesty, infidelity or something else."
   },
   {
     id: "relationship-renewal",
@@ -388,6 +388,6 @@ export const journeys: Journey[] = [
       { name: "Exploration", days: "Days 15-21", description: "Consciously navigate dynamics", icon: "⚖️" },
       { name: "Balance", days: "Days 22-28", description: "Create equitable partnership", icon: "🤝" }
     ],
-    overview: "This 28-day journey helps you understand how power flows in your relationship — in everyday decisions, emotional labor, finances, and intimacy — and build more conscious, equitable patterns."
+    overview: "This 28-day journey helps you understand how power flows in your relationship (in everyday decisions, emotional labor, money and intimacy) and build more conscious, equitable patterns."
   },
 ];

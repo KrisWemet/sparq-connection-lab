@@ -99,7 +99,6 @@ export function WeeklyMirrorCard() {
   if (!hasNarrative && !hasPatterns) {
     return (
       <div className="bg-brand-parchment rounded-3xl border border-brand-primary/10 shadow-sm p-6 relative overflow-hidden">
-        <div className="absolute -top-10 -right-10 w-32 h-32 bg-brand-primary/5 rounded-full blur-2xl pointer-events-none" />
         <div className="flex items-center gap-3 mb-3 relative z-10">
           <PeterAvatar mood="afternoon" size={32} />
           <p className="text-lg font-serif text-brand-espresso tracking-tight">Your Weekly Mirror</p>
@@ -118,7 +117,6 @@ export function WeeklyMirrorCard() {
       transition={{ duration: 0.4 }}
       className={cn(TONE.grow.card, 'rounded-3xl shadow-sm p-6 relative overflow-hidden')}
     >
-      <div className="absolute -top-10 -right-10 w-32 h-32 bg-brand-sand/20 rounded-full blur-2xl pointer-events-none" />
 
       <div className="flex items-center gap-3 mb-4 relative z-10">
         <PeterAvatar mood="afternoon" size={32} />
@@ -131,18 +129,18 @@ export function WeeklyMirrorCard() {
       {mirror?.strength ? (
         <div className="space-y-4 mb-4 relative z-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-brand-hover mb-1">Something you did well</p>
+            <p className="text-sm font-semibold text-brand-hover mb-1">Something you did well</p>
             <p className="font-serif text-brand-espresso text-reading leading-relaxed">{mirror.strength}</p>
           </div>
           {mirror.emerging_pattern && (
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-brand-hover mb-1">Something I&apos;m wondering about</p>
+              <p className="text-sm font-semibold text-brand-hover mb-1">Something I&apos;m wondering about</p>
               <p className="font-serif text-brand-espresso text-reading leading-relaxed">{mirror.emerging_pattern}</p>
             </div>
           )}
           {mirror.mirror_question && (
             <div className="bg-brand-linen rounded-2xl p-4 border border-brand-primary/10">
-              <p className="text-xs font-semibold uppercase tracking-wide text-brand-hover mb-1">Your turn</p>
+              <p className="text-sm font-semibold text-brand-hover mb-1">Your turn</p>
               <p className="font-serif text-brand-espresso text-reading leading-relaxed mb-3">{mirror.mirror_question}</p>
               {mirror.user_reflection ? (
                 <>

@@ -23,7 +23,7 @@ export const QUESTIONS: Question[] = [
   {
     index: 0,
     topic: 'Name',
-    peterText: "Hi — I'm Peter. I'll walk you through the first part. Let's start easy: what's your name?",
+    peterText: "Hi, I'm Peter. I'll walk you through the first part. Let's start easy: what's your name?",
     inputType: 'text',
     options: [],
     captures: ['firstName'],
@@ -33,7 +33,7 @@ export const QUESTIONS: Question[] = [
   {
     index: 1,
     topic: 'Age + Pronouns',
-    peterText: ({ firstName }) => `${firstName}, really good to meet you. Couple of quick ones—`,
+    peterText: ({ firstName }) => `${firstName}, really good to meet you. A couple of quick ones first.`,
     inputType: 'multi-part',
     captures: ['ageRange', 'pronouns'],
     options: [
@@ -58,7 +58,7 @@ export const QUESTIONS: Question[] = [
     options: [
       { label: 'Married or long-term committed', sets: { field: 'relationshipStatus', value: 'committed' }, bridge: "That's a real foundation to build on." },
       { label: 'In a serious relationship',       sets: { field: 'relationshipStatus', value: 'serious'   }, bridge: "That's a real foundation to build on." },
-      { label: "It's been a complicated stretch", sets: { field: 'relationshipStatus', value: 'complicated' }, scoreDeltas: { dysregulation: 1 }, bridge: "I hear you — complicated is honest. I respect that." },
+      { label: "It's been a complicated stretch", sets: { field: 'relationshipStatus', value: 'complicated' }, scoreDeltas: { dysregulation: 1 }, bridge: "I hear you. Complicated is honest, and I respect that." },
     ],
   },
 
@@ -73,9 +73,9 @@ export const QUESTIONS: Question[] = [
     inputType: 'quick-reply',
     captures: ['relationshipLength'],
     options: [
-      { label: 'Less than a year', sets: { field: 'relationshipLength', value: 'under-1' }, bridge: "Still early — there's a lot of good ahead of you." },
+      { label: 'Less than a year', sets: { field: 'relationshipLength', value: 'under-1' }, bridge: "Still early. There's a lot of good ahead of you." },
       { label: '1 to 3 years',     sets: { field: 'relationshipLength', value: '1-3'     }, bridge: "You're right in the thick of building something real." },
-      { label: '3 to 7 years',     sets: { field: 'relationshipLength', value: '3-7'     }, bridge: "A few years in — you've seen a few seasons together." },
+      { label: '3 to 7 years',     sets: { field: 'relationshipLength', value: '3-7'     }, bridge: "A few years in. You've seen a few seasons together." },
       { label: 'More than 7 years',sets: { field: 'relationshipLength', value: '7-plus'  }, bridge: "That's a long time. A lot of history, a lot of growth." },
     ],
   },
@@ -91,8 +91,8 @@ export const QUESTIONS: Question[] = [
     inputType: 'quick-reply',
     captures: ['partnerUsing'],
     options: [
-      { label: "We're doing this together",       sets: { field: 'partnerUsing', value: 'yes'    }, bridge: "I love that. Two people showing up — that matters." },
-      { label: "I'm going first — hoping they join", sets: { field: 'partnerUsing', value: 'maybe' }, bridge: "That takes courage. Leading the way says a lot about you." },
+      { label: "We're doing this together",       sets: { field: 'partnerUsing', value: 'yes'    }, bridge: "I love that. Two people showing up matters." },
+      { label: "I'm going first and hoping they join", sets: { field: 'partnerUsing', value: 'maybe' }, bridge: "That takes courage. Leading the way says a lot about you." },
       { label: "Just me for now",                 sets: { field: 'partnerUsing', value: 'no'    }, bridge: "That's completely okay. This is yours." },
     ],
   },
@@ -101,13 +101,13 @@ export const QUESTIONS: Question[] = [
   {
     index: 5,
     topic: 'Emotional Speed',
-    peterText: "When something feels off between you — a short reply, a change in tone, a quiet night — how does it land for you?",
+    peterText: "When something feels off between you, like a short reply, a change in tone or a quiet night, how does it land for you?",
     inputType: 'quick-reply',
     captures: [],
     options: [
-      { label: "It hits me fast and hard — I feel it right away", scoreDeltas: { dysregulation: 3, anxious: 2 }, traits: { space_preference: 'process_together' }, bridge: "Yeah — when you care, it's hard not to feel it. That makes sense." },
+      { label: "It hits me fast and hard. I feel it right away", scoreDeltas: { dysregulation: 3, anxious: 2 }, traits: { space_preference: 'process_together' }, bridge: "Yeah. When you care, it's hard not to feel it. That makes sense." },
       { label: "I notice it, but I can usually breathe through it", scoreDeltas: { dysregulation: 1, secure: 1 }, traits: { space_preference: 'moves_between_both' }, bridge: "That's actually a real skill, even when it doesn't feel like one." },
-      { label: "I tend to go quiet and not think about it much",   scoreDeltas: { avoidant: 2 }, traits: { space_preference: 'process_alone_first' }, bridge: "Stepping back to process — there's a kind of wisdom in that too." },
+      { label: "I tend to go quiet and not think about it much",   scoreDeltas: { avoidant: 2 }, traits: { space_preference: 'process_alone_first' }, bridge: "Stepping back to process has its own kind of wisdom." },
       WRITE_MY_OWN,
     ],
   },
@@ -116,7 +116,7 @@ export const QUESTIONS: Question[] = [
   {
     index: 6,
     topic: 'Recovery Time',
-    peterText: "And after a tough moment between you — how long does it usually take you to feel like yourself again?",
+    peterText: "And after a tough moment between you, how long does it usually take you to feel like yourself again?",
     inputType: 'quick-reply',
     captures: [],
     options: [
@@ -133,12 +133,12 @@ export const QUESTIONS: Question[] = [
     topic: 'Abandonment Response',
     peterText: ({ partnerName }) => {
       const name = partnerName ?? 'your partner';
-      return `If ${name} went quiet for a whole day — nothing serious, just... quiet — what would probably go through your mind?`;
+      return `If ${name} went quiet for a whole day (nothing serious, just quiet), what would probably go through your mind?`;
     },
     inputType: 'quick-reply',
     captures: [],
     options: [
-      { label: "I'd start wondering if something's wrong between us", scoreDeltas: { abandonment: 3, anxious: 3 }, traits: { reassurance_need: 'frequent_check_ins' }, bridge: "That checking instinct — it comes from caring. I hear you." },
+      { label: "I'd start wondering if something's wrong between us", scoreDeltas: { abandonment: 3, anxious: 3 }, traits: { reassurance_need: 'frequent_check_ins' }, bridge: "That checking instinct comes from caring. I hear you." },
       { label: "I'd figure they're busy or tired",                    scoreDeltas: { secure: 2 },                  traits: { reassurance_need: 'figures_it_out' },     bridge: "That kind of trust is a quiet strength." },
       { label: "Honestly, I'd enjoy the space",                      scoreDeltas: { avoidant: 3 },                traits: { reassurance_need: 'figures_it_out' },     bridge: "Nothing wrong with needing room to breathe." },
       NOT_YET,
@@ -166,13 +166,13 @@ export const QUESTIONS: Question[] = [
   {
     index: 9,
     topic: 'Childhood Safety',
-    peterText: "Growing up — was home a place that felt mostly safe and steady for you?",
+    peterText: "Growing up, was home a place that felt mostly safe and steady for you?",
     inputType: 'quick-reply',
     captures: [],
     options: [
       { label: "Mostly yes",                    scoreDeltas: {},                              bridge: "That kind of foundation carries forward. Good to know." },
       { label: "It was complicated",            scoreDeltas: { trauma: 3 },                  bridge: "Thank you for trusting me with that. It helps me understand you better." },
-      { label: "Not really — it was hard",      scoreDeltas: { trauma: 5, disorganized: 2 }, bridge: "That took courage to say. I'm glad you told me. We'll go gently." },
+      { label: "Not really. It was hard",      scoreDeltas: { trauma: 5, disorganized: 2 }, bridge: "That took courage to say. I'm glad you told me. We'll go gently." },
       NOT_YET,
       WRITE_MY_OWN,
     ],
@@ -189,9 +189,9 @@ export const QUESTIONS: Question[] = [
     inputType: 'quick-reply',
     captures: ['conflictStyle'],
     options: [
-      { label: "I bring it up — even when it's uncomfortable", sets: { field: 'conflictStyle', value: 'volatile'   }, traits: { repair_style: 'wants_direct_talk' },   bridge: "That directness — when it's timed right — is actually a gift to a relationship." },
+      { label: "I bring it up, even when it's uncomfortable", sets: { field: 'conflictStyle', value: 'volatile'   }, traits: { repair_style: 'wants_direct_talk' },   bridge: "That directness, when it's timed right, is a real gift to a relationship." },
       { label: "I need space to cool down before I can talk",  sets: { field: 'conflictStyle', value: 'avoidant'   }, scoreDeltas: { avoidant: 1 }, traits: { repair_style: 'needs_space_first' },    bridge: "Taking space before you speak is smarter than most people realise." },
-      { label: "I try to make sure we both feel heard",        sets: { field: 'conflictStyle', value: 'validating' }, scoreDeltas: { secure: 1  }, traits: { repair_style: 'reaches_out_first' },    bridge: "That instinct to hold space for both of you — that's rare." },
+      { label: "I try to make sure we both feel heard",        sets: { field: 'conflictStyle', value: 'validating' }, scoreDeltas: { secure: 1  }, traits: { repair_style: 'reaches_out_first' },    bridge: "That instinct to hold space for both of you is rare." },
       WRITE_MY_OWN,
     ],
   },
@@ -207,10 +207,10 @@ export const QUESTIONS: Question[] = [
     inputType: 'quick-reply',
     captures: ['loveLanguage'],
     options: [
-      { label: "When they say it out loud — words really matter to me", sets: { field: 'loveLanguage', value: 'words' }, bridge: "Words of love are powerful. The right ones at the right moment change everything." },
-      { label: "When they do something thoughtful without being asked",  sets: { field: 'loveLanguage', value: 'acts'  }, bridge: "When someone shows you instead of tells you — that lands deep." },
+      { label: "When they say it out loud, because words really matter to me", sets: { field: 'loveLanguage', value: 'words' }, bridge: "Words of love are powerful. The right ones at the right moment change everything." },
+      { label: "When they do something thoughtful without being asked",  sets: { field: 'loveLanguage', value: 'acts'  }, bridge: "When someone shows you instead of telling you, that lands deep." },
       { label: "When we just spend real, present time together",         sets: { field: 'loveLanguage', value: 'time'  }, bridge: "Undivided presence is one of the rarest things someone can give." },
-      { label: "Physical closeness — a hug, a touch",                   sets: { field: 'loveLanguage', value: 'touch' }, bridge: "Physical connection is its own language. Some people feel it more than anything else." },
+      { label: "Physical closeness, like a hug or a touch",                   sets: { field: 'loveLanguage', value: 'touch' }, bridge: "Physical connection is its own language. Some people feel it more than anything else." },
       WRITE_MY_OWN,
     ],
   },
@@ -223,9 +223,9 @@ export const QUESTIONS: Question[] = [
     inputType: 'quick-reply',
     captures: ['lifeContext'],
     options: [
-      { label: "Pretty steady — things are okay",               sets: { field: 'lifeContext', value: 'stable'     }, bridge: "Good. That gives us something solid to build on." },
+      { label: "Pretty steady. Things are okay",               sets: { field: 'lifeContext', value: 'stable'     }, bridge: "Good. That gives us something solid to build on." },
       { label: "Busy, stretched thin, or in a big change",       sets: { field: 'lifeContext', value: 'stressed'   }, scoreDeltas: { dysregulation: 1 }, bridge: "Got it. We'll keep things light and practical." },
-      { label: "It's been heavy — loss, grief, or something really hard", sets: { field: 'lifeContext', value: 'heavy' }, scoreDeltas: { trauma: 2, dysregulation: 1 }, bridge: "I'm sorry. We'll go gently, and we'll start where you have the most energy." },
+      { label: "It's been heavy: loss, grief or something really hard", sets: { field: 'lifeContext', value: 'heavy' }, scoreDeltas: { trauma: 2, dysregulation: 1 }, bridge: "I'm sorry. We'll go gently, and we'll start where you have the most energy." },
       WRITE_MY_OWN,
     ],
   },
@@ -234,7 +234,7 @@ export const QUESTIONS: Question[] = [
   {
     index: 13,
     topic: 'Growth Goal + Check-in Frequency',
-    peterText: "And what is it you're really hoping for — the thing you can't quite put words to yet, but you feel it?",
+    peterText: "And what are you really hoping for? The thing you can't quite put into words yet, but can feel.",
     inputType: 'multi-part',
     captures: ['growthGoal', 'checkInFrequency'],
     options: [

@@ -70,7 +70,7 @@ export default function ConnectPage() {
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
-            <span className="text-xs font-semibold tracking-widest uppercase text-brand-hover">
+            <span className="text-sm font-semibold text-brand-hover">
               Connect
             </span>
             <div className="w-10 h-10" aria-hidden="true" />
@@ -85,14 +85,11 @@ export default function ConnectPage() {
             className="emotion-opening relative overflow-hidden bg-brand-parchment rounded-3xl border border-brand-primary/10 shadow-sm p-6"
           >
             <SceneAccent kind="bridge" className="-mt-3 mb-1 h-24 w-full" />
-            <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-3">
-              Connect
-            </p>
             <h1 className="font-serif text-2xl leading-snug text-brand-text-primary">
-              Open the tool that fits the real moment you are about to have.
+              Tools for the conversations you&apos;re about to have.
             </h1>
             <p className="text-sm text-brand-text-secondary leading-relaxed mt-3">
-              Start solo if you need to. Add shared tools later. This page keeps the practical connection work together without turning it into another dashboard feed.
+              Start on your own if you need to. The shared tools are here when you&apos;re both ready.
             </p>
           </motion.section>
 

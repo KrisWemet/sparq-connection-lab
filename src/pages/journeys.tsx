@@ -99,7 +99,7 @@ export default function Journeys() {
                 <BookOpen className="h-5 w-5" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover">
+                <p className="text-sm font-semibold text-brand-hover">
                   current practice
                 </p>
                 <h2 className="mt-2 text-xl font-semibold text-brand-taupe">
@@ -203,7 +203,7 @@ export default function Journeys() {
 
                     {/* Card text */}
                     <div className="p-4 bg-popover relative z-20">
-                      <p className="text-xs font-bold text-brand-hover uppercase tracking-widest mb-1.5">
+                      <p className="text-sm font-bold text-brand-hover mb-1.5">
                         {journey.category}
                       </p>
                       <h3 className="font-bold text-brand-taupe text-base leading-tight line-clamp-2 mix-blend-hard-light">

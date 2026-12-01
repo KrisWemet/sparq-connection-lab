@@ -200,10 +200,10 @@ export default function DateIdeas() {
   // however they like (privacy: sharing is always the user's own act).
   const handleShareIdea = async (title: string, description?: string) => {
     try {
-      await navigator.clipboard.writeText(description ? `${title} — ${description}` : title);
+      await navigator.clipboard.writeText(description ? `${title}: ${description}` : title);
       toast.success("Copied. Send it to your partner however you like.");
     } catch {
-      toast("Couldn't copy just now — the idea is right here on screen.");
+      toast("Couldn't copy just now. The idea is right here on screen.");
     }
   };
   

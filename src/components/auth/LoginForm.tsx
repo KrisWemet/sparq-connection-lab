@@ -417,7 +417,7 @@ function friendlyAuthError(raw: string, isRegisterMode: boolean): string {
   if (/fetch|network|timeout|failed to load/.test(msg)) return "We couldn't reach Sparq. Check your connection and try again.";
   if (/already registered|already exists|user_already_exists/.test(msg)) return 'There is already an account with that email. Try signing in instead.';
   if (/invalid login|invalid_credentials|user not found|no user found/.test(msg)) return "That email and password don't match. Try again, or reset your password.";
-  if (/email not confirmed/.test(msg)) return 'Please confirm your email first — check your inbox for the link.';
+  if (/email not confirmed/.test(msg)) return 'Please confirm your email first. Check your inbox for the link.';
   if (/password/.test(msg) && /(short|least|weak)/.test(msg)) return 'Please use a password with at least 8 characters.';
   if (/rate limit|too many/.test(msg)) return 'Too many tries in a row. Please wait a minute and try again.';
   return isRegisterMode ? "We couldn't create your account just now. Please try again." : "We couldn't sign you in just now. Please try again.";

@@ -134,7 +134,7 @@ export default function NeutralObserver() {
                   <SceneAccent kind="flow" quiet className="-mt-4 mb-2 h-20 w-full" />
                   <div className="flex items-start justify-between gap-3 mb-5">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-brand-hover mb-1">
+                      <p className="text-sm font-semibold text-brand-hover mb-1">
                         A quiet practice
                       </p>
                       <h1 className="font-serif text-[28px] leading-tight text-brand-espresso">
@@ -183,7 +183,7 @@ export default function NeutralObserver() {
 
                   <p className="text-sm leading-relaxed text-brand-taupe mb-6">
                     There&apos;s one study we come back to over and over. In 2013, researchers at
-                    Northwestern asked 120 couples to do a short writing exercise three times a year —
+                    Northwestern asked 120 couples to do a short writing exercise three times a year,
                     about seven minutes each time.
                   </p>
                   <p className="text-sm leading-relaxed text-brand-taupe mb-6">
@@ -237,12 +237,12 @@ export default function NeutralObserver() {
               <motion.div key="screen_1" {...slide} className="space-y-5">
                 <ProgressDots current={0} total={3} />
                 <div className="rounded-[28px] border border-brand-primary/12 bg-brand-parchment px-7 py-7 shadow-[0_20px_50px_hsl(var(--shadow)/0.10)]">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-brand-hover mb-4">
+                  <p className="text-sm font-semibold text-brand-hover mb-4">
                     Step 1 of 3
                   </p>
                   <p className="text-sm leading-relaxed text-brand-espresso mb-5">
                     Bring to mind a recent disagreement with{' '}
-                    <span className="font-medium">{partnerName}</span>. Not the worst one — just one
+                    <span className="font-medium">{partnerName}</span>. Not the worst one, just one
                     that&apos;s still fresh. Take thirty seconds and let it come into focus: where you
                     were, what was said, how it ended.
                   </p>
@@ -273,7 +273,7 @@ export default function NeutralObserver() {
               <motion.div key="screen_2" {...slide} className="space-y-5">
                 <ProgressDots current={1} total={3} />
                 <div className="rounded-[28px] border border-brand-primary/12 bg-brand-parchment px-7 py-7 shadow-[0_20px_50px_hsl(var(--shadow)/0.10)]">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-brand-hover mb-4">
+                  <p className="text-sm font-semibold text-brand-hover mb-4">
                     Step 2 of 3
                   </p>
                   <p className="text-sm leading-relaxed text-brand-espresso mb-3">
@@ -309,7 +309,7 @@ export default function NeutralObserver() {
               <motion.div key="screen_3" {...slide} className="space-y-5">
                 <ProgressDots current={2} total={3} />
                 <div className="rounded-[28px] border border-brand-primary/12 bg-brand-parchment px-7 py-7 shadow-[0_20px_50px_hsl(var(--shadow)/0.10)]">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-brand-hover mb-4">
+                  <p className="text-sm font-semibold text-brand-hover mb-4">
                     Step 3 of 3
                   </p>
                   <p className="text-sm leading-relaxed text-brand-espresso mb-2">
@@ -354,7 +354,7 @@ export default function NeutralObserver() {
                     That&apos;s the practice.
                   </h2>
                   <p className="text-sm leading-relaxed text-brand-taupe mb-3">
-                    I&apos;ll bring this back around in about 90 days — or it&apos;s here anytime
+                    I&apos;ll bring this back around in about 90 days, and it&apos;s here anytime
                     you want a different pair of eyes.
                   </p>
                   <p className="text-sm leading-relaxed text-brand-taupe mb-7">

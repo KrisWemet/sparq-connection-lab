@@ -5,26 +5,26 @@ import { EditorialEyebrow, EditorialQuietSurface } from "@/components/editorial/
 const destinations = [
   {
     href: "/journeys",
-    label: "Journey Progress",
-    description: "See your active lane",
+    label: "Journeys",
+    description: "Pick up where you left off",
     icon: BookOpen,
   },
   {
     href: "/connect",
-    label: "Shared Connection",
-    description: "Open shared tools",
+    label: "Connect",
+    description: "Tools for talking together",
     icon: HeartHandshake,
   },
   {
     href: "/journal",
     label: "Journal",
-    description: "Review what changed",
+    description: "Your reflections and patterns",
     icon: NotebookPen,
   },
   {
     href: "/neutral-observer",
-    label: "Fresh Eyes",
-    description: "See it from outside",
+    label: "Fresh eyes",
+    description: "Look at a disagreement from outside",
     icon: Eye,
   },
 ] as const;
@@ -34,10 +34,7 @@ export function HomeDestinationStrip() {
     <EditorialQuietSurface className="overflow-hidden rounded-[30px] border-brand-primary/8 bg-popover/55 px-4 py-4 shadow-[0_18px_42px_hsl(var(--shadow)/0.05)] backdrop-blur-sm">
       <div className="mb-4 flex items-end justify-between gap-3">
         <div>
-          <EditorialEyebrow className="text-brand-hover">Elsewhere</EditorialEyebrow>
-          <p className="mt-2 max-w-[15rem] text-sm leading-relaxed text-brand-taupe">
-            Quiet doors into the rest of your relationship life.
-          </p>
+          <EditorialEyebrow className="text-brand-hover">More in Sparq</EditorialEyebrow>
         </div>
       </div>
 

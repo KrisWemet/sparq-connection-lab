@@ -104,7 +104,7 @@ export function CoupleQuestionCard({
       className={cn(TONE.connect.card, 'rounded-3xl p-5 space-y-4')}
     >
       <div>
-        <p className={cn('text-xs font-semibold tracking-widest uppercase', TONE.connect.eyebrow)}>
+        <p className={cn('text-sm font-semibold', TONE.connect.eyebrow)}>
           Same question, two answers
         </p>
         <p className="mt-2 font-serif text-prompt leading-snug text-brand-espresso">
@@ -121,11 +121,11 @@ export function CoupleQuestionCard({
           </div>
           <div className="space-y-3">
             <div className={cn(TONE.connect.inset, 'rounded-2xl p-4')}>
-              <p className="mb-1 text-xs font-semibold tracking-widest uppercase text-brand-text-secondary">You</p>
+              <p className="mb-1 text-sm font-semibold text-brand-text-secondary">You</p>
               <p className={answerText}>{state.opened.mine}</p>
             </div>
             <div className={cn(TONE.connect.inset, 'rounded-2xl p-4')}>
-              <p className="mb-1 text-xs font-semibold tracking-widest uppercase text-brand-text-secondary">{Name}</p>
+              <p className="mb-1 text-sm font-semibold text-brand-text-secondary">{Name}</p>
               <p className={answerText}>{state.opened.theirs}</p>
             </div>
           </div>
@@ -221,7 +221,7 @@ export function CoupleQuestionCard({
         /* ── Answered, kept private ── */
         <div className="space-y-3">
           <div className={cn(TONE.connect.inset, 'rounded-2xl p-4')}>
-            <p className="mb-1 text-xs font-semibold tracking-widest uppercase text-brand-text-secondary">Yours, kept private</p>
+            <p className="mb-1 text-sm font-semibold text-brand-text-secondary">Yours, kept private</p>
             <p className={answerText}>{mine.body}</p>
           </div>
           {state.partner_waiting && (
@@ -249,7 +249,7 @@ export function CoupleQuestionCard({
 
       {showHistory && state.history && state.history.length > 0 && (
         <div className="space-y-3 border-t border-brand-coral/20 pt-4">
-          <p className={cn('text-xs font-semibold tracking-widest uppercase', TONE.connect.eyebrow)}>
+          <p className={cn('text-sm font-semibold', TONE.connect.eyebrow)}>
             Questions you opened together
           </p>
           {state.history.map(h => (

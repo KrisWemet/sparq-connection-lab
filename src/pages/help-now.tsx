@@ -36,7 +36,7 @@ export default function HelpNowPage({ resources }: HelpNowProps) {
         </h1>
         <p className="text-sm leading-relaxed text-brand-taupe mb-7">
           Sparq is a place to practice, not a crisis service. If things feel heavy or
-          unsafe, the people below are trained for exactly this — and reaching out is a
+          unsafe, the people below are trained for exactly this. Reaching out is a
           strong move, not a weak one.
         </p>
 
@@ -79,7 +79,7 @@ export default function HelpNowPage({ resources }: HelpNowProps) {
 
         <p className="text-xs leading-relaxed text-brand-taupe mb-8">
           If there is immediate danger, contact your local emergency services first.
-          For urgent safety, please talk to a person — not an app.
+          For urgent safety, please talk to a person, not an app.
         </p>
 
         <button

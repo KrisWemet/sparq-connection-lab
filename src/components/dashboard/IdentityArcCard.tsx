@@ -122,9 +122,8 @@ export function IdentityArcCard() {
       className="bg-brand-parchment rounded-3xl border border-brand-primary/10 shadow-sm p-6 relative overflow-hidden"
     >
       {/* Organic blur accent */}
-      <div className="absolute top-0 right-0 w-28 h-28 bg-brand-primary/6 rounded-full blur-2xl pointer-events-none" />
 
-      <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-4">
+      <p className="text-sm font-semibold text-brand-hover mb-4">
         Your arc
       </p>
 
