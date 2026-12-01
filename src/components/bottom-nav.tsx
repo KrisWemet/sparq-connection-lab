@@ -14,6 +14,8 @@ const hiddenNavPrefixes = [
   "/auth",
   "/login",
   "/signup",
+  "/forgot-password",
+  "/reset-password",
   "/onboarding",
   "/onboarding-flow",
   "/rehearsal",
@@ -65,7 +67,8 @@ function getPrimaryNavOwner(pathname: string): NavOwner {
 
 export function BottomNav() {
   const router = useRouter();
-  const pathname = router.asPath.split("?")[0];
+  // Drop the #hash too: reset links arrive as /reset-password#access_token=…
+  const pathname = router.asPath.split(/[?#]/)[0];
   const activeOwner = getPrimaryNavOwner(pathname);
 
   if (shouldHideNav(pathname)) {
