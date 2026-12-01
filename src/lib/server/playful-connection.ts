@@ -4,7 +4,7 @@ import {
   PlayfulPrompt,
 } from '@/data/playful-prompts';
 
-function hashString(value: string): number {
+export function hashString(value: string): number {
   let hash = 0;
 
   for (let index = 0; index < value.length; index += 1) {

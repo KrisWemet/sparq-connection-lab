@@ -19,6 +19,7 @@ import { trackPrimaryPathClientEvent } from '@/lib/beta/primaryPath';
 import { fetchPlayfulConnectionToday } from '@/lib/playfulConnection';
 import type { PlayfulPrompt } from '@/data/playful-prompts';
 import { DailySparkCard } from '@/components/playful/DailySparkCard';
+import { CoupleQuestionCard } from '@/components/shared/CoupleQuestionCard';
 import { CsiPulseCard } from '@/components/dashboard/CsiPulseCard';
 import { NorthStarCard } from '@/components/dashboard/NorthStarCard';
 import { ExperimentsCard } from '@/components/dashboard/ExperimentsCard';
@@ -301,8 +302,11 @@ export default function Dashboard() {
           </div>
         </motion.div>
 
-        {/* Day 1 keeps one clear thing to do: the practice. The spark and the
-            daily prime join once the first day is done. */}
+        {/* Day 1 keeps one clear thing to do: the practice. The shared
+            question, the spark and the daily prime join once the first day is
+            done. The shared question renders nothing for unlinked people. */}
+        {currentDay > 1 && <CoupleQuestionCard />}
+
         {dailySpark && currentDay > 1 && (
           <DailySparkCard
             prompt={dailySpark}

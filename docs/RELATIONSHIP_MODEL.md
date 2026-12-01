@@ -39,3 +39,15 @@ Core question (§7): *what happens between these two people, and where does each
 - **`/us` — your shared space:** what each partner shared (labeled You / partner name), share an appreciation / need / something I noticed, un-share your own items, and name interaction cycles that become "ours" only when both agree.
 - **Shared Peter question** (`/api/peter/shared-reflect`): one question for the couple to talk about, built only from `shared_items` + cycles. Authors are passed to the model as Partner 1 / Partner 2 so neither account is ranked; the prompt forbids taking sides or guessing beyond what was shared.
 - Tests: `tests/shared-peter.test.ts` asserts Shared Peter reads only `shared_items`/`interaction_cycles` (select only) and share drafts write nothing.
+
+## Same question, two answers ("Open together", 2026-12-01)
+
+**Migration:** `supabase/migrations/20261201120000_couple_answers.sql` · **API:** `GET/POST /api/couple/question` · **UI:** `src/components/shared/CoupleQuestionCard.tsx` (dashboard from day 2, `/daily-growth` home in place of Favorite Us, `/us` with the opened history) · **Questions:** `src/data/couple-questions.ts` (light and warm only).
+
+- Linked partners get the same question each day (picked by couple space and local date). Each answers privately in `couple_answers`; **Keep it private** is the default.
+- A partner can read an answer only when **both** answers for that day have `open_together = true` **and** the link is still mutual. Enforced by RLS through `couple_answers_both_open()` and `couple_space_is_live()` (`SECURITY DEFINER`, so the policy can look at the other row without recursing).
+- A partner can never tell "kept private" from "not answered". The only signal before a reveal is `couple_partner_waiting()`: true only after the partner tapped Open together themselves. The button says so.
+- Once both are open, the words are locked (a trigger refuses body changes). Taking an answer back (`open_together = false`) is always allowed and hides both answers again.
+- Unlinking hides every pair, and no new answers can be written in that space.
+- Events are aggregate only: `couple_answer_saved`, `couple_answer_opened`, `couple_answer_withdrawn`, `couple_answers_revealed`.
+- Checked on a local Postgres with stand-in auth (2026-12-01): partner blocked before both open, both visible after, private indistinguishable from unanswered, words locked, take-back hides both, outsider and forged writes refused, unlink hides all.

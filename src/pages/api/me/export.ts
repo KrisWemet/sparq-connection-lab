@@ -56,6 +56,7 @@ const SOURCES: Array<[string, string]> = [
   ['skill_progress', 'user_id'],
   ['vulnerability_escrow', 'user_id'],
   ['shared_items', 'author_id'],
+  ['couple_answers', 'author_id'],
   ['shared_answers', 'sender_id'],
   ['couple_spaces', 'user_a_id'],
   ['couple_spaces', 'user_b_id'],

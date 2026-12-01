@@ -29,6 +29,7 @@ import { EditorialEyebrow } from '@/components/editorial/EditorialSurface';
 import { TONE } from '@/lib/moment-tone';
 import { cn } from '@/lib/utils';
 import { SharePrompt } from '@/components/shared/SharePrompt';
+import { CoupleQuestionCard } from '@/components/shared/CoupleQuestionCard';
 import { SceneAccent } from '@/components/emotion/EmotionalEnvironment';
 import { SparqLogo } from '@/components/brand/SparqMark';
 import { useVisualEmotion } from '@/components/emotion/VisualEmotionProvider';
@@ -773,13 +774,16 @@ export default function DailyGrowth() {
             </p>
           </div>
 
-          {favoriteUsPrompt && playfulDateKey && (
-            <FavoriteUsCard
-              prompt={favoriteUsPrompt}
-              dateKey={playfulDateKey}
-              surface="daily_growth"
-            />
-          )}
+          {/* Linked couples get the shared question; everyone else keeps Favorite Us. */}
+          <CoupleQuestionCard
+            whenUnlinked={favoriteUsPrompt && playfulDateKey ? (
+              <FavoriteUsCard
+                prompt={favoriteUsPrompt}
+                dateKey={playfulDateKey}
+                surface="daily_growth"
+              />
+            ) : null}
+          />
 
           {(prevReflection || currentDay > 1) && (
             <PreviousReflectionCard

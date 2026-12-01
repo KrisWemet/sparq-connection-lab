@@ -88,7 +88,7 @@ Use `TONE[tone].card / eyebrow / icon / button / outline / inset` instead of han
 | Tone | Colour | Where it's used now | Also use it for |
 |---|---|---|---|
 | `understand` | Plum on ivory/stone | Default: daily questions, learning, most screens | Anything not listed below |
-| `connect` | Coral (`coral-soft` card, coral button with dark text) | `/us` shared space, SharePrompt once they choose to share, `/join-partner` | Partner answer reveal (not built yet), partner invites |
+| `connect` | Coral (`coral-soft` card, coral button with dark text) | `/us` shared space, SharePrompt once they choose to share, `/join-partner` | Partner answer reveal (`CoupleQuestionCard`), partner invites |
 | `grow` | Gold (`gold-soft` card, gold button with dark text) | Journey completion synthesis, practice-days card, 30-day and weekly mirrors, GrowthThread milestones/breakthroughs | Self-discoveries, insight moments |
 | `repair` | Quiet (`quiet` surface, mauve button, sage/mauve accents) | `/conflict-first-aid` | Heavy check-ins, Peter comforting |
 
