@@ -18,6 +18,7 @@ export type MomentSignal =
   | 'depleted'
   | 'asks_why'
   | 'pushback'
+  | 'revises_goal'
   | 'setback'
   | 'tried_it'
   | 'got_easy'
@@ -72,6 +73,10 @@ const GOT_EASY =
 // Peter's reflection or suggestion. Overrides every growth move below it.
 const PUSHBACK =
   /^\s*(no|nope|nah|not really|not quite|i don'?t think so|that'?s not (it|true|right|what i meant)|you'?re wrong|stop|don'?t do that)\b|\b(that'?s not (it|true|right|what i meant)|you don'?t (get|understand)( it| me)?|not what i (meant|said)|you'?re not listening|i didn'?t say that)\b/i;
+// They change or set down a goal or reason they had (resistance-handling L2,
+// R8; constitution §5: "that goal doesn't fit anymore" is an honest answer).
+const REVISES_GOAL =
+  /\b(i (don'?t|do not) care about .{1,40}? any ?more|(doesn'?t|does not|don'?t|do not) (matter|fit)( to me| for me)? any ?more|no longer (matters?|fits?|important)|(isn'?t|is not|not) (realistic|a priority|doable)( right now| this (season|year|month)| for (me|us)( right)? now)?|(has|have) to come first|(drop|pause|change|rethink|let go of|set down|put down|shelve) (that|the|this|my) goal|not (my|a) (goal|priority) any ?more)\b/i;
 const SELF_DISCOVERY =
   /\b(i (just )?reali[sz]e|it (just )?hit me|i never noticed|now i see|i see now|that'?s why i|i think i (get|see|understand) (it|now|why)|i guess i('m| am| do| always)|maybe i('m| am) (the one|scared|afraid|worried)|i noticed (that )?i)\b/i;
 const INTENTION =
@@ -100,6 +105,7 @@ export function classifyMoment(message: string): MomentSignal {
   if (TRIED_IT.test(text)) return 'tried_it';
   if (GOT_EASY.test(text)) return 'got_easy';
   if (PUSHBACK.test(text)) return 'pushback';
+  if (REVISES_GOAL.test(text)) return 'revises_goal';
   if (SELF_DISCOVERY.test(text)) return 'self_discovery';
   if (ASKS_FOR_HELP.test(text)) return 'asks_for_help';
   if (INTENTION.test(text)) return 'intention';
@@ -137,6 +143,10 @@ const INSTRUCTIONS: Record<Exclude<MomentSignal, 'none'>, { mode: ConversationMo
   pushback: {
     mode: 'listen',
     line: 'They pushed back on something you said. Thank them plainly, ask what you might be misunderstanding (or follow the correction they gave), and reflect their version in their words. Drop your earlier idea completely: do not rephrase it, hint at it, or bring it back later.',
+  },
+  revises_goal: {
+    mode: 'listen',
+    line: 'They are changing or setting down a goal or reason they had. That is a real choice, not backsliding and not a problem to fix. Reply in two or three short sentences: accept it plainly, in their words, then ask ONE question, either the choice (set it down for now, or shape a smaller version that fits right now) or what matters to them now. Setting it down is a full answer. Nothing you know about who they wanted to become is a reason to question this: do not bring it up, do not assume the old goal still matters, do not ask how long this will last or whether they really mean it, and no "but you said" or "before I let that go".',
   },
   self_discovery: {
     mode: 'listen',

@@ -211,7 +211,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           // pull against it, this one reply names the gap instead (honest
           // challenge, constitution v1.2 §5; value-gap.ts). Not on the
           // evening closing turn, which asks no questions.
-          if (!ladderState) {
+          // Also skipped when they are changing or setting down a goal: "let it
+          // shape what you encourage" would argue for the old one (eval L2).
+          if (!ladderState && classifyMoment(latestUserMessage) !== 'revises_goal') {
             const northStarLine = await getActiveNorthStar(authed.supabase, authed.userId);
             if (northStarLine) {
               const closingTurn = Boolean(eveningContext && eveningContext.turnNumber >= 3);
