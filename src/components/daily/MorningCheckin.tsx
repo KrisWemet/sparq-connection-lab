@@ -127,7 +127,7 @@ export function MorningCheckin({
   if (step === 'loading' || step === 'hidden') return null;
   if (step === 'done') {
     return thanked ? (
-      <p className="px-1 font-serif text-[15px] leading-relaxed text-brand-text-secondary">{C.thanks}</p>
+      <p className="px-1 font-serif text-reading leading-relaxed text-brand-espresso">{C.thanks}</p>
     ) : null;
   }
 
@@ -158,7 +158,7 @@ export function MorningCheckin({
         >
           {step === 'arrival' && (
             <>
-              <p className="font-serif text-[19px] leading-snug text-brand-espresso">{C.question}</p>
+              <p className="font-serif text-prompt leading-snug text-brand-espresso">{C.question}</p>
               <div className="flex flex-col gap-2">
                 {ARRIVAL_CHOICES.map(c => (
                   <button key={c.value} type="button" onClick={() => chooseArrival(c.value)} className={choice}>
@@ -174,7 +174,7 @@ export function MorningCheckin({
 
           {step === 'comfort' && (
             <>
-              <p className="font-serif text-[17px] leading-relaxed text-brand-espresso">{C.heavyLine}</p>
+              <p className="font-serif text-reading leading-relaxed text-brand-espresso">{C.heavyLine}</p>
               <p className="text-sm leading-relaxed text-brand-text-secondary">{C.heavyAsk}</p>
               <div className="grid grid-cols-2 gap-2">
                 <button type="button" onClick={() => setStep('breathing')} className={quietButton}>{C.breathe}</button>
@@ -191,13 +191,13 @@ export function MorningCheckin({
                 animate={{ scale: breathIn ? 1.5 : 1 }}
                 transition={{ duration: 4, ease: 'easeInOut' }}
               />
-              <p className="font-serif text-[17px] text-brand-espresso">{breathIn ? C.breatheIn : C.breatheOut}</p>
+              <p className="font-serif text-reading text-brand-espresso">{breathIn ? C.breatheIn : C.breatheOut}</p>
             </div>
           )}
 
           {step === 'afterBreath' && (
             <>
-              <p className="font-serif text-[17px] leading-relaxed text-brand-espresso">{C.afterBreath}</p>
+              <p className="font-serif text-reading leading-relaxed text-brand-espresso">{C.afterBreath}</p>
               <div className="grid grid-cols-2 gap-2">
                 <button type="button" onClick={rest} className={quietButton}>{C.rest}</button>
                 <button type="button" onClick={onFullPractice} className={quietButton}>{C.fullPractice}</button>
@@ -207,7 +207,7 @@ export function MorningCheckin({
 
           {step === 'rested' && (
             <>
-              <p className="font-serif text-[17px] leading-relaxed text-brand-espresso">{C.rested}</p>
+              <p className="font-serif text-reading leading-relaxed text-brand-espresso">{C.rested}</p>
               <div className="text-center">
                 <button type="button" onClick={onFullPractice} className={link}>{C.practiceAnyway}</button>
               </div>
@@ -216,7 +216,7 @@ export function MorningCheckin({
 
           {step === 'follow' && followUp && (
             <>
-              <p className="font-serif text-[17px] leading-relaxed text-brand-espresso">
+              <p className="font-serif text-reading leading-relaxed text-brand-espresso">
                 {followUp.kind === 'mission' ? C.missionAsk(followUp.text) : C.yesterdayAsk(followUp.text)}
               </p>
               <div className="grid grid-cols-2 gap-2">
@@ -252,7 +252,7 @@ export function MorningCheckin({
           {step === 'offerShort' && (
             <>
               {thanked && <p className="text-sm text-brand-text-secondary">{C.thanks}</p>}
-              <p className="font-serif text-[17px] leading-relaxed text-brand-espresso">{C.stretchedLine}</p>
+              <p className="font-serif text-reading leading-relaxed text-brand-espresso">{C.stretchedLine}</p>
               <div className="grid grid-cols-2 gap-2">
                 <button type="button" onClick={onShortVersion} className={cn(TONE.understand.button, 'min-h-[44px] rounded-2xl px-4 text-sm')}>
                   {C.shortVersion}

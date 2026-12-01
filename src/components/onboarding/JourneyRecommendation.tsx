@@ -39,7 +39,7 @@ export function JourneyRecommendation({ profile, onSelectJourney }: JourneyRecom
         >
           <PeterAvatar mood="celebrating" size={48} />
           <div
-            className="flex-1 bg-popover rounded-2xl rounded-tl-sm p-4 text-foreground text-[15px] leading-relaxed font-serif"
+            className="flex-1 bg-popover rounded-2xl rounded-tl-sm p-4 text-foreground text-reading leading-relaxed font-serif"
             style={{ border: '1px solid hsl(var(--border))' }}
           >
             {profile.peterClosingSentence?.trim() ||

@@ -281,12 +281,12 @@ export function ExperimentsCard({ compact = false }: { compact?: boolean }) {
 
       <AnimatePresence mode="wait">
         {thanks && !current ? (
-          <motion.p key="thanks" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-serif text-brand-espresso">
+          <motion.p key="thanks" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-serif text-reading text-brand-espresso">
             {thanks}
           </motion.p>
         ) : current ? (
           <motion.div key={current.id + step} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
-            <p className="font-serif text-brand-espresso text-[15px] leading-relaxed">
+            <p className="font-serif text-brand-espresso text-reading leading-relaxed">
               A few days ago you said you&apos;d try: &ldquo;{current.intention}&rdquo;
             </p>
             {/* Their own reason, never a new one from Peter (constitution §5A). */}
@@ -458,7 +458,7 @@ export function ExperimentsCard({ compact = false }: { compact?: boolean }) {
                       ? <>You said you want to be <span className="text-brand-espresso">{suggestion.because.text.replace(/[.!]+$/, '')}</span>. One small idea:</>
                       : <>You said: <span className="text-brand-espresso">&ldquo;{suggestion.because.text}&rdquo;</span>. One small idea:</>}
               </p>
-              <p className="font-serif text-brand-espresso">{missionText(suggestion.cue, suggestion.intention)}</p>
+              <p className="font-serif text-reading text-brand-espresso">{missionText(suggestion.cue, suggestion.intention)}</p>
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={acceptSuggestion} className={primaryBtn}>Make it mine</button>
                 <button type="button" onClick={declineSuggestion} className={quietBtn}>Not now</button>

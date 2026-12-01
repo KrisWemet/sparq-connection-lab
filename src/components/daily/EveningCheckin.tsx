@@ -112,7 +112,7 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
                 <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-3">
                   Today&apos;s Practice
                 </p>
-                <p className="font-serif text-brand-espresso text-[15px] leading-relaxed">
+                <p className="font-serif text-brand-espresso text-reading leading-relaxed">
                   {morningAction}
                 </p>
               </div>
@@ -199,7 +199,7 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
               className="space-y-6"
             >
               <div className="bg-brand-parchment rounded-3xl p-5 border border-brand-primary/10">
-                <p className="font-serif text-brand-espresso text-[15px] leading-relaxed" style={{ whiteSpace: 'pre-wrap' }}>
+                <p className="font-serif text-brand-espresso text-reading leading-relaxed" style={{ whiteSpace: 'pre-wrap' }}>
                   {peterResponse}
                 </p>
               </div>

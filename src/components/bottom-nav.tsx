@@ -104,7 +104,7 @@ export function BottomNav() {
                   className={isActive ? "text-brand-hover" : "text-brand-taupe"}
                 />
               </div>
-              <span className={`text-[10px] font-semibold ${isActive ? "text-brand-hover" : "text-brand-taupe"}`}>
+              <span className={`text-xs font-semibold ${isActive ? "text-brand-hover" : "text-brand-taupe"}`}>
                 {item.label}
               </span>
             </Link>

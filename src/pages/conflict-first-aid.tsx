@@ -219,7 +219,7 @@ export default function ConflictFirstAidPage() {
               className={`absolute rounded-full bg-calm/30 mix-blend-multiply blur-lg transition-all ease-in-out delay-75 ${breathState === 'inhale' ? 'w-40 h-40 duration-[4000ms]' : 'w-16 h-16 duration-[6000ms]'
                 }`}
             />
-            <p className="z-10 text-[10px] font-bold tracking-[0.3em] uppercase text-muted-foreground">
+            <p className="z-10 text-xs font-bold tracking-widest uppercase text-muted-foreground">
               {breathState}
             </p>
           </div>
@@ -236,7 +236,7 @@ export default function ConflictFirstAidPage() {
           {process.env.NODE_ENV === 'development' && (
             <button
               onClick={() => setPhase('tools')}
-              className="mt-8 text-[10px] tracking-widest uppercase text-foreground hover:text-muted-foreground"
+              className="mt-8 text-xs tracking-widest uppercase text-foreground hover:text-muted-foreground"
             >
               Skip (Dev Only)
             </button>
@@ -280,7 +280,7 @@ export default function ConflictFirstAidPage() {
 
         <section className="emotion-paper relative overflow-hidden rounded-3xl border border-brand-border bg-popover/70 p-6">
           <SceneAccent kind="flow" quiet className="-mt-3 mb-2 h-16 w-full opacity-60" />
-          <h2 className="text-[11px] font-bold uppercase tracking-wider text-brand-text-secondary mb-4">2-10 Minute Reset Protocol</h2>
+          <h2 className="text-xs font-bold uppercase tracking-wider text-brand-text-secondary mb-4">2-10 Minute Reset Protocol</h2>
           <ol className="mt-3 space-y-3 text-base text-foreground">
             {RESET_PROTOCOL.map((step, idx) => (
               <li key={step} className="rounded-2xl bg-brand-quiet px-5 py-4 leading-relaxed flex items-start">
@@ -294,13 +294,13 @@ export default function ConflictFirstAidPage() {
         {/* Personalized dynamic section */}
         {personalizedGuidance && (
           <section className="rounded-3xl border border-brand-border bg-popover/70 p-6">
-            <h2 className="text-[11px] font-bold uppercase tracking-wider text-brand-text-secondary mb-3">Your Dynamic Right Now</h2>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-brand-text-secondary mb-3">Your Dynamic Right Now</h2>
             <p className="text-base text-foreground leading-relaxed">{personalizedGuidance.dynamic}</p>
           </section>
         )}
 
         <section className="rounded-3xl border border-brand-border bg-popover/70 p-6">
-          <h2 className="text-[11px] font-bold uppercase tracking-wider text-brand-text-secondary mb-4">Repair Starters</h2>
+          <h2 className="text-xs font-bold uppercase tracking-wider text-brand-text-secondary mb-4">Repair Starters</h2>
           <div className="mt-3 space-y-3">
             {allRepairStarters.map((starter, i) => (
               <p key={i} className="rounded-2xl bg-brand-quiet px-5 py-4 text-base text-foreground">

@@ -319,7 +319,7 @@ function ToggleRow({
           <p className="text-xs text-muted-foreground mt-0.5">{hint}</p>
         </div>
         <span
-          className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+          className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
             checked ? 'bg-success-subtle text-success-emphasis' : 'bg-muted text-muted-foreground'
           }`}
         >
@@ -422,8 +422,8 @@ function ScienceSection() {
           {SCIENCE_PILLARS.map(p => (
             <li key={p.name} className="rounded-lg border border-border bg-background px-3 py-2">
               <p className="text-xs font-semibold text-foreground">{p.name}</p>
-              <p className="text-[11px] text-muted-foreground">{p.founder}</p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">{p.note}</p>
+              <p className="text-xs text-muted-foreground">{p.founder}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">{p.note}</p>
             </li>
           ))}
         </ul>
@@ -452,7 +452,7 @@ function ScienceSection() {
         </div>
       </details>
 
-      <p className="mt-3 text-[11px] text-muted-foreground">
+      <p className="mt-3 text-xs text-muted-foreground">
         The Harvard Study of Adult Development — the longest-running study of human happiness — found
         that relationship quality is the single strongest predictor of long-term health and happiness.
         That&apos;s why this practice is worth five minutes of your day.

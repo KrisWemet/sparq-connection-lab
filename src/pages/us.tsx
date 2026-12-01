@@ -120,7 +120,7 @@ export default function UsPage() {
 
           {loaded && !spaceId && (
             <section className={card}>
-              <p className="font-serif text-brand-espresso">Once you and {partnerName} are linked, this becomes a place you both can add to.</p>
+              <p className="font-serif text-reading text-brand-espresso">Once you and {partnerName} are linked, this becomes a place you both can add to.</p>
               <Link href="/join-partner" className="inline-block mt-3 text-sm font-semibold text-brand-hover hover:text-brand-espresso">
                 Link with your partner
               </Link>
@@ -180,7 +180,7 @@ export default function UsPage() {
                       <p className="text-xs text-brand-text-secondary mb-1">
                         {item.author_id === me ? 'You' : partnerName} · {KIND_LABELS[item.kind] ?? item.kind}
                       </p>
-                      <p className="font-serif text-brand-espresso text-[15px] leading-relaxed whitespace-pre-wrap">{item.body}</p>
+                      <p className="font-serif text-brand-espresso text-reading leading-relaxed whitespace-pre-wrap">{item.body}</p>
                       {item.author_id === me && (
                         <button type="button" disabled={busy} onClick={() => send('/api/couple', 'DELETE', { id: item.id })}
                           className="mt-1 text-xs text-brand-hover hover:text-brand-espresso">

@@ -82,7 +82,7 @@ export function ThirtyDayMirrorCard({ compact = false }: { compact?: boolean }) 
         <div className="flex items-center gap-3">
           <PeterAvatar mood="afternoon" size={32} />
           <div>
-            <p className="font-serif text-brand-espresso text-[15px]">Thirty days. Your mirror is ready.</p>
+            <p className="font-serif text-brand-espresso text-reading">Thirty days. Your mirror is ready.</p>
             <p className="text-xs text-brand-hover font-semibold mt-0.5">Open your journal</p>
           </div>
         </div>
@@ -104,19 +104,19 @@ export function ThirtyDayMirrorCard({ compact = false }: { compact?: boolean }) 
 
       {data.why_arrived && (
         <Section label="Why you came">
-          <p className="font-serif text-brand-espresso text-[15px]">&ldquo;{data.why_arrived}&rdquo;</p>
+          <p className="font-serif text-brand-espresso text-reading">&ldquo;{data.why_arrived}&rdquo;</p>
         </Section>
       )}
       {data.north_star && (
         <Section label="Who you wanted to become">
-          <p className="font-serif text-brand-espresso text-[15px]">{data.north_star}</p>
+          <p className="font-serif text-brand-espresso text-reading">{data.north_star}</p>
         </Section>
       )}
       {data.discoveries && data.discoveries.length > 0 && (
         <Section label="What you discovered">
           <ul className="space-y-1">
             {data.discoveries.map((d, i) => (
-              <li key={i} className="font-serif text-brand-espresso text-[15px]">&ldquo;{d}&rdquo;</li>
+              <li key={i} className="font-serif text-brand-espresso text-reading">&ldquo;{d}&rdquo;</li>
             ))}
           </ul>
         </Section>
@@ -142,7 +142,7 @@ export function ThirtyDayMirrorCard({ compact = false }: { compact?: boolean }) 
 
       <div className="bg-brand-linen rounded-2xl p-4 border border-brand-primary/10">
         <p className="text-xs font-semibold uppercase tracking-wide text-brand-hover mb-1">You write the ending</p>
-        <p className="font-serif text-brand-espresso text-[15px] leading-relaxed mb-3">
+        <p className="font-serif text-brand-espresso text-reading leading-relaxed mb-3">
           Looking at all of this, what would you say about who you are becoming?
         </p>
         {data.conclusion ? (

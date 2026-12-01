@@ -121,14 +121,18 @@ Keep coral and gold rare: they mean something only because most of the app is pl
 
 | Class | Size | Usage |
 |---|---|---|
-| `text-xs` | 12px | Labels, timestamps, metadata — always small caps with `tracking-widest` |
+| `text-xs` | 12px | Labels, timestamps, metadata — always small caps with `tracking-widest`. The smallest size in the app |
 | `text-sm` | 14px | Secondary body, card descriptions |
-| `text-[15px]` | 15px | Peter speech — custom size for reading comfort |
 | `text-base` | 16px | Primary body text |
+| `text-chat` | 17px | Chat bubbles (Peter chat, rehearsal) |
+| `text-reading` | 18px | **Serif reading text**: Peter's lines, stories, reflections, quoted answers. Serif text is never smaller than this |
 | `text-lg` | 18px | Card titles, section headings |
+| `text-prompt` | 20px | Questions Peter asks the user |
 | `text-xl` | 20px | Page section headings |
 | `text-2xl` | 24px | Page titles |
 | `text-5xl` | 48px | Hero numbers (Relationship OS score) |
+
+> **Sizes are roles, not pixels (Chris, 2026-12-01).** Use the named sizes above (`chat`, `reading`, `prompt` are defined in `tailwind.config.ts`). Reading text never uses ad-hoc `text-[15px]`-style values (a few large page headlines still do), nothing is below 12px, and uppercase labels always use `tracking-widest`, never one-off `tracking-[0.22em]` values. Serif reading text uses the main text colour (`text-brand-espresso`), not mauve.
 
 ### Weight Patterns
 

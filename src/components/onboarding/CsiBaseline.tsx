@@ -77,7 +77,7 @@ export function CsiBaseline({ onComplete }: CsiBaselineProps) {
           <div className="flex items-center gap-3 mb-5">
             <PeterAvatar mood="morning" size={40} />
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-hover">
+              <p className="text-xs font-semibold uppercase tracking-widest text-brand-hover">
                 Before we start
               </p>
               <p className="text-sm text-brand-taupe">
@@ -100,7 +100,7 @@ export function CsiBaseline({ onComplete }: CsiBaselineProps) {
               exit={{ opacity: 0, x: -16 }}
               transition={{ duration: 0.25 }}
             >
-              <p className="mb-4 font-serif text-[17px] leading-snug text-brand-espresso">
+              <p className="mb-4 font-serif text-reading leading-snug text-brand-espresso">
                 {QUESTIONS[step].text}
               </p>
               <div className="flex flex-wrap gap-2">

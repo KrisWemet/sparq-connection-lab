@@ -79,7 +79,7 @@ export default function Journeys() {
         }}
       >
         <div className="max-w-lg mx-auto">
-          <h1 className="text-3xl font-serif font-bold text-brand-taupe mb-4 tracking-tight">Journeys</h1>
+          <h1 className="text-3xl font-serif font-bold text-brand-espresso mb-4 tracking-tight">Journeys</h1>
         </div>
       </header>
 
@@ -203,7 +203,7 @@ export default function Journeys() {
 
                     {/* Card text */}
                     <div className="p-4 bg-popover relative z-20">
-                      <p className="text-[10px] font-bold text-brand-hover uppercase tracking-[0.2em] mb-1.5">
+                      <p className="text-xs font-bold text-brand-hover uppercase tracking-widest mb-1.5">
                         {journey.category}
                       </p>
                       <h3 className="font-bold text-brand-taupe text-base leading-tight line-clamp-2 mix-blend-hard-light">
@@ -224,7 +224,7 @@ export default function Journeys() {
 
         {filtered.length === 0 && (
           <div className="text-center py-16">
-            <p className="text-lg font-serif text-brand-taupe">No journeys found</p>
+            <p className="text-lg font-serif text-brand-espresso">No journeys found</p>
             <p className="text-sm mt-1 text-brand-text-secondary">Try a different search or category</p>
           </div>
         )}

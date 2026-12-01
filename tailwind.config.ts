@@ -209,6 +209,13 @@ export default {
           ...defaultTheme.fontFamily.serif,
         ],
       },
+      // Reading sizes (Chris, 2026-12-01): one size per role instead of
+      // ad-hoc 14–19px values. Serif reading text is never smaller than 18px.
+      fontSize: {
+        chat: ["1.0625rem", { lineHeight: "1.55" }], // 17px: chat bubbles
+        reading: ["1.125rem", { lineHeight: "1.65" }], // 18px: Peter's lines, stories, reflections
+        prompt: ["1.25rem", { lineHeight: "1.45" }], // 20px: questions Peter asks
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],

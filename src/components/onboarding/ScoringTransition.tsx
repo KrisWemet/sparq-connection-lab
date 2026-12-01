@@ -158,7 +158,7 @@ export function ScoringTransition({ progress, onComplete, onError, userId }: Sco
   return (
     <div className="emotion-page min-h-dvh bg-brand-linen flex flex-col items-center justify-center px-4">
       <PeterAvatar state="listening" size={96} className="mb-6" />
-      <p className="text-brand-text-secondary text-sm font-serif text-center">
+      <p className="text-brand-espresso text-reading font-serif text-center">
         Give me just a moment...
       </p>
     </div>

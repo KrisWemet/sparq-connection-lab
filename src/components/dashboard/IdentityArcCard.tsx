@@ -219,7 +219,7 @@ export function IdentityArcCard() {
                 )}
               </div>
               <span
-                className={`text-[10px] font-semibold tracking-wide transition-colors ${
+                className={`text-xs font-semibold tracking-wide transition-colors ${
                   isCurrent
                     ? 'text-brand-hover'
                     : isPast

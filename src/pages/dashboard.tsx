@@ -195,7 +195,7 @@ export default function Dashboard() {
           className="flex items-center justify-between"
         >
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand-hover">
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand-hover">
               Home
             </p>
             <SparqLogo />

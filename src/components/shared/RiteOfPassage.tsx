@@ -48,14 +48,14 @@ export function RiteOfPassage({
   }
 
   if (done) {
-    return <p className="font-serif text-brand-espresso text-[15px]">Kept, in your words. That&apos;s a real chapter. 🦦</p>;
+    return <p className="font-serif text-brand-espresso text-reading">Kept, in your words. That&apos;s a real chapter. 🦦</p>;
   }
 
   return (
     <div className="space-y-3">
       <p className="text-sm text-brand-text-secondary leading-relaxed">{intro}</p>
       <motion.div key={current.key} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-2">
-        <p className="font-serif text-brand-espresso text-[15px]">{current.prompt}</p>
+        <p className="font-serif text-brand-espresso text-reading">{current.prompt}</p>
         <textarea
           value={values[current.key] ?? ''}
           onChange={e => setValues(v => ({ ...v, [current.key]: e.target.value }))}

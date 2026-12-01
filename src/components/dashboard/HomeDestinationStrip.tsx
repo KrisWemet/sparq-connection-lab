@@ -55,7 +55,7 @@ export function HomeDestinationStrip() {
               <p className="text-sm font-semibold leading-snug text-brand-espresso">
                 {destination.label}
               </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-brand-taupe">
+              <p className="mt-1 text-xs leading-relaxed text-brand-taupe">
                 {destination.description}
               </p>
             </div>

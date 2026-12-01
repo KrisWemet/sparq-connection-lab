@@ -89,7 +89,7 @@ export function CsiPulseCard() {
             className="flex items-center gap-3 relative z-10"
           >
             <PeterAvatar mood="afternoon" size={32} />
-            <p className="text-[17px] leading-relaxed font-serif text-brand-espresso">
+            <p className="text-reading leading-relaxed font-serif text-brand-espresso">
               Thank you for trusting me with that. I&apos;ll keep it safe.
             </p>
           </motion.div>
@@ -103,11 +103,11 @@ export function CsiPulseCard() {
           >
             <div className="flex items-center gap-3 mb-3">
               <PeterAvatar mood="afternoon" size={32} />
-              <p className="text-xs text-brand-text-secondary">
+              <p className="text-sm text-brand-text-secondary">
                 30 seconds, just between us — there are no grades here. ({step + 1}/4)
               </p>
             </div>
-            <p className="mb-3 text-sm font-serif text-brand-espresso">{QUESTIONS[step].text}</p>
+            <p className="mb-3 text-prompt font-serif text-brand-espresso">{QUESTIONS[step].text}</p>
             <div className="flex flex-wrap gap-2">
               {QUESTIONS[step].options.map((label, i) => (
                 <button

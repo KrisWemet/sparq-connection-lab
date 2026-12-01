@@ -235,7 +235,7 @@ export function QuestionFlow({ initialProgress, onComplete, knownNames }: Questi
         <div className="flex items-start gap-3 mb-6">
           <PeterAvatar mood="curious" size={48} />
           <div
-            className="emotion-paper flex-1 bg-popover rounded-2xl rounded-tl-sm p-4 text-foreground text-[15px] leading-relaxed font-serif"
+            className="emotion-paper flex-1 bg-popover rounded-2xl rounded-tl-sm p-4 text-foreground text-reading leading-relaxed font-serif"
             style={{ border: '1px solid hsl(var(--border))' }}
           >
             {peterText}
@@ -448,7 +448,7 @@ export function QuestionFlow({ initialProgress, onComplete, knownNames }: Questi
 
         {question.index === 13 && !isBridging && growthGoalSubmitted && (
           <div className="flex flex-col gap-3">
-            <p className="text-brand-text-secondary text-sm font-serif mb-2">
+            <p className="text-brand-espresso text-reading font-serif mb-2">
               Got it. What rhythm feels right for our check-ins?
             </p>
             {question.options?.map(option => (
