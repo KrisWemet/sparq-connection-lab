@@ -52,7 +52,7 @@ export default function GoConnect() {
           <h2 className="text-brand-hover text-sm font-semibold tracking-widest uppercase">
             Real World Mission
           </h2>
-          <p className="text-2xl font-serif italic leading-relaxed text-foreground px-4">
+          <p className="text-2xl font-serif leading-relaxed text-foreground px-4">
             &quot;{mission}&quot;
           </p>
         </div>

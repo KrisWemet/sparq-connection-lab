@@ -377,7 +377,7 @@ export default function RehearsalRoom() {
       <div className="emotion-page min-h-dvh bg-brand-linen flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <PeterAvatar state="grounding" size={64} />
-          <p className="text-brand-text-secondary text-sm font-serif italic">Getting ready...</p>
+          <p className="text-brand-espresso text-reading font-serif">Getting ready...</p>
         </div>
       </div>
     );
@@ -417,7 +417,7 @@ export default function RehearsalRoom() {
             className="fixed top-14 left-0 right-0 z-30 flex items-center justify-between px-4 py-2"
             style={{ background: 'hsl(var(--background)/0.96)', borderBottom: '1px solid hsl(var(--primary)/0.15)' }}
           >
-            <span className="text-brand-text-secondary text-sm font-serif italic">Ready to debrief?</span>
+            <span className="text-brand-espresso text-reading font-serif">Ready to debrief?</span>
             <div className="flex gap-2">
               <button
                 onClick={() => setSuggestedCloseDismissed(true)}
@@ -467,7 +467,7 @@ export default function RehearsalRoom() {
                     ? 'bg-brand-primary text-white rounded-tr-sm'
                     : msg.isPartner
                     ? 'bg-insight-subtle border border-insight/30 text-brand-espresso rounded-tl-sm'
-                    : 'bg-popover border border-brand-primary/10 text-brand-espresso rounded-tl-sm font-serif italic'
+                    : 'bg-popover border border-brand-primary/10 text-brand-espresso rounded-tl-sm font-serif'
                 } font-bold`}
               >
                 {msg.content}
@@ -520,7 +520,7 @@ export default function RehearsalRoom() {
             animate={{ opacity: 1, y: 0 }}
             className="mt-4"
           >
-            <p className="text-center text-brand-text-secondary text-sm mb-4 font-serif italic">
+            <p className="text-center text-brand-espresso text-reading mb-4 font-serif">
               Before we begin — how ready do you feel to have this conversation right now?
             </p>
             <div className="flex justify-center gap-3">
@@ -603,7 +603,7 @@ export default function RehearsalRoom() {
                 <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-3">
                   Your anchor
                 </p>
-                <p className="text-brand-espresso font-serif italic leading-relaxed mb-4">
+                <p className="text-brand-espresso font-serif text-reading leading-relaxed mb-4">
                   &ldquo;{peterAnchor}&rdquo;
                 </p>
                 <button
@@ -628,7 +628,7 @@ export default function RehearsalRoom() {
             {/* Confidence after */}
             {confidenceAfter === 0 && (
               <>
-                <p className="text-center text-brand-text-secondary text-sm mb-4 font-serif italic">
+                <p className="text-center text-brand-espresso text-reading mb-4 font-serif">
                   How ready do you feel now?
                 </p>
                 <div className="flex justify-center gap-3 mb-6">
@@ -651,7 +651,7 @@ export default function RehearsalRoom() {
 
             {confidenceAfter > 0 && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                <p className="text-center text-brand-text-secondary text-sm mb-4 font-serif italic">
+                <p className="text-center text-brand-espresso text-reading mb-4 font-serif">
                   When you&apos;re ready, you&apos;ll know what to say. I&apos;ll check in with you tomorrow.
                 </p>
                 <button

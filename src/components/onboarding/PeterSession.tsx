@@ -128,7 +128,7 @@ export function PeterSession({ profile, onComplete, userId }: PeterSessionProps)
               <div
                 className={`max-w-[80%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
                   msg.role === 'assistant'
-                    ? 'bg-popover border border-border text-foreground rounded-tl-sm font-serif italic'
+                    ? 'bg-popover border border-border text-foreground rounded-tl-sm font-serif'
                     : 'bg-brand-primary text-white rounded-tr-sm'
                 } font-bold`}
               >
@@ -142,7 +142,7 @@ export function PeterSession({ profile, onComplete, userId }: PeterSessionProps)
         {sendError && !isLoading && (
           <div className="flex items-start gap-3 mb-4" role="status">
             <PeterAvatar mood="curious" size={40} />
-            <div className="max-w-[80%] px-4 py-3 rounded-2xl rounded-tl-sm text-sm leading-relaxed bg-popover border border-border text-foreground font-serif italic">
+            <div className="max-w-[80%] px-4 py-3 rounded-2xl rounded-tl-sm text-reading leading-relaxed bg-popover border border-border text-foreground font-serif">
               I&apos;m having a moment — give me a second and try again. 🦦
               {messages.length === 0 && (
                 <button type="button" onClick={() => sendMessage(null)}

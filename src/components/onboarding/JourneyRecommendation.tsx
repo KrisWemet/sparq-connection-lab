@@ -39,7 +39,7 @@ export function JourneyRecommendation({ profile, onSelectJourney }: JourneyRecom
         >
           <PeterAvatar mood="celebrating" size={48} />
           <div
-            className="flex-1 bg-popover rounded-2xl rounded-tl-sm p-4 text-foreground text-[15px] leading-relaxed font-serif italic"
+            className="flex-1 bg-popover rounded-2xl rounded-tl-sm p-4 text-foreground text-reading leading-relaxed font-serif"
             style={{ border: '1px solid hsl(var(--border))' }}
           >
             {profile.peterClosingSentence?.trim() ||
@@ -84,7 +84,7 @@ export function JourneyRecommendation({ profile, onSelectJourney }: JourneyRecom
                 Recommended for you
               </p>
               <p className="text-lg font-bold text-foreground mb-2">{primaryJourney.title}</p>
-              <p className="text-sm text-brand-text-secondary leading-relaxed italic">
+              <p className="text-sm text-brand-text-secondary leading-relaxed">
                 &quot;I think this one fits you best — {recommendation.primary.reason} Start here for yourself. Invite your partner later if it helps.&quot;
               </p>
             </div>

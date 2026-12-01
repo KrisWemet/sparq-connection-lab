@@ -120,7 +120,7 @@ export function JourneyCompletion({ journeyId, journeyTitle }: JourneyCompletion
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.5 }}
-          className="font-serif italic text-brand-espresso text-2xl text-center leading-snug capitalize"
+          className="font-serif text-brand-espresso text-2xl text-center leading-snug capitalize"
         >
           {displayTitle}
         </motion.h2>
@@ -140,7 +140,7 @@ export function JourneyCompletion({ journeyId, journeyTitle }: JourneyCompletion
                 <div className="h-3 bg-brand-linen rounded w-4/6" />
               </div>
             ) : (
-              <p className="font-serif italic text-brand-espresso text-[15px] leading-relaxed" style={{ whiteSpace: 'pre-wrap' }}>
+              <p className="font-serif text-brand-espresso text-reading leading-relaxed" style={{ whiteSpace: 'pre-wrap' }}>
                 {synthesis}
               </p>
             )}
@@ -155,7 +155,7 @@ export function JourneyCompletion({ journeyId, journeyTitle }: JourneyCompletion
             transition={{ delay: 0.8, duration: 0.5 }}
             className="space-y-4"
           >
-            <p className="font-serif italic text-brand-text-secondary text-[15px] text-center leading-relaxed">
+            <p className="font-serif text-brand-espresso text-reading text-center leading-relaxed">
               Ready to keep going? Or would you like a day to let this settle?
             </p>
 
@@ -181,7 +181,7 @@ export function JourneyCompletion({ journeyId, journeyTitle }: JourneyCompletion
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="font-serif italic text-brand-text-secondary text-[15px] text-center leading-relaxed"
+            className="font-serif text-brand-espresso text-reading text-center leading-relaxed"
           >
             Take your time. I will be here tomorrow with something new.
           </motion.p>
@@ -212,7 +212,7 @@ export function JourneyCompletion({ journeyId, journeyTitle }: JourneyCompletion
                   <p className="text-xs text-brand-text-secondary mb-2">
                     {rec.duration} days
                   </p>
-                  <p className="font-serif italic text-brand-text-secondary text-sm leading-relaxed">
+                  <p className="font-serif text-brand-espresso text-reading leading-relaxed">
                     {rec.peterReason}
                   </p>
                 </button>

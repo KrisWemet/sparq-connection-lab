@@ -129,7 +129,7 @@ export function PeterChat({
 
               <motion.div
                 layout="position"
-                className={`max-w-[75%] px-4 py-2.5 text-[15px] leading-relaxed relative ${msg.role === 'assistant'
+                className={`max-w-[75%] px-4 py-2.5 text-chat leading-relaxed relative ${msg.role === 'assistant'
                   ? 'rounded-[20px] rounded-bl-[4px] font-serif'
                   : 'rounded-[20px] rounded-br-[4px] font-sans'
                   }`}
@@ -153,7 +153,7 @@ export function PeterChat({
           >
             {isTranscribing ? (
               <div className="flex items-end gap-3 flex-row-reverse">
-                <div className="bg-muted text-muted-foreground rounded-[20px] rounded-br-[4px] px-4 py-2.5 text-[15px] flex items-center gap-2">
+                <div className="bg-muted text-muted-foreground rounded-[20px] rounded-br-[4px] px-4 py-2.5 text-chat flex items-center gap-2">
                   <Loader2 size={16} className="animate-spin text-brand-text-secondary" /> Turning your voice into words...
                 </div>
               </div>
@@ -191,7 +191,7 @@ export function PeterChat({
               aria-label="Message Peter"
               rows={1}
               disabled={isLoading || isTranscribing}
-              className="min-w-0 flex-1 resize-none rounded-2xl bg-popover border border-border px-4 py-2.5 text-[15px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-ring disabled:opacity-50 max-h-32 overflow-y-auto shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background border-input"
+              className="min-w-0 flex-1 resize-none rounded-2xl bg-popover border border-border px-4 py-2.5 text-chat text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-ring disabled:opacity-50 max-h-32 overflow-y-auto shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background border-input"
               style={{ lineHeight: '1.4' }}
             />
           )}

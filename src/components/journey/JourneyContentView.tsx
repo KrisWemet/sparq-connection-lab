@@ -383,7 +383,7 @@ export function JourneyContentView({
     return (
       <div className="emotion-page min-h-dvh bg-brand-linen flex items-center justify-center px-4">
         <div className="text-center">
-          <p className="text-lg font-serif text-brand-taupe">This journey is coming soon.</p>
+          <p className="text-lg font-serif text-brand-espresso">This journey is coming soon.</p>
           <p className="text-sm text-brand-text-secondary mt-2">We&apos;re building something special for you.</p>
           <button
             onClick={() => onBackToTiers ? onBackToTiers() : router.push('/journeys')}
@@ -430,7 +430,7 @@ export function JourneyContentView({
           transition={{ delay: 0.2 }}
         >
           <p className="text-4xl mb-4">{tierEmoji}</p>
-          <h1 className="text-2xl font-serif font-bold text-brand-taupe mb-3">
+          <h1 className="text-2xl font-serif font-bold text-brand-espresso mb-3">
             {tierName ? `${tierName} Complete!` : `You've completed ${title || 'this journey'}!`}
           </h1>
           <p className="text-brand-text-secondary text-sm leading-relaxed max-w-xs mb-8 mx-auto">
@@ -508,7 +508,7 @@ export function JourneyContentView({
           className="mb-6"
         >
           <div className="flex items-start justify-between gap-4 mb-4">
-            <h1 className="text-3xl font-serif font-bold text-brand-taupe tracking-tight drop-shadow-sm">{displayTitle}</h1>
+            <h1 className="text-3xl font-serif font-bold text-brand-espresso tracking-tight drop-shadow-sm">{displayTitle}</h1>
 
             <AlertDialog>
               <AlertDialogTrigger asChild>
@@ -558,7 +558,7 @@ export function JourneyContentView({
             <div className="w-24 h-24 bg-gradient-to-br from-brand-sand/20 to-brand-primary/10 rounded-full flex items-center justify-center mb-6 shadow-inner">
               <Star className="w-10 h-10 text-brand-primary" />
             </div>
-            <h2 className="text-3xl font-serif font-bold text-brand-taupe mb-4">Rest & Reflect</h2>
+            <h2 className="text-3xl font-serif font-bold text-brand-espresso mb-4">Rest & Reflect</h2>
             <p className="text-muted-foreground text-lg leading-relaxed max-w-sm mb-8">
               You&apos;ve completed your session for today. 30 minutes of thoughtful focus builds a stronger foundation than rushing through. Let today&apos;s concepts sink in, and come back tomorrow to continue your growth!
             </p>
@@ -600,7 +600,7 @@ export function JourneyContentView({
                 <div className="w-8 h-8 rounded-full bg-brand-sand/10 flex items-center justify-center">
                   <Lightbulb className="w-4 h-4 text-brand-gold-deep" />
                 </div>
-                <p className="text-xs font-bold text-brand-gold-deep uppercase tracking-[0.2em]">Today&apos;s Learning</p>
+                <p className="text-xs font-bold text-brand-gold-deep uppercase tracking-widest">Today&apos;s Learning</p>
               </div>
               <div className="text-sm text-foreground leading-relaxed space-y-3">
                 {currentDayContent.learning.split('\n\n').map((p, i) => (
@@ -623,7 +623,7 @@ export function JourneyContentView({
               className="rounded-2xl bg-brand-sand/10 border border-brand-sand/20 p-5 relative overflow-hidden"
             >
               <div className="absolute top-0 left-0 w-2 h-full bg-brand-sand opacity-50" />
-              <p className="text-sm text-foreground font-serif italic leading-relaxed pl-2 tracking-wide">
+              <p className="text-reading text-foreground font-serif leading-relaxed pl-2 tracking-wide">
                 {currentDayContent.whyItMatters}
               </p>
             </motion.div>
@@ -640,7 +640,7 @@ export function JourneyContentView({
                   <div className="w-8 h-8 rounded-full bg-brand-primary/10 flex items-center justify-center">
                     <Pencil className="w-4 h-4 text-brand-primary" />
                   </div>
-                  <p className="text-xs font-bold text-brand-hover uppercase tracking-[0.2em]">Activity</p>
+                  <p className="text-xs font-bold text-brand-hover uppercase tracking-widest">Activity</p>
                 </div>
                 <h3 className="text-lg font-bold text-brand-taupe">{currentDayContent.activity.title}</h3>
               </div>

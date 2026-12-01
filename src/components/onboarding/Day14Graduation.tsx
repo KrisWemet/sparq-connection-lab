@@ -133,13 +133,13 @@ export function Day14Graduation() {
                                     Something I kept for you
                                 </p>
                                 {report.reveal.verified && report.reveal.before_quote && (
-                                    <blockquote className="mb-2 border-l-2 border-growth/40 pl-3 text-sm italic text-brand-text-secondary">
+                                    <blockquote className="mb-2 border-l-2 border-growth/40 pl-3 text-sm text-brand-text-secondary">
                                         &ldquo;{report.reveal.before_quote}&rdquo;
                                         <span className="mt-1 block not-italic text-xs text-brand-text-secondary">— you, when we started</span>
                                     </blockquote>
                                 )}
                                 {report.reveal.verified && report.reveal.after_quote && (
-                                    <blockquote className="mb-3 border-l-2 border-growth-emphasis pl-3 text-sm italic text-foreground">
+                                    <blockquote className="mb-3 border-l-2 border-growth-emphasis pl-3 text-sm text-foreground">
                                         &ldquo;{report.reveal.after_quote}&rdquo;
                                         <span className="mt-1 block not-italic text-xs text-brand-text-secondary">— you, this week</span>
                                     </blockquote>
@@ -159,7 +159,7 @@ export function Day14Graduation() {
                                 <p className="text-sm text-foreground leading-relaxed mb-1">
                                     When we started, you told me:
                                 </p>
-                                <p className="text-sm italic text-foreground mb-3">&ldquo;{northStar}&rdquo;</p>
+                                <p className="text-sm text-foreground mb-3">&ldquo;{northStar}&rdquo;</p>
                                 {boundaryDone ? (
                                     <p className="text-xs text-brand-text-secondary">Thank you. I&apos;ll keep that close. 🦦</p>
                                 ) : (

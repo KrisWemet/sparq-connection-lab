@@ -163,7 +163,7 @@ export default function JoinPartner() {
           <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 animate-spin text-brand-coral-deep" /></div>
         ) : !user ? (
           <section className={cn(card, 'space-y-3')}>
-            <p className="font-serif text-brand-espresso">
+            <p className="font-serif text-reading text-brand-espresso">
               {code ? 'Your partner invited you. Sign in or make an account, and their code will be waiting.' : 'Sign in to link with your partner.'}
             </p>
             <button type="button" className={primary} onClick={() => router.push('/login?mode=register')}>Create an account</button>
@@ -217,7 +217,7 @@ export default function JoinPartner() {
               <p className={cn('text-xs font-semibold tracking-widest uppercase', TONE.connect.eyebrow)}>Or send yours</p>
               {inviteActive && expiresAt ? (
                 <>
-                  <p className="font-mono text-2xl tracking-[0.3em] text-brand-espresso text-center py-2">{myCode}</p>
+                  <p className="font-mono text-2xl tracking-widest text-brand-espresso text-center py-2">{myCode}</p>
                   <p className="text-center text-xs text-brand-text-secondary">
                     Works until {expiresAt.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })}
                   </p>

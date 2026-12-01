@@ -396,7 +396,7 @@ export function LoginForm({ onToggleMode, isRegisterMode = false }: LoginFormPro
         
         {isRegisterMode && (
           <motion.p 
-            className="mt-4 italic"
+            className="mt-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}

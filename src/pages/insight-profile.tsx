@@ -157,7 +157,7 @@ export default function InsightProfilePage() {
             ) : guesses.map(g => (
               <div key={g.trait_key} className="rounded-2xl bg-brand-linen p-4 border border-brand-primary/10 space-y-2">
                 <p className="text-xs font-semibold text-brand-text-secondary">{g.topic}</p>
-                <p className="font-serif text-brand-espresso text-[15px] leading-relaxed">{g.text}</p>
+                <p className="font-serif text-brand-espresso text-reading leading-relaxed">{g.text}</p>
                 <p className="text-xs text-brand-text-secondary">{LEVEL_WORDS[g.level]}</p>
                 <div className="flex flex-wrap gap-2">
                   {([['yes', 'That’s me'], ['not_really', 'Not really'], ['unsure', 'Not sure']] as const).map(([value, label]) => (
@@ -200,7 +200,7 @@ export default function InsightProfilePage() {
               {data!.conditions!.map(c => (
                 <div key={c.id} className="border-b border-brand-border/60 pb-3 last:border-0 last:pb-0">
                   {c.for_what && <p className="text-xs text-brand-text-secondary">While trying: &ldquo;{c.for_what}&rdquo;</p>}
-                  <p className="font-serif text-brand-espresso text-[15px]">&ldquo;{c.note}&rdquo;</p>
+                  <p className="font-serif text-brand-espresso text-reading">&ldquo;{c.note}&rdquo;</p>
                   <button type="button" disabled={busy} className="mt-1 text-xs font-semibold text-brand-hover hover:text-brand-espresso"
                     onClick={() => send('/api/me/insight-profile', { action: 'clear_condition', id: c.id })}>
                     Remove
@@ -233,7 +233,7 @@ export default function InsightProfilePage() {
               {data!.reasons.map(r => (
                 <div key={r.id} className="border-b border-brand-border/60 pb-3 last:border-0 last:pb-0">
                   {r.for_what && <p className="text-xs text-brand-text-secondary">For: &ldquo;{r.for_what}&rdquo;</p>}
-                  <p className="font-serif text-brand-espresso text-[15px]">&ldquo;{r.reason_text}&rdquo;</p>
+                  <p className="font-serif text-brand-espresso text-reading">&ldquo;{r.reason_text}&rdquo;</p>
                   <button type="button" disabled={busy} className="mt-1 text-xs font-semibold text-brand-hover hover:text-brand-espresso"
                     onClick={() => send('/api/me/insight-profile', { action: 'retire_reason', id: r.id })}>
                     Not true anymore

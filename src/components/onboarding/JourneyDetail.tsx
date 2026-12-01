@@ -185,7 +185,7 @@ export function JourneyDetail({ journeyId, peterNote, profile: _profile, onBack,
         <div className="flex items-start gap-3 mb-8">
           <PeterAvatar mood="morning" size={40} />
           <div
-            className="flex-1 bg-warning-subtle rounded-2xl rounded-tl-sm p-4 text-sm text-warning-emphasis leading-relaxed font-serif italic"
+            className="flex-1 bg-warning-subtle rounded-2xl rounded-tl-sm p-4 text-reading text-warning-emphasis leading-relaxed font-serif"
             style={{ border: '1px solid hsl(var(--warning) / 0.4)' }}
           >
             {peterNote}

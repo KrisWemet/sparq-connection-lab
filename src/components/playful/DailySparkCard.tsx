@@ -103,7 +103,7 @@ export function DailySparkCard({ prompt, surface, onSwap }: DailySparkCardProps)
           <p className="mb-2 text-sm text-brand-taupe">
             Light, quick, and fully optional.
           </p>
-          <p className="font-serif italic text-[17px] leading-snug text-brand-espresso">
+          <p className="font-serif text-reading leading-snug text-brand-espresso">
             {prompt.prompt}
           </p>
         </div>
@@ -117,10 +117,10 @@ export function DailySparkCard({ prompt, surface, onSwap }: DailySparkCardProps)
       </p>
 
       <div className="mt-3 flex flex-wrap gap-2">
-        <span className="rounded-full border border-brand-primary/10 bg-popover/70 px-2.5 py-1 text-[11px] font-semibold text-brand-hover">
+        <span className="rounded-full border border-brand-primary/10 bg-popover/70 px-2.5 py-1 text-xs font-semibold text-brand-hover">
           Under a minute
         </span>
-        <span className="rounded-full border border-brand-primary/10 bg-popover/70 px-2.5 py-1 text-[11px] font-semibold text-brand-hover">
+        <span className="rounded-full border border-brand-primary/10 bg-popover/70 px-2.5 py-1 text-xs font-semibold text-brand-hover">
           Text or say it live
         </span>
       </div>

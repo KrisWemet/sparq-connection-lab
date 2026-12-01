@@ -46,7 +46,7 @@ export function FuturePacing({
           
           {activeTimeframe === null ? (
             <div className="space-y-3 py-2">
-              <p className="text-xs text-center text-brand-hover italic">
+              <p className="text-xs text-center text-brand-hover">
                 How far ahead should we look first?
               </p>
               
@@ -99,7 +99,7 @@ export function FuturePacing({
                   
                   {timeframes[activeTimeframe].reflection && (
                     <motion.p
-                      className="font-serif text-lg italic leading-snug text-brand-espresso mt-4"
+                      className="font-serif text-lg leading-snug text-brand-espresso mt-4"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 1.5 }}

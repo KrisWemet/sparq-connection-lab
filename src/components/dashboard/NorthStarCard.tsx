@@ -36,7 +36,7 @@ export function NorthStarCard() {
       animate={{ opacity: 1, y: 0 }}
       className="bg-brand-parchment rounded-3xl border border-brand-primary/10 shadow-sm px-6 py-4"
     >
-      <p className="font-serif italic text-brand-espresso text-sm leading-relaxed text-center">
+      <p className="font-serif text-brand-espresso text-reading leading-relaxed text-center">
         {line}
       </p>
     </motion.div>

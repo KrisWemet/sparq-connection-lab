@@ -148,10 +148,10 @@ export function JourneyTierView({
           transition={{ duration: 0.4 }}
           className="mb-8"
         >
-          <h1 className="text-3xl font-serif font-bold text-brand-taupe tracking-tight mb-2">{title}</h1>
+          <h1 className="text-3xl font-serif font-bold text-brand-espresso tracking-tight mb-2">{title}</h1>
           <p className="text-brand-text-secondary leading-relaxed">{description}</p>
           <div className="mt-4 rounded-[1.5rem] bg-popover/80 border border-brand-primary/10 p-5 shadow-sm">
-            <p className="text-xs font-bold text-brand-hover uppercase tracking-[0.2em] mb-2">Before You Start</p>
+            <p className="text-xs font-bold text-brand-hover uppercase tracking-widest mb-2">Before You Start</p>
             <p className="text-sm text-brand-taupe leading-relaxed mb-3">
               {overview || description}
             </p>

@@ -54,11 +54,11 @@ export function DailyPrimeCard() {
       animate={{ opacity: 1, y: 0 }}
       className="rounded-3xl border border-brand-primary/10 bg-popover/60 p-5 shadow-sm backdrop-blur-sm"
     >
-      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-hover">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand-hover">
         Today&apos;s nudge
       </p>
       {prime.story && (
-        <p className="mb-3 font-serif text-[17px] italic leading-relaxed text-brand-espresso">{prime.story}</p>
+        <p className="mb-3 font-serif text-reading leading-relaxed text-brand-espresso">{prime.story}</p>
       )}
       <p className="mb-4 text-sm leading-relaxed text-brand-espresso">{prime.body}</p>
       <div className="rounded-2xl border border-brand-growth/30 bg-brand-growth/10 px-4 py-3">

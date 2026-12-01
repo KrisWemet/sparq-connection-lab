@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import type { AppProps } from 'next/app';
-import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { Inter, Literata } from 'next/font/google';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import { MotionConfig } from 'framer-motion';
@@ -19,10 +19,13 @@ import { VisualEmotionProvider } from '@/components/emotion/VisualEmotionProvide
 import { EmotionalEnvironment } from '@/components/emotion/EmotionalEnvironment';
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans' });
-const editorialSerif = Cormorant_Garamond({
+// Literata (Chris, 2026-12-01): a reading serif with sturdy strokes and a tall
+// x-height. Cormorant Garamond was hard to read at sentence sizes.
+const editorialSerif = Literata({
   subsets: ['latin'],
   variable: '--font-serif',
-  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
+  axes: ['opsz'], // finer letterforms at headline sizes
 });
 
 // Create a client
