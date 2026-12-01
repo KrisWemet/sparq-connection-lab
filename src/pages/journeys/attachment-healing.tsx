@@ -26,11 +26,11 @@ export default function AttachmentHealingJourney() {
         {
           id: "attachment-styles",
           title: "How We Learned to Love",
-          description: "Seeing the few common ways people reach for closeness — and which ones feel like you",
+          description: "Seeing the few common ways people reach for closeness, and which ones feel like you",
           icon: <Brain className="w-5 h-5 text-blue-500" />,
           color: "blue",
-          example: "Discovering that needing lots of reassurance isn't 'needy.' It's something you learned early, when love felt hard to count on. Seeing where it came from takes away the shame — and opens the door to change.",
-          story: "Nia always needed Omar to say \"we're okay\" after even small fights. She used to call herself needy. Then she remembered her mom — warm one day, gone quiet the next. \"I learned love could vanish,\" she told Omar. Saying it out loud took away some of the shame.",
+          example: "Discovering that needing lots of reassurance isn't 'needy.' It's something you learned early, when love felt hard to count on. Seeing where it came from takes away the shame, and opens the door to change.",
+          story: "Nia always needed Omar to say \"we're okay\" after even small fights. She used to call herself needy. Then she remembered her mom: warm one day, gone quiet the next. \"I learned love could vanish,\" she told Omar. Saying it out loud took away some of the shame.",
         },
         {
           id: "your-attachment-map",
@@ -56,7 +56,7 @@ export default function AttachmentHealingJourney() {
           description: "Catching the moments when an old hurt shows up in a new situation",
           icon: <AlertTriangle className="w-5 h-5 text-red-500" />,
           color: "red",
-          example: "Your partner doesn't text back for a few hours and you spiral into anxiety, checking your phone repeatedly. The trigger isn't the delayed text — it's the old fear: 'They're going to leave me.' Recognizing the trigger separates past from present.",
+          example: "Your partner doesn't text back for a few hours and you spiral into anxiety, checking your phone repeatedly. The trigger isn't the delayed text. It's the old fear: 'They're going to leave me.' Recognizing the trigger separates past from present.",
           story: "Jordan hadn't texted back in three hours. Priya's stomach knotted, and she checked her phone again and again. Then she caught herself. \"This isn't about the text,\" she thought. \"It's the old fear that people leave.\" She put the phone face down and made tea.",
         },
         {
@@ -80,7 +80,7 @@ export default function AttachmentHealingJourney() {
         {
           id: "partner-attachment",
           title: "Understanding Your Partner's Needs",
-          description: "Seeing what your partner does as a sign of what they need — not as an attack on you",
+          description: "Seeing what your partner does as a sign of what they need, not as an attack on you",
           icon: <Users className="w-5 h-5 text-sky-500" />,
           color: "sky",
           example: "When your partner pulls away after a big talk, seeing that they aren't rejecting you. They're flooded and need a little time to settle. That shift turns frustration into care.",
@@ -96,10 +96,10 @@ export default function AttachmentHealingJourney() {
         {
           id: "earned-security",
           title: "Building Earned Security",
-          description: "Growing a steady, secure bond through practice — even if you didn't start there",
+          description: "Growing a steady, secure bond through practice, even if you didn't start there",
           icon: <ShieldCheck className="w-5 h-5 text-emerald-500" />,
           color: "emerald",
-          example: "Maybe you didn't grow up feeling secure. You can still build it. Each time you reach for your partner when you're scared — and they reach back — you're teaching your heart a new lesson: this love is safe.",
+          example: "Maybe you didn't grow up feeling secure. You can still build it. Each time you reach for your partner when you're scared, and they reach back, you're teaching your heart a new lesson: this love is safe.",
           story: "Grace didn't grow up feeling safe. The first time she reached for Luis when she was scared, her heart pounded. He reached right back. The tenth time, it felt a little easier. Her heart was learning: this love holds.",
         },
         {
@@ -109,7 +109,7 @@ export default function AttachmentHealingJourney() {
           icon: <Layers className="w-5 h-5 text-brand-primary" />,
           color: "purple",
           example: "One partner reaches harder ('We need to talk NOW'). The other steps back ('I need space'). That makes the first reach harder, and the second step back further. The way out: the one who reaches softens a little, and the one who steps back stays five more minutes.",
-          story: "\"We need to talk about this NOW,\" Hannah said. Raj felt himself backing toward the door. Then they both caught it — the old loop. Hannah softened her voice. Raj stayed five more minutes. It was enough to find each other again.",
+          story: "\"We need to talk about this NOW,\" Hannah said. Raj felt himself backing toward the door. Then they both caught it. The old loop. Hannah softened her voice. Raj stayed five more minutes. It was enough to find each other again.",
         },
         {
           id: "vulnerability-practice",
@@ -117,13 +117,13 @@ export default function AttachmentHealingJourney() {
           description: "Saying what you need out loud, instead of showing it through a fight or silence",
           icon: <HandHeart className="w-5 h-5 text-rose-500" />,
           color: "rose",
-          example: "Instead of picking a fight when you feel far apart, saying: 'I'm feeling far from you today and it scares me. Can we spend some time together tonight?' It's one of the hardest things to say — and one of the most powerful.",
+          example: "Instead of picking a fight when you feel far apart, saying: 'I'm feeling far from you today and it scares me. Can we spend some time together tonight?' It's one of the hardest things to say, and one of the most powerful.",
           story: "Instead of snapping about the dishes, Rosa took a breath and said the scary thing: \"I feel far from you today, and it scares me. Can we spend time together tonight?\" Ben turned off the TV. \"Yes. Right now, if you want.\"",
         },
         {
           id: "holding-and-responding",
           title: "Holding and Responding",
-          description: "Being the steady place your partner can come back to — present, warm, and there",
+          description: "Being the steady place your partner can come back to: present, warm, and there",
           icon: <Anchor className="w-5 h-5 text-blue-500" />,
           color: "blue",
           example: "When your partner vulnerably shares a fear, resisting the urge to fix, minimize, or deflect. Instead: 'Thank you for telling me that. I'm here. You're not alone in this.' Holding creates the safety that heals.",
@@ -160,8 +160,8 @@ export default function AttachmentHealingJourney() {
           description: "Working as a team where both of you feel safe with each other",
           icon: <Home className="w-5 h-5 text-emerald-500" />,
           color: "emerald",
-          example: "Walking into a stressful family event and instinctively reaching for each other — not from anxiety, but from the natural confidence that you're a unit. Being a team means your first thought is 'we,' not 'me vs. you.'",
-          story: "Walking into Clara's family reunion, Mateo felt Clara's hand find his without either of them thinking. Not out of worry — just because they were a team. Whatever happened in that room, they'd face it as \"we.\"",
+          example: "Walking into a stressful family event and instinctively reaching for each other, not from anxiety, but from the natural confidence that you're a unit. Being a team means your first thought is 'we,' not 'me vs. you.'",
+          story: "Walking into Clara's family reunion, Mateo felt Clara's hand find his without either of them thinking. Not out of worry, just because they were a team. Whatever happened in that room, they'd face it as \"we.\"",
         },
         {
           id: "attachment-under-stress",
@@ -178,13 +178,13 @@ export default function AttachmentHealingJourney() {
           description: "Offering each other the steady, loving care you may not have had growing up",
           icon: <HandHeart className="w-5 h-5 text-rose-500" />,
           color: "rose",
-          example: "When your partner is scared of being left — needing to hear it's okay — offering calm instead of frustration: 'I see you. I'm not going anywhere. You're safe with me.'",
+          example: "When your partner is scared of being left, needing to hear it's okay, offering calm instead of frustration: 'I see you. I'm not going anywhere. You're safe with me.'",
           story: "Late at night, Zoe whispered, \"Sometimes I'm scared you'll leave.\" Isaac didn't get frustrated, even though she'd asked before. He held her close. \"I see you. I'm not going anywhere. You're safe with me.\" She fell asleep holding his hand.",
         },
         {
           id: "attachment-narrative",
           title: "Rewriting Your Story",
-          description: "Telling the story of how you love — where you started, and how far you've come",
+          description: "Telling the story of how you love, where you started, and how far you've come",
           icon: <Sparkles className="w-5 h-5 text-amber-500" />,
           color: "amber",
           example: "Being able to say: 'I grew up with inconsistent love, so I learned to cling. In this relationship, I've learned that I can need someone without losing myself. My anxiety still visits, but it doesn't run the show anymore.'",
@@ -193,11 +193,11 @@ export default function AttachmentHealingJourney() {
         {
           id: "interdependence",
           title: "Healthy Interdependence",
-          description: "Finding the sweet spot between independence and dependence — needing your partner without losing yourself",
+          description: "Finding the sweet spot between independence and dependence: needing your partner without losing yourself",
           icon: <Eye className="w-5 h-5 text-brand-hover" />,
           color: "indigo",
           example: "Being able to spend a weekend apart without worry, and also cry in your partner's arms without shame. It isn't halfway between close and apart. It's having both.",
-          story: "Jo spent a whole weekend at her sister's without once worrying about Ellie. And when she came home and cried about her sister's news, she cried in Ellie's arms without a trace of shame. Close and apart — she had both now.",
+          story: "Jo spent a whole weekend at her sister's without once worrying about Ellie. And when she came home and cried about her sister's news, she cried in Ellie's arms without a trace of shame. Close and apart. She had both now.",
         },
         {
           id: "legacy-of-security",
@@ -216,7 +216,7 @@ export default function AttachmentHealingJourney() {
     <JourneyTemplate
       journeyId="attachment-healing"
       title="Feeling Safe Together"
-      description="Understand how you learned to love, and grow a steadier, safer bond — from first noticing to feeling secure together."
+      description="Understand how you learned to love, and grow a steadier, safer bond, from first noticing to feeling secure together."
       tiers={tiers}
     />
   );

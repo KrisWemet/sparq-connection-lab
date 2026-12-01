@@ -7,7 +7,7 @@ export const deepeningGood: StarterJourney = {
   modalities: ['positive-psychology', 'gottman'],
   modalityLabel: 'RELATIONSHIP STRENGTH',
   description:
-    'You\'re not here because something is broken — you\'re here because you want more of what\'s good.',
+    'You\'re not here because something is broken. You\'re here because you want more of what\'s good.',
   profileCluster: 'secure-default',
   days: [
     // ── Day 1: Noticing what's already there ──────────────────────────
@@ -16,21 +16,21 @@ export const deepeningGood: StarterJourney = {
       learn: {
         story:
           'Maya almost missed it.\n\n' +
-          'She was loading the dishwasher — tired, distracted, thinking about tomorrow\'s meeting. ' +
+          'She was loading the dishwasher: tired, distracted, thinking about tomorrow\'s meeting. ' +
           'Jordan walked through the kitchen and, without a word, moved her water glass to the counter so she wouldn\'t knock it over.\n\n' +
           'That was it. Nothing big. No grand gesture. Just someone paying attention.\n\n' +
           'Maya didn\'t say anything either. But later that night, lying in bed, she realized something. ' +
           'Jordan does things like that all the time. Moves her shoes out of the rain. Charges her phone when she forgets. ' +
           'Turns the porch light on when she\'s coming home late.\n\n' +
           'None of it was ever announced. None of it asked for a thank you.\n\n' +
-          'She\'d been so focused on the big stuff — the vacation they couldn\'t afford, the argument about the in-laws — that she\'d stopped seeing the small stuff. ' +
+     'She\'d been so focused on the big stuff (the vacation they couldn\'t afford, the argument about the in-laws) that she\'d stopped seeing the small stuff. ' +
           'And the small stuff? That was the relationship. That was the whole thing, happening quietly every single day.',
         keyInsight:
-          'The good stuff doesn\'t shout — it hums in the background, and the moment you start listening for it, you hear it everywhere.',
+          'The good stuff doesn\'t shout. It hums in the background, and the moment you start listening for it, you hear it everywhere.',
       },
       action: {
         prompt:
-          'At some point today, catch your partner doing something small and kind — something they probably don\'t even think about. Don\'t say anything yet. Just notice it.',
+          'At some point today, catch your partner doing something small and kind. Something they probably don\'t even think about. Don\'t say anything yet. Just notice it.',
       },
       reflection: {
         prompt:
@@ -45,7 +45,7 @@ export const deepeningGood: StarterJourney = {
         story:
           'Alex used to say "thanks, babe" the same way he said "thanks" to the barista.\n\n' +
           'Quick. Automatic. Already looking at his phone.\n\n' +
-          'One evening Sam made his favorite meal — nothing fancy, just the pasta he loved. ' +
+          'One evening Sam made his favorite meal: nothing fancy, just the pasta he loved. ' +
           'He said the usual: "Thanks, babe. Looks good." Sam smiled, but something flickered. ' +
           'A tiny pause. Like a door that opened and closed before anyone walked through.\n\n' +
           'The next week, Sam made the same pasta. This time Alex put his phone down. ' +
@@ -55,11 +55,11 @@ export const deepeningGood: StarterJourney = {
           'The difference wasn\'t the thank you. It was that Alex saw the *why* behind what Sam did. ' +
           'He didn\'t just notice the pasta. He noticed the care the pasta was carrying.',
         keyInsight:
-          'Gratitude changes everything when it names the intention behind the action — not just the action itself.',
+          'Gratitude changes everything when it names the intention behind the action, not just the action itself.',
       },
       action: {
         prompt:
-          'Tell your partner thank you for something specific today — and name *why* you think they did it, not just what they did.',
+          'Tell your partner thank you for something specific today, and name *why* you think they did it, not just what they did.',
       },
       reflection: {
         prompt:
@@ -74,9 +74,9 @@ export const deepeningGood: StarterJourney = {
         story:
           'Priya was reading on the couch when Eli said, "Wow, look at that sunset."\n\n' +
           'She almost didn\'t look up. She was mid-paragraph. The book was good. ' +
-          'But something — maybe the way his voice sounded, a little soft, a little hopeful — made her glance toward the window.\n\n' +
+     'But something (maybe the way his voice sounded, a little soft, a little hopeful) made her glance toward the window.\n\n' +
           'It was a nice sunset. Not the best she\'d ever seen. But Eli was smiling at it like a kid.\n\n' +
-          '"It really is beautiful," she said. And she meant it — not about the sunset, but about this. ' +
+          '"It really is beautiful," she said. And she meant it, not about the sunset, but about this. ' +
           'Him wanting to share a small, ordinary moment. Her choosing to be in it.\n\n' +
           'Eli wasn\'t really talking about the sunset. He was reaching out. Saying, in the quietest way: *Are you here with me?*\n\n' +
           'Those tiny reaches happen dozens of times a day. A comment about a song. A sigh after a phone call. ' +
@@ -84,15 +84,15 @@ export const deepeningGood: StarterJourney = {
           'But every single one is a question: *Will you turn toward me?*\n\n' +
           'And every time the answer is yes, something between two people gets a little stronger.',
         keyInsight:
-          'The moments that build a relationship aren\'t the big ones — they\'re the tiny reaches your partner makes, and whether you turn toward them.',
+          'The moments that build a relationship aren\'t the big ones. They\'re the tiny reaches your partner makes, and whether you turn toward them.',
       },
       action: {
         prompt:
-          'Watch for a moment today when your partner reaches toward you — a comment, a look, a question about nothing important. Turn toward it fully, even for ten seconds.',
+          'Watch for a moment today when your partner reaches toward you: a comment, a look, a question about nothing important. Turn toward it fully, even for ten seconds.',
       },
       reflection: {
         prompt:
-          'What reach did you notice today — and what happened when you turned toward it?',
+          'What reach did you notice today, and what happened when you turned toward it?',
       },
     },
 
@@ -110,15 +110,15 @@ export const deepeningGood: StarterJourney = {
           'It became their thing. Every night, one boring thing each. And here\'s what neither of them expected: ' +
           'those conversations became some of the best parts of their day.\n\n' +
           'Not because the stories were good. Because someone was listening. Really listening. ' +
-          'Choosing to care about the ordinary stuff — not just the highlights.\n\n' +
+          'Choosing to care about the ordinary stuff, not just the highlights.\n\n' +
           'That\'s what turning toward each other actually looks like. ' +
           'It\'s not waiting for the big moment. It\'s making the small ones count.',
         keyInsight:
-          'Closeness isn\'t built on the best stories — it\'s built on caring about each other\'s boring ones.',
+          'Closeness isn\'t built on the best stories. It\'s built on caring about each other\'s boring ones.',
       },
       action: {
         prompt:
-          'Ask your partner about the most unremarkable part of their day — and listen like it matters. Because it does.',
+          'Ask your partner about the most unremarkable part of their day, and listen like it matters. Because it does.',
       },
       reflection: {
         prompt:
@@ -131,29 +131,29 @@ export const deepeningGood: StarterJourney = {
       dayIndex: 5,
       learn: {
         story:
-          'Jess and Taylor were walking home from dinner. Nothing special — a Tuesday, a neighborhood place, the usual order.\n\n' +
+          'Jess and Taylor were walking home from dinner. Nothing special: a Tuesday, a neighborhood place, the usual order.\n\n' +
           'Taylor said, "That was really nice."\n\n' +
           'Normally Jess would\'ve said "Yeah, it was" and moved on to logistics. The dishes. Tomorrow\'s schedule. ' +
           'But tonight, something made her stop walking.\n\n' +
           '"It was," she said. "I liked how you laughed at that thing the waiter said. ' +
           'And how you reached across the table when you were telling that story about your mom. ' +
-          'I don\'t know — it just felt really easy tonight."\n\n' +
+          'I don\'t know. It just felt really easy tonight."\n\n' +
           'Taylor looked at her. "You noticed all that?"\n\n' +
           '"I\'m noticing right now."\n\n' +
           'They stood there for a second on the sidewalk. Just smiling. Then kept walking.\n\n' +
-          'The dinner wasn\'t special. But that moment on the sidewalk — where they paused and let the good feeling breathe — that was.\n\n' +
+          'The dinner wasn\'t special. But that moment on the sidewalk, where they paused and let the good feeling breathe, that was.\n\n' +
           'Most good moments pass through us like water through open hands. ' +
-          'We feel them, but we don\'t hold them. Savoring is the act of closing your hands — gently — and letting the warmth stay a little longer.',
+          'We feel them, but we don\'t hold them. Savoring is the act of closing your hands, gently, and letting the warmth stay a little longer.',
         keyInsight:
-          'Good moments don\'t become memories on their own — they need you to pause, name them, and let them land.',
+          'Good moments don\'t become memories on their own. They need you to pause, name them, and let them land.',
       },
       action: {
         prompt:
-          'When something good happens with your partner today — even something small — pause for five seconds and say out loud what you\'re enjoying about it.',
+          'When something good happens with your partner today, even something small, pause for five seconds and say out loud what you\'re enjoying about it.',
       },
       reflection: {
         prompt:
-          'Which moment today would you want to remember a year from now — and what made it worth keeping?',
+          'Which moment today would you want to remember a year from now, and what made it worth keeping?',
       },
     },
 
@@ -163,7 +163,7 @@ export const deepeningGood: StarterJourney = {
       learn: {
         story:
           'Luis kept a note in his phone. Just a short list. Things Noor lights up about.\n\n' +
-          'The crunchy peanut butter she likes (not smooth — she\'s very serious about this). ' +
+          'The crunchy peanut butter she likes (not smooth; she\'s very serious about this). ' +
           'The way she hums when someone plays acoustic guitar. ' +
           'How she always wants the window seat.\n\n' +
           'He didn\'t do anything dramatic with the list. No surprise proposals or skywriting. ' +
@@ -172,20 +172,20 @@ export const deepeningGood: StarterJourney = {
           'They sat by the window. He\'d already ordered her coffee with extra foam, the way she likes.\n\n' +
           'Noor didn\'t know about the list. She didn\'t need to. ' +
           'What she knew was that she felt seen. Not in a big, movie-moment way. ' +
-          'In a way that was better than that — in an ordinary, Tuesday-through-Saturday, this-person-really-knows-me way.\n\n' +
+          'In a way that was better than that, in an ordinary, Tuesday-through-Saturday, this-person-really-knows-me way.\n\n' +
           'You don\'t need a list. But you do need to pay attention. ' +
-          'Because when you know what makes someone light up and you choose to bring it to them — ' +
+          'Because when you know what makes someone light up and you choose to bring it to them, ' +
           'that\'s not just kindness. That\'s love with its sleeves rolled up.',
         keyInsight:
-          'You already know what makes your partner light up — the next step is doing something about it on purpose.',
+          'You already know what makes your partner light up: the next step is doing something about it on purpose.',
       },
       action: {
         prompt:
-          'Create one small moment today based on something you know your partner loves — something only you would think of, because only you know them that well.',
+          'Create one small moment today based on something you know your partner loves: something only you would think of, because only you know them that well.',
       },
       reflection: {
         prompt:
-          'What did you create for your partner today — and what did their face look like when it landed?',
+          'What did you create for your partner today, and what did their face look like when it landed?',
       },
     },
 
@@ -201,15 +201,15 @@ export const deepeningGood: StarterJourney = {
           'You paused in a good moment and let it stay. You made something happen on purpose.\n\n' +
           'None of those things were hard. None of them took more than a minute. ' +
           'But here\'s what changed: your eyes are open now.\n\n' +
-          'You\'re seeing things between you and your partner that were always there — ' +
-          'you just hadn\'t been looking. And now that you see them, you can\'t unsee them.\n\n' +
+          'You\'re seeing things between you and your partner that were always there. ' +
+          'You just hadn\'t been looking. And now that you see them, you can\'t unsee them.\n\n' +
           'That\'s not a habit. That\'s a shift.\n\n' +
           'You\'re becoming someone who catches the good stuff. ' +
           'Someone who turns toward. Someone who pauses and says *this, right here, this is it.*\n\n' +
-          'That person doesn\'t need a perfect relationship. They need exactly the one they have — ' +
+          'That person doesn\'t need a perfect relationship. They need exactly the one they have, ' +
           'because they know how to find the gold in it.',
         keyInsight:
-          'You didn\'t add anything new to your relationship this week — you learned to see what was already there, and that changes everything.',
+          'You didn\'t add anything new to your relationship this week. You learned to see what was already there, and that changes everything.',
       },
       action: {
         prompt:

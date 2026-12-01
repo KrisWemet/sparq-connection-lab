@@ -36,7 +36,7 @@ export default function FantasyExplorationJourney() {
           description: "Distinguishing between what you imagine, what you want, and what you'd actually do",
           icon: <Eye className="w-5 h-5 text-blue-500" />,
           color: "blue",
-          example: "A fantasy about a spontaneous encounter doesn't mean you want to be unfaithful. A fantasy about being dominant doesn't mean you want to control your partner. Fantasy is the mind's playground — it operates by different rules than reality. This distinction is liberating.",
+          example: "A fantasy about a spontaneous encounter doesn't mean you want to be unfaithful. A fantasy about being dominant doesn't mean you want to control your partner. Fantasy is the mind's playground. It operates by different rules than reality. This distinction is liberating.",
           story: "Sophie worried a daydream meant something was wrong with their marriage. Then she learned that a fantasy is just imagination, not a plan and not a wish to leave. \"It's a story in my head,\" she realized. \"Not a map of what I want to do.\"",
         },
         {
@@ -51,10 +51,10 @@ export default function FantasyExplorationJourney() {
         {
           id: "sharing-spectrum",
           title: "The Sharing Spectrum",
-          description: "Understanding that vulnerability is graduated — you don't have to share everything at once",
+          description: "Understanding that vulnerability is graduated. You don't have to share everything at once",
           icon: <Compass className="w-5 h-5 text-amber-500" />,
           color: "amber",
-          example: "Start with low-stakes sharing: 'I've always thought it would be fun to...' before progressing to deeper revelations. Each successful share builds trust for the next. There's no timeline — the pace is whatever feels safe for both partners.",
+          example: "Start with low-stakes sharing: 'I've always thought it would be fun to...' before progressing to deeper revelations. Each successful share builds trust for the next. There's no timeline: the pace is whatever feels safe for both partners.",
           story: "Dev started small: \"I've always thought it would be fun to go away for a weekend with no plans.\" Maya smiled and shared something small of her own. Each small share made the next one feel a little easier.",
         },
         {
@@ -72,7 +72,7 @@ export default function FantasyExplorationJourney() {
           description: "Building a vocabulary of enthusiastic consent that makes exploration feel safe",
           icon: <Lock className="w-5 h-5 text-sky-500" />,
           color: "sky",
-          example: "Moving beyond 'Is this okay?' to richer consent language: 'What do you want?' 'How does this feel?' 'Do you want more or should we pause?' 'What would make this even better?' Consent isn't a single checkbox — it's an ongoing, enthusiastic conversation.",
+          example: "Moving beyond 'Is this okay?' to richer consent language: 'What do you want?' 'How does this feel?' 'Do you want more or should we pause?' 'What would make this even better?' Consent isn't a single checkbox. It's an ongoing, enthusiastic conversation.",
           story: "Instead of a quick \"Is this okay?\", Kofi and Anna started asking richer questions: \"What do you want? How does this feel? More, or should we pause?\" Checking in stopped feeling like a speed bump and started feeling like care.",
         },
       ],
@@ -88,7 +88,7 @@ export default function FantasyExplorationJourney() {
           description: "Understanding the emotional needs behind common fantasy categories",
           icon: <Lightbulb className="w-5 h-5 text-amber-500" />,
           color: "amber",
-          example: "A fantasy about being desired may reflect a need to feel wanted. A fantasy about surrender may reflect a need to release control. Understanding the emotional core of a fantasy opens up many ways to meet that need — some sexual, some not.",
+          example: "A fantasy about being desired may reflect a need to feel wanted. A fantasy about surrender may reflect a need to release control. Understanding the emotional core of a fantasy opens up many ways to meet that need: some sexual, some not.",
           story: "Leah noticed her daydreams were almost always about being chosen and wanted. When she and Marcus talked about it, they realized what she was really craving: to feel desired in everyday life. That was something he could give her every day.",
         },
         {
@@ -106,7 +106,7 @@ export default function FantasyExplorationJourney() {
           description: "Gracefully handling the gap between what one partner wants to explore and the other's comfort zone",
           icon: <Users className="w-5 h-5 text-blue-500" />,
           color: "blue",
-          example: "One partner's fantasy is the other's hard boundary. This is normal and doesn't have to be a source of rejection. 'I love that you shared that with me. That specific thing isn't something I'm comfortable with, but the part about feeling desired — let's explore that in a way we both enjoy.'",
+          example: "One partner's fantasy is the other's hard boundary. This is normal and doesn't have to be a source of rejection. 'I love that you shared that with me. That specific thing isn't something I'm comfortable with, but the part about feeling desired: let's explore that in a way we both enjoy.'",
           story: "When Isaac shared a daydream, Zoe knew it wasn't for her. She didn't recoil. \"I love that you told me,\" she said. \"That one's not for me. But I'm glad I know you better.\" Isaac felt accepted, not rejected.",
         },
         {
@@ -115,7 +115,7 @@ export default function FantasyExplorationJourney() {
           description: "Approaching sexual exploration with lightness, humor, and permission to laugh",
           icon: <Sparkles className="w-5 h-5 text-brand-primary" />,
           color: "purple",
-          example: "Trying something new and it's awkward? Laughing together about it instead of being mortified. 'Well, that didn't go as planned!' Play is the opposite of performance. When exploration is playful, 'failure' doesn't exist — only discovery.",
+          example: "Trying something new and it's awkward? Laughing together about it instead of being mortified. 'Well, that didn't go as planned!' Play is the opposite of performance. When exploration is playful, 'failure' doesn't exist, only discovery.",
           story: "Their first try at something new was so awkward that Grace burst out laughing, and then Luis did too. \"Well, that didn't go as planned,\" he said. They laughed until they cried. It was one of their best nights.",
         },
         {
@@ -124,7 +124,7 @@ export default function FantasyExplorationJourney() {
           description: "Understanding that clear boundaries make deeper exploration possible, not limited",
           icon: <Shield className="w-5 h-5 text-emerald-500" />,
           color: "emerald",
-          example: "A clear boundary like 'I'm open to exploring with words and imagination, but not physically acting this out' isn't rejection — it's information that makes the exploration safer. The clearer the boundaries, the more freedom exists within them.",
+          example: "A clear boundary like 'I'm open to exploring with words and imagination, but not physically acting this out' isn't rejection. It's information that makes the exploration safer. The clearer the boundaries, the more freedom exists within them.",
           story: "\"I'm happy to explore this in words and imagination,\" Aiko told Daniel, \"but not to act it out.\" She worried it would sound like rejection. Instead, Daniel felt safer. Now he knew exactly where the edges were.",
         },
         {
@@ -133,7 +133,7 @@ export default function FantasyExplorationJourney() {
           description: "Developing a shared fantasy life that belongs to both of you",
           icon: <MessageSquare className="w-5 h-5 text-brand-hover" />,
           color: "indigo",
-          example: "Writing a fantasy together — one paragraph at a time, passing it back and forth. Or verbally building a scenario together: 'What if we were...' 'And then you would...' 'And I'd feel...' The shared creation is as intimate as any physical act.",
+          example: "Writing a fantasy together, one paragraph at a time, passing it back and forth. Or verbally building a scenario together: 'What if we were...' 'And then you would...' 'And I'd feel...' The shared creation is as intimate as any physical act.",
           story: "Ellie and Jo started writing a story together, one line at a time, passing a notebook back and forth over a week. It got silly, then sweet, then surprising. The notebook lives in a drawer only they know about.",
         },
       ],
@@ -149,7 +149,7 @@ export default function FantasyExplorationJourney() {
           description: "Using shared fantasy life to deepen emotional and physical connection",
           icon: <Heart className="w-5 h-5 text-rose-500" />,
           color: "rose",
-          example: "A shared fantasy becomes a private world that belongs only to you two — an intimacy accelerator. Referencing it with a look across a dinner table, a whispered word, a text. This private erotic world strengthens the couple bond in all its dimensions.",
+          example: "A shared fantasy becomes a private world that belongs only to you two. An intimacy accelerator. Referencing it with a look across a dinner table, a whispered word, a text. This private erotic world strengthens the couple bond in all its dimensions.",
           story: "Mateo and Clara have a private world now, a shared daydream that belongs only to them. Across a crowded dinner table, one look is enough to make Clara grin. Nobody else knows why.",
         },
         {
@@ -164,10 +164,10 @@ export default function FantasyExplorationJourney() {
         {
           id: "integration-identity",
           title: "Integrating Fantasy into Identity",
-          description: "Accepting your full erotic self without shame — and being fully accepted by your partner",
+          description: "Accepting your full erotic self without shame, and being fully accepted by your partner",
           icon: <Sparkles className="w-5 h-5 text-amber-500" />,
           color: "amber",
-          example: "Being able to say 'This is part of who I am erotically' without shame, and hearing your partner say 'I love all of who you are — including this part.' Perel calls this 'erotic self-acceptance.' It's transformative for both individual and relational well-being.",
+          example: "Being able to say 'This is part of who I am erotically' without shame, and hearing your partner say 'I love all of who you are. Including this part.' Perel calls this 'erotic self-acceptance.' It's transformative for both individual and relational well-being.",
           story: "\"This is part of who I am,\" Nia said quietly, without shame for the first time. Omar held her gaze. \"I love all of who you are, including this.\" Something she had hidden for years finally felt welcome.",
         },
         {
@@ -185,7 +185,7 @@ export default function FantasyExplorationJourney() {
           description: "Recognizing that sharing your most private inner world has built a bond that extends far beyond the bedroom",
           icon: <Lock className="w-5 h-5 text-emerald-500" />,
           color: "emerald",
-          example: "The trust you've built through fantasy sharing spills into everything. You're more honest in conflicts. More vulnerable in daily life. More confident in who you are. Erotic vulnerability, it turns out, is just vulnerability — and it transforms the whole relationship.",
+          example: "The trust you've built through fantasy sharing spills into everything. You're more honest in conflicts. More vulnerable in daily life. More confident in who you are. Erotic vulnerability, it turns out, is just vulnerability, and it transforms the whole relationship.",
           story: "The courage it took to share their inner worlds spilled over into everything else. Jordan and Priya now say hard things in fights more honestly. They ask for what they need more bravely. Being seen in one place made them braver everywhere.",
         },
       ],

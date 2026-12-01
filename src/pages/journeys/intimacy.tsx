@@ -51,7 +51,7 @@ export default function IntimacyJourney() {
           icon: <MessageSquare className="w-5 h-5 text-blue-500" />,
           color: "blue",
           example: "Having deep conversations about your values, interests, or perspectives on life, and feeling intellectually stimulated by your exchanges with your partner.",
-          story: "Wei asked Sophie what she thought happens after we die — right in the middle of washing dishes. They talked until the water went cold. They didn't agree on everything. But it was the most awake either of them had felt all week.",
+          story: "Wei asked Sophie what she thought happens after we die. Right in the middle of washing dishes. They talked until the water went cold. They didn't agree on everything. But it was the most awake either of them had felt all week.",
         },
         {
           id: "experiential-intimacy",
@@ -121,7 +121,7 @@ export default function IntimacyJourney() {
           icon: <Fingerprint className="w-5 h-5 text-rose-500" />,
           color: "rose",
           example: "During a hug, instead of the quick pat-and-release, pausing to feel your partner's breathing, matching your rhythm to theirs, and staying for three extra breaths. Noticing how the quality of touch changes when you're truly present.",
-          story: "Usually their hugs were quick — pat, pat, done. Tonight Theo held on. He noticed Sam's breathing and slowed his own to match. Three extra breaths. Sam's whole body let go. \"Wow,\" he said softly. \"I needed that.\"",
+          story: "Usually their hugs were quick: pat, pat, done. Tonight Theo held on. He noticed Sam's breathing and slowed his own to match. Three extra breaths. Sam's whole body let go. \"Wow,\" he said softly. \"I needed that.\"",
         },
         {
           id: "creating-intimacy-rituals",
@@ -138,7 +138,7 @@ export default function IntimacyJourney() {
           description: "Working through different needs for closeness without shame or withdrawal",
           icon: <Layers className="w-5 h-5 text-brand-primary" />,
           color: "purple",
-          example: "When one partner wants to talk through emotions and the other needs quiet physical closeness, saying 'I can see we need different things right now. How about I hold you while I share what's on my mind — would that work for both of us?'",
+          example: "When one partner wants to talk through emotions and the other needs quiet physical closeness, saying 'I can see we need different things right now. How about I hold you while I share what's on my mind: would that work for both of us?'",
           story: "Kofi wanted to talk it through. Anna needed quiet closeness. For a moment they both felt stuck. Then Anna said, \"What if you hold me while you tell me what's on your mind?\" It worked for both of them.",
         },
         {
@@ -147,7 +147,7 @@ export default function IntimacyJourney() {
           description: "Staying genuinely curious about your partner's inner world instead of assuming you know it",
           icon: <Eye className="w-5 h-5 text-blue-500" />,
           color: "blue",
-          example: "After years together, asking 'What's something you've been thinking about lately that you haven't told me?' — and being genuinely surprised by the answer. Curiosity is the antidote to the intimacy-killing belief that you already know everything about your partner.",
+          example: "After years together, asking 'What's something you've been thinking about lately that you haven't told me?' and being genuinely surprised by the answer. Curiosity is the antidote to the intimacy-killing belief that you already know everything about your partner.",
           story: "After twelve years, Daniel thought he knew everything about Aiko. One night he asked, \"What's something you've been thinking about that you haven't told me?\" She told him she'd been dreaming about learning the cello. He had no idea.",
         },
         {
@@ -156,7 +156,7 @@ export default function IntimacyJourney() {
           description: "Expanding your comfort zone by sharing desires, fears, or truths you've held back",
           icon: <Compass className="w-5 h-5 text-brand-hover" />,
           color: "indigo",
-          example: "Telling your partner about a dream you've never shared because you feared they'd think it was silly, or admitting 'I sometimes worry I'm not enough for you' — and discovering that the risk creates more closeness, not less.",
+          example: "Telling your partner about a dream you've never shared because you feared they'd think it was silly, or admitting 'I sometimes worry I'm not enough for you', and discovering that the risk creates more closeness, not less.",
           story: "Zoe finally said it: \"Sometimes I worry I'm not enough for you.\" Her voice shook. Isaac put down his phone and took both her hands. \"You are more than enough. I'm so glad you told me.\" The risk brought them closer, not further.",
         },
         {
@@ -165,8 +165,8 @@ export default function IntimacyJourney() {
           description: "Bridging the gap when one or both partners have pulled away emotionally",
           icon: <HandHeart className="w-5 h-5 text-sky-500" />,
           color: "sky",
-          example: "After a period of emotional distance, saying 'I notice we've been passing each other like roommates this week. I miss us. Can we find 20 minutes tonight to just be together — no screens, no agenda?'",
-          story: "All week, Leah and Marcus had passed each other like roommates. On Friday, Leah said, \"I miss us. Can we take twenty minutes tonight — no screens, no plans?\" They sat on the back step with tea. Twenty minutes turned into two hours.",
+          example: "After a period of emotional distance, saying 'I notice we've been passing each other like roommates this week. I miss us. Can we find 20 minutes tonight to just be together, no screens, no agenda?'",
+          story: "All week, Leah and Marcus had passed each other like roommates. On Friday, Leah said, \"I miss us. Can we take twenty minutes tonight, no screens, no plans?\" They sat on the back step with tea. Twenty minutes turned into two hours.",
         },
       ],
     },
@@ -178,10 +178,10 @@ export default function IntimacyJourney() {
         {
           id: "intimacy-through-transitions",
           title: "Intimacy Through Life Transitions",
-          description: "Sustaining and deepening closeness during major life changes — parenthood, loss, career shifts",
+          description: "Sustaining and deepening closeness during major life changes: parenthood, loss, career shifts",
           icon: <TreePine className="w-5 h-5 text-green-600" />,
           color: "green",
-          example: "New parents recognizing that their intimacy needs to evolve, not disappear. Creating new forms of connection — a 5-minute hand-hold after the baby sleeps, whispering 'I see how hard you're working' — that honor the season they're in.",
+          example: "New parents recognizing that their intimacy needs to evolve, not disappear. Creating new forms of connection (a 5-minute hand-hold after the baby sleeps, whispering 'I see how hard you're working') that honor the season they're in.",
           story: "With a new baby, date nights were a joke. So Grace and Luis found smaller ways. Five minutes holding hands after the baby fell asleep. A whispered \"I see how hard you're working.\" Their closeness didn't disappear. It just changed shape.",
         },
         {
@@ -190,7 +190,7 @@ export default function IntimacyJourney() {
           description: "Healing deeper wounds that have caused lasting distance between you",
           icon: <Puzzle className="w-5 h-5 text-amber-600" />,
           color: "amber",
-          example: "After months of emotional distance following a betrayal, one partner says 'I know trust is still rebuilding. I want you to know I'm here for the long work. What would help you feel safer letting me close again?' This isn't a quick fix — it's sustained, patient re-engagement.",
+          example: "After months of emotional distance following a betrayal, one partner says 'I know trust is still rebuilding. I want you to know I'm here for the long work. What would help you feel safer letting me close again?' This isn't a quick fix. It's sustained, patient re-engagement.",
           story: "Months after the hard season, Ben said gently, \"I know trust is still coming back. I'm here for the long work. What would help you feel safer letting me close?\" Rosa thought about it. Nobody had asked her that before.",
         },
         {
@@ -199,7 +199,7 @@ export default function IntimacyJourney() {
           description: "Developing a private vocabulary of closeness unique to your relationship",
           icon: <MessageSquare className="w-5 h-5 text-brand-primary" />,
           color: "purple",
-          example: "Over time, couples develop their own shorthand — a specific look that means 'I need you,' a code word for 'I'm feeling vulnerable right now,' a ritual touch that says 'we're okay.' These private symbols create a world that belongs only to you two.",
+          example: "Over time, couples develop their own shorthand: a specific look that means 'I need you,' a code word for 'I'm feeling vulnerable right now,' a ritual touch that says 'we're okay.' These private symbols create a world that belongs only to you two.",
           story: "Ellie and Jo have a look that means \"I need you.\" A squeeze of the hand, three times, that means \"we're okay.\" A silly word for \"I'm feeling tender today.\" Nobody else knows these. That's the point.",
         },
         {
@@ -208,7 +208,7 @@ export default function IntimacyJourney() {
           description: "Reading your partner's emotional and physical state through subtle cues and responding with care",
           icon: <Eye className="w-5 h-5 text-sky-500" />,
           color: "sky",
-          example: "Noticing that your partner's shoulders are tight and their breathing is shallow, and instead of asking 'what's wrong,' placing a warm hand on their back and saying 'I'm here' — matching what they need before they have to articulate it.",
+          example: "Noticing that your partner's shoulders are tight and their breathing is shallow, and instead of asking 'what's wrong,' placing a warm hand on their back and saying 'I'm here': matching what they need before they have to articulate it.",
           story: "Wei noticed Sophie's shoulders were up by her ears and her breath was short. He didn't ask what was wrong. He just put a warm hand on her back and said, \"I'm here.\" She leaned into him and let out a long breath.",
         },
         {
@@ -217,7 +217,7 @@ export default function IntimacyJourney() {
           description: "Weaving emotional, physical, intellectual, and spiritual intimacy into a unified experience",
           icon: <Layers className="w-5 h-5 text-brand-hover" />,
           color: "indigo",
-          example: "A single evening that naturally flows between deep conversation (intellectual), holding each other (physical), sharing gratitude (emotional), and reflecting on what your relationship means (spiritual) — not as separate activities, but as one seamless experience of connection.",
+          example: "A single evening that naturally flows between deep conversation (intellectual), holding each other (physical), sharing gratitude (emotional), and reflecting on what your relationship means (spiritual), not as separate activities, but as one seamless experience of connection.",
           story: "It started with a talk about a book, turned into holding each other on the couch, then into sharing what they were grateful for, then into wondering out loud what their marriage means. Mateo and Clara didn't plan any of it. It just flowed.",
         },
         {
