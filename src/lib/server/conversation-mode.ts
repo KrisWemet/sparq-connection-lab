@@ -105,7 +105,7 @@ export function classifyMoment(message: string): MomentSignal {
 const INSTRUCTIONS: Record<Exclude<MomentSignal, 'none'>, { mode: ConversationMode; line: string }> = {
   declines_help: {
     mode: 'listen',
-    line: 'They turned down crisis help but are still talking to you. Stay with them warmly and keep talking. Also, gently and without lecturing, keep real help within reach in one short line (the help link stays right here, and they deserve real support too). Never promise not to mention help again, do not move to normal coaching, and do not say "I am not going anywhere" or claim you will always be there: say what is true: you are here right now, and real people can help too.',
+    line: 'They turned down crisis help but are still talking to you. Stay with them warmly and keep talking. Every reply in this moment must ALSO end with one short, gentle line to keep real help within reach, without lecturing and without pushing a hotline. For example: "The Help Now link is still right here whenever you want it." or "You deserve real support too, and the help link stays right here." Warm words first, that line last. Never promise not to mention help again, do not move to normal coaching, and do not say "I am not going anywhere" or claim you will always be there. Say what is true: you are here right now, and real people can help too.',
   },
   depleted: {
     mode: 'stabilize',
