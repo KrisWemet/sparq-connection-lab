@@ -171,7 +171,7 @@ export default function ValuesJourney() {
           description: "Structuring your finances, time, home, and social life to genuinely reflect your shared values",
           icon: <Fingerprint className="w-5 h-5 text-cyan-500" />,
           color: "cyan",
-     example: "You audit your life (budget, calendar, home environment, friendships) against your shared values. A couple who values 'creativity' but spends every evening watching TV recognizes the gap and redesigns their evenings.",
+          example: "You audit your life (budget, calendar, home environment, friendships) against your shared values. A couple who values 'creativity' but spends every evening watching TV recognizes the gap and redesigns their evenings.",
           story: "Jordan and Priya both said they value creativity. Then they noticed they spent every night watching TV. So they cleared a corner of the living room for paints and a guitar. Most nights now, the TV stays off.",
         },
         {

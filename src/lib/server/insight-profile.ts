@@ -13,8 +13,8 @@ export const CONVERSATION_PREFS = {
   reply_length: {
     label: 'How long Peter\'s replies are',
     options: {
-      short: { label: 'Short and simple', prompt: 'Keep replies short and simple — two or three sentences.' },
-      detailed: { label: 'A bit more detail', prompt: 'They like a bit more detail — a few more sentences is fine.' },
+      short: { label: 'Short and simple', prompt: 'Keep replies short and simple. Two or three sentences.' },
+      detailed: { label: 'A bit more detail', prompt: 'They like a bit more detail. A few more sentences is fine.' },
     },
   },
   question_style: {
@@ -27,16 +27,16 @@ export const CONVERSATION_PREFS = {
   directness: {
     label: 'When you\'re stuck',
     options: {
-      gentle: { label: 'Go gently', prompt: 'When they are stuck, go gently — warmth first, and only a light nudge.' },
-      direct: { label: 'Be direct with me', prompt: 'When they are stuck, they want you to be direct — say the honest thing kindly and plainly.' },
+      gentle: { label: 'Go gently', prompt: 'When they are stuck, go gently: warmth first, and only a light nudge.' },
+      direct: { label: 'Be direct with me', prompt: 'When they are stuck, they want you to be direct. Say the honest thing kindly and plainly.' },
     },
   },
   // Timing (constitution v1.2 §6B) — what they told us, never inferred.
   hard_days: {
     label: 'On hard days',
     options: {
-      comfort: { label: 'Just be with me', prompt: 'On hard days they want comfort only — no growth step, challenge or idea unless they ask.' },
-      nudge: { label: 'Still nudge me, gently', prompt: 'On hard days they still welcome one small, gentle nudge — after comfort, never instead of it.' },
+      comfort: { label: 'Just be with me', prompt: 'On hard days they want comfort only, no growth step, challenge or idea unless they ask.' },
+      nudge: { label: 'Still nudge me, gently', prompt: 'On hard days they still welcome one small, gentle nudge, after comfort, never instead of it.' },
     },
   },
   // Real-World Mission ideas (§11A) — the user decides whether Sparq offers them.
@@ -77,7 +77,7 @@ export function buildConversationPrefsBlock(prefs: ConversationPrefs): string {
     })
     .filter(Boolean);
   if (lines.length === 0) return '';
-  return `\n\nHow they asked you to talk with them (their own settings — follow these):\n${lines.join('\n')}`;
+  return `\n\nHow they asked you to talk with them (their own settings: follow these):\n${lines.join('\n')}`;
 }
 
 // ── 2. Peter's guesses, in plain words ──────────────────────────────────────

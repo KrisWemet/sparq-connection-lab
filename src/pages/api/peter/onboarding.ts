@@ -31,18 +31,18 @@ function buildOnboardingSystemPrompt(profile: DerivedProfile): string {
     .replace(/{partnerRef}/g, partnerRef);
 
   const freeTextContext = Object.keys(profile.freeTextAnswers).length > 0
-    ? `\n\nFree-text answers they gave during onboarding (for context only — do NOT quote these back):\n${Object.entries(profile.freeTextAnswers).map(([i, t]) => `Q${i}: "${t}"`).join('\n')}`
+    ? `\n\nFree-text answers they gave during onboarding (for context only. Do NOT quote these back):\n${Object.entries(profile.freeTextAnswers).map(([i, t]) => `Q${i}: "${t}"`).join('\n')}`
     : '';
 
   return `${PETER_SYSTEM_PROMPT}
 
 ONBOARDING SESSION:
-${profile.firstName} just answered a few getting-started questions. From them you have a first, tentative picture — a guess, not a verdict. This is a short 2-${ONBOARDING_MAX_EXCHANGES} exchange conversation to build connection, give them one genuinely useful moment, and transition them to their first journey.
+${profile.firstName} just answered a few getting-started questions. From them you have a first, tentative picture: a guess, not a verdict. This is a short 2-${ONBOARDING_MAX_EXCHANGES} exchange conversation to build connection, give them one genuinely useful moment, and transition them to their first journey.
 
 TONE MODE: ${profile.toneMode}
 PRIMARY APPROACHES: ${profile.primaryModalities.join(', ')}
 
-YOUR OPENING MESSAGE (send this as your first response — do not deviate):
+YOUR OPENING MESSAGE (send this as your first response. Do not deviate):
 "${opening}"
 ${freeTextContext}
 
@@ -108,7 +108,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           ? [{ role: 'system' as const, content: `You likely have enough context now. Prefer closing on this turn. Ask no new question unless it is truly necessary. If you can close warmly now, end with ${READY_TO_CLOSE_MARKER}.` }]
           : []),
         ...(handoffPolicy.forceClose
-          ? [{ role: 'system' as const, content: `This is exchange ${ONBOARDING_MAX_EXCHANGES} of ${ONBOARDING_MAX_EXCHANGES} — your final message. Do not ask another question. Close warmly with your specific observation about this person, then end with ${READY_TO_CLOSE_MARKER} and "Let me show you where I think we start. 🦦"` }]
+          ? [{ role: 'system' as const, content: `This is exchange ${ONBOARDING_MAX_EXCHANGES} of ${ONBOARDING_MAX_EXCHANGES}: your final message. Do not ask another question. Close warmly with your specific observation about this person, then end with ${READY_TO_CLOSE_MARKER} and "Let me show you where I think we start. 🦦"` }]
           : []),
       ],
       maxTokens: 512,

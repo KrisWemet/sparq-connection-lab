@@ -80,7 +80,7 @@ export const mixedFeelings: StarterJourney = {
       },
       action: {
         prompt:
-     'When you notice the pull-back part today, try asking it, quietly, in your mind: "What are you trying to protect me from?" Just listen. You don\'t need to answer or fix anything.',
+          'When you notice the pull-back part today, try asking it, quietly, in your mind: "What are you trying to protect me from?" Just listen. You don\'t need to answer or fix anything.',
       },
       reflection: {
         prompt:

@@ -269,14 +269,14 @@ export async function buildOwnWordsBlock(
       return r?.still_true && r.reason_text ? r.reason_text : null;
     };
     if (d.length > 0) {
-      lines.push('Things they discovered themselves (their words — these outrank any guess of yours; echo them only when it truly fits):');
+      lines.push('Things they discovered themselves (their words, which outrank any guess of yours; echo them only when it truly fits):');
       d.forEach(row => lines.push(`- "${row.discovery}"`));
     }
     if (e.length > 0) {
       lines.push('Small experiments they chose to try (you may ask how it is going, once, if it fits):');
       e.forEach(row => {
         const reason = reasonOf(row);
-        lines.push(reason ? `- "${row.intention}" — their own reason: "${reason}"` : `- "${row.intention}"`);
+        lines.push(reason ? `- "${row.intention}" (their own reason: "${reason}")` : `- "${row.intention}"`);
       });
       if (e.some(row => reasonOf(row))) {
         lines.push('If follow-through gets hard, you may gently reconnect them to THEIR reason in their words. Never add a reason of your own, never use it to guilt them, and accept "it doesn\'t matter to me anymore" as a real answer.');
@@ -286,11 +286,11 @@ export async function buildOwnWordsBlock(
     const way = s[0]?.learning?.what_got_in_way;
     if (s.length > 0 && way && way !== 'not_important_now') {
       const label = SETBACK_LABELS[way] ?? 'it did not happen';
-      lines.push(`Something they planned did not happen this week: "${s[0].intention}" (they said: ${label}). If it comes up, treat it as information, not failure — be curious about what got in the way. Never shame, never mention streaks.`);
+      lines.push(`Something they planned did not happen this week: "${s[0].intention}" (they said: ${label}). If it comes up, treat it as information, not failure. Be curious about what got in the way. Never shame, never mention streaks.`);
     }
     const c = (conditions?.error ? [] : conditions?.data || []) as Array<{ environment_note: string }>;
     if (c.length > 0) {
-      lines.push('What they noticed makes things easier or harder (their words — use only to help them plan, never to judge, never to moralize):');
+      lines.push('What they noticed makes things easier or harder (their words: use only to help them plan, never to judge, never to moralize):');
       c.forEach(row => lines.push(`- "${row.environment_note}"`));
     }
     return lines.length > 0 ? `\n\n${lines.join('\n')}` : '';

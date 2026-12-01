@@ -85,9 +85,9 @@ Things they've shared: ${memorySummary || 'still learning'}
 
 Generate a weekly pattern summary in JSON with exactly this shape:
 {
-  "patterns": ["<pattern 1 — 1 sentence, 'I noticed...' language>", "<pattern 2 — 1 sentence>"],
-  "growth_edge": "<one thing they're growing toward — 1 sentence, specific and encouraging>",
-  "strength": "<one clear strength you see in them — 1 sentence>"
+  "patterns": ["<pattern 1: 1 sentence, 'I noticed...' language>", "<pattern 2: 1 sentence>"],
+  "growth_edge": "<one thing they're growing toward: 1 sentence, specific and encouraging>",
+  "strength": "<one clear strength you see in them: 1 sentence>"
 }
 
 Rules:

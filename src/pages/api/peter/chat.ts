@@ -235,10 +235,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
       if (turnNumber >= 3) {
         // Natural close — Peter wraps up warmly, no more questions
-        systemPrompt += `\n\nEVENING CHECK-IN CONTEXT (Day ${day}${journeyCtx}):\nToday's action was: "${morningAction}"\nThis is the closing message. Give a warm, brief summary of what you heard tonight (2-3 sentences). End with an encouraging closing line like "Rest well — I'll have something new for you tomorrow." Do NOT ask any follow-up questions. Do NOT invite more sharing. This is a natural, satisfying ending to the conversation.`;
+        systemPrompt += `\n\nEVENING CHECK-IN CONTEXT (Day ${day}${journeyCtx}):\nToday's action was: "${morningAction}"\nThis is the closing message. Give a warm, brief summary of what you heard tonight (2-3 sentences). End with an encouraging closing line like "Rest well. I'll have something new for you tomorrow." Do NOT ask any follow-up questions. Do NOT invite more sharing. This is a natural, satisfying ending to the conversation.`;
       } else {
         const wrapUp = turnNumber >= 2
-          ? " This is likely their last message — keep your response warm and brief. Do not ask another question unless their message clearly invites more conversation."
+          ? " This is likely their last message. Keep your response warm and brief. Do not ask another question unless their message clearly invites more conversation."
           : '';
         systemPrompt += `\n\nEVENING CHECK-IN CONTEXT (Day ${day}${journeyCtx}):\nToday's action was: "${morningAction}"\nReflect back what you heard warmly. Celebrate effort, not outcome. 3-4 sentences, no clinical terms.${wrapUp}`;
 
@@ -250,9 +250,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         // Assess reflection quality and nudge Peter's response style
         const quality = assessReflectionQuality(latestUserMessage);
         if (quality.depth === 'shallow' && turnNumber < 2 && !stabilizeNow) {
-          systemPrompt += `\n\nThe user's response was brief. Warmly reflect what they shared, then gently invite more detail with a specific follow-up question. Don't pressure — just be curious. Example: "I hear you — can you tell me about one specific moment from today?"`;
+          systemPrompt += `\n\nThe user's response was brief. Warmly reflect what they shared, then gently invite more detail with a specific follow-up question. Don't pressure, just be curious. Example: "I hear you. Can you tell me about one specific moment from today?"`;
         } else if (quality.depth === 'deep') {
-          systemPrompt += `\n\nThe user shared something meaningful. Acknowledge the depth and specificity. Celebrate their openness. Don't push for more — honor what they gave you.`;
+          systemPrompt += `\n\nThe user shared something meaningful. Acknowledge the depth and specificity. Celebrate their openness. Don't push for more. Honor what they gave you.`;
         }
       }
     }
@@ -367,6 +367,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   } catch (error) {
     const errMsg = error instanceof Error ? error.message : String(error);
     console.error('Peter chat error:', errMsg);
-    return res.status(500).json({ error: 'Peter is taking a nap — try again in a moment 🦦' });
+    return res.status(500).json({ error: 'Peter is taking a nap. Try again in a moment 🦦' });
   }
 }

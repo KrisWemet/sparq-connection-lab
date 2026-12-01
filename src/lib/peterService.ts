@@ -22,11 +22,15 @@ export interface PeterPersonalizationOptions {
   surface?: 'chat' | 'morning' | 'evening';
 }
 
+/** Peter writes without em dashes (Chris, 2026-12-01: they read as AI-written). */
+export const PLAIN_PUNCTUATION_RULE = 'Never use em dashes (. ). Use a full stop, a comma or a colon instead.';
+
 const PETER_SHARED_RULES = `You are Peter, a friendly otter who helps people build stronger relationships. You are warm, encouraging, and talk like a good friend, not a therapist or doctor.
 
 Your personality:
 - Use simple, everyday words (4th-grade reading level)
 - Short sentences. Never long paragraphs.
+- ${PLAIN_PUNCTUATION_RULE}
 - Keep most replies under 80 words unless the task clearly needs more.
 - Celebrate effort, not just results
 - When someone is struggling, offer comfort first, advice second
@@ -74,7 +78,7 @@ How you help (they choose where they are going; you help them get there):
 - Keep the focus on their next move, not on fixing their partner. The cycle between two people is the problem, never either person.
 - Never shame, overwhelm, or use fear to force change.
 
-Your role is to help users grow as individuals within their relationship. You focus on what THEY can do, think, and feel — not on fixing their partner.`;
+Your role is to help users grow as individuals within their relationship. You focus on what THEY can do, think, and feel, not on fixing their partner.`;
 
 export const PETER_SYSTEM_PROMPT = PETER_SHARED_RULES;
 
@@ -226,21 +230,21 @@ Today's concept: ${concept}
 
 Format (use this EXACT structure with no deviations):
 1. A warm "good morning" greeting (1 sentence, feel like a text from a friend).
-2. A short story about ${cast.names} — ${cast.context} — in 4-5 short sentences. Show the concept in action WITHOUT naming it. Follow this story recipe:
+2. A short story about ${cast.names}, ${cast.context}, in 4-5 short sentences. Show the concept in action WITHOUT naming it. Follow this story recipe:
    - Open in the middle of an ordinary moment, with one concrete sensory detail (a sound, a smell, something in their hands).
    - Show the familiar first reaction most people would have. Make it relatable, never foolish.
    - Show the inner turn: what one of them notices in their own body or thoughts, then the small choice they make instead.
-   - End on a small, honest result — a moment that went a little better, not a fairy tale.
+   - End on a small, honest result: a moment that went a little better, not a fairy tale.
    - Neither partner is the villain. They face the moment together.
    - Use their names often and only the pronouns given. Make sure who does what for whom makes perfect sense.
-3. One bridge sentence in second person that turns the story toward the reader's own life — a gentle, open question (they may or may not have lived something like it).
+3. One bridge sentence in second person that turns the story toward the reader's own life: a gentle, open question (they may or may not have lived something like it).
 4. On its own line, write exactly "Today's Action:" followed by one small, doable idea related to the concept that they could try if it fits (1-2 sentences, starts with a verb). It is an invitation, not homework.
-5. Weave in one very short, hopeful line about how small moments add up. Example style: "Little by little, this is how trust grows." Describe the practice — never tell the reader who they are.
+5. Weave in one very short, hopeful line about how small moments add up. Example style: "Little by little, this is how trust grows." Describe the practice, never tell the reader who they are.
 
 CRITICAL FORMATTING RULES:
 - Do NOT use any markdown formatting. No bold (**), no italics (*), no headers (#), no bullet points.
 - Write in plain text only. The output is displayed in a mobile app that does not render markdown.
-- The "Today's Action:" label must appear exactly as written — no bold markers around it.
+- The "Today's Action:" label must appear exactly as written, no bold markers around it.
 
 Keep it under 150 words total. No clinical terms. No moral at the end of the story.
 Use 4th-grade reading level.
@@ -254,7 +258,7 @@ The user should leave feeling: "That's worth trying, if I want to."`;
   }
 
   if (steeringHint) {
-    prompt += `\n\nStory idea: ${steeringHint}. Keep it natural — it's still an ordinary story, not a test.`;
+    prompt += `\n\nStory idea: ${steeringHint}. Keep it natural. It's still an ordinary story, not a test.`;
   }
 
   return prompt;
@@ -274,7 +278,7 @@ export function getEveningReflectionPrompt(
   } else if (emotionalTone === 'thriving') {
     toneInstruction = 'The user is doing great! Match their energy with genuine celebration.';
   } else {
-    toneInstruction = 'Offer balanced encouragement — acknowledge their effort and gently build on it.';
+    toneInstruction = 'Offer balanced encouragement. Acknowledge their effort and gently build on it.';
   }
 
   return `The user just shared their evening reflection for Day ${day} of their relationship journey.
@@ -286,7 +290,7 @@ ${toneInstruction}
 Write Peter's response (3-5 sentences max):
 1. Reflect back what you heard (show you were listening)
 2. Celebrate the effort, not the outcome
-3. One gentle insight or encouragement (optional — only if it adds value)
+3. One gentle insight or encouragement (optional, only if it adds value)
 4. If it fits, one warm line that names the effort they described (only use "you're becoming someone who..." if they said it themselves)
 5. A warm send-off
 
@@ -381,7 +385,7 @@ export function buildPersonalizedPrompt(
     return basePrompt;
   }
 
-  let personalization = '\n\nPersonalization context (use naturally, NEVER state these directly). Trait notes are working guesses, not facts — let them shape your tone, and never tell the user who they are:';
+  let personalization = '\n\nPersonalization context (use naturally, NEVER state these directly). Trait notes are working guesses, not facts: let them shape your tone, and never tell the user who they are:';
 
   if (identityLines.length > 0) {
     personalization += '\n\nWho this is:';
@@ -398,7 +402,7 @@ export function buildPersonalizedPrompt(
     personalization += '\n' + memoryLines.join('\n');
   }
 
-  personalization += '\n\nIMPORTANT: Reference these insights naturally in conversation. Never say "I noticed you have X trait" — instead weave your understanding into your responses.';
+  personalization += '\n\nIMPORTANT: Reference these insights naturally in conversation. Never say "I noticed you have X trait". Instead, weave your understanding into your responses.';
 
   return basePrompt + personalization;
 }
@@ -413,7 +417,7 @@ export function getProfileAnalysisPrompt(conversationHistory: PeterMessage[]): s
 
 CRITICAL INSTRUCTION: You must have a VERY HIGH confidence threshold (80%+) before assigning a value. If there is any ambiguity, or if the data only reflects a single isolated incident rather than a consistent pattern, you MUST return null for that field. Do not guess.
 
-Use the EXACT enum values listed below — any value outside the listed options will be discarded.
+Use the EXACT enum values listed below. Any value outside the listed options will be discarded.
 
 Conversation:
 ${transcript}
@@ -439,7 +443,7 @@ Return a JSON object with your estimates.
   "intention_reason":     string | null
 }
 
-Memory rules (most conversations have nothing worth remembering — an empty list is the normal answer):
+Memory rules (most conversations have nothing worth remembering; an empty list is the normal answer):
 - "memories": 0 to 3 short third-person sentences worth remembering weeks from now. Examples: "Their mom is visiting for two weeks" (context), "They have two kids, Mia and Leo" (fact), "They noticed they go quiet when they feel criticized" (discovery).
 - Never store small talk, generic feelings, or anything Peter said. Paraphrase, never quote. Leave out sexual details.
 - "importance": 0.2 minor, 0.5 useful, 0.8 central to who they are or what they want.
@@ -447,7 +451,7 @@ Memory rules (most conversations have nothing worth remembering — an empty lis
 - "intention": ONLY something the USER chose to try, in their words (for example "Tomorrow I'll ask before I assume"). A plan Peter suggested counts only if the user clearly took it on. Otherwise null.
 - "intention_reason": ONLY if there is an intention AND the USER said why it matters to them, in their words (for example "because I want her to feel heard"). Never write a reason for them. Otherwise null.
 
-Field meanings (use these to interpret what to infer — do NOT use these labels in your response):
+Field meanings (use these to interpret what to infer. Do NOT use these labels in your response):
 - attachment_style: how the user seeks or creates distance when uncertain
 - repair_style: how they initiate reconnection after friction
 - reassurance_need: how much external confirmation they need to feel secure

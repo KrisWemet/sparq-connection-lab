@@ -25,7 +25,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if ((count ?? 0) >= 3) {
       return res.status(429).json({
         error: 'daily_limit_reached',
-        message: "You've done 3 rehearsals today. Come back tomorrow — you've prepared enough for now.",
+        message: "You've done 3 rehearsals today. Come back tomorrow. You've prepared enough for now.",
       });
     }
 
@@ -47,7 +47,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           { role: 'system', content: PETER_SYSTEM_PROMPT },
           {
             role: 'user',
-            content: `Last time we started a rehearsal. Looks like you didn't finish — want to start fresh with a new one, or try a different approach to the same topic? Reply as Peter with this message exactly, warmly: "Last time we started a rehearsal. Looks like you didn't finish — want to start fresh with a new one, or try a different approach to the same topic?"`,
+            content: `Last time we started a rehearsal. Looks like you didn't finish. Want to start fresh with a new one, or try a different approach to the same topic? Reply as Peter with this message exactly, warmly: "Last time we started a rehearsal. Looks like you didn't finish. Want to start fresh with a new one, or try a different approach to the same topic?"`,
           },
         ],
         maxTokens: 80,
@@ -78,9 +78,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         { role: 'system', content: PETER_SYSTEM_PROMPT },
         {
           role: 'user',
-          content: `You're about to help someone practice a hard conversation. This one takes a bit longer than their usual session — usually 5–8 minutes. Worth it.
+          content: `You're about to help someone practice a hard conversation. This one takes a bit longer than their usual session, usually 5–8 minutes. Worth it.
 
-Start with a warm acknowledgment that you're here to help them prepare, mention it takes a bit longer than usual, then ask: "What's the situation — what's been on your mind?"
+Start with a warm acknowledgment that you're here to help them prepare, mention it takes a bit longer than usual, then ask: "What's the situation? What's been on your mind?"
 
 Keep it to 2–3 sentences total.`,
         },

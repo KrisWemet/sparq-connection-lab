@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { PETER_MODELS } from "@/lib/openrouter";
+import { PLAIN_PUNCTUATION_RULE } from "@/lib/peterService";
 
 type TranslatorResponse =
   | { suggestion: string }
@@ -36,7 +37,8 @@ export default async function handler(
   const systemPrompt =
     "You are Peter the Otter, a warm and friendly relationship coach. " +
     "Speak at a 4th-grade reading level. Offer a gentle, less triggering way " +
-    "to say the message. Keep it kind, short, and supportive.";
+    "to say the message. Keep it kind, short, and supportive. " +
+    PLAIN_PUNCTUATION_RULE;
 
   const userPrompt = `Partner context: ${profile}\nDraft message: ${draft}\n\nRewrite the draft in a softer, less triggering way. Provide only the rephrased message.`;
 

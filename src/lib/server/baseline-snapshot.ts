@@ -7,6 +7,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { peterChat } from '@/lib/openrouter';
+import { PLAIN_PUNCTUATION_RULE } from '@/lib/peterService';
 
 type Quote = { text: string; source: string; captured_at: string };
 
@@ -78,7 +79,7 @@ export async function maybeExtractBaseline(
           role: 'user',
           content:
             `Summarize where this person is starting from in their relationship growth, in 2-3 plain sentences. ` +
-            `Use warm, everyday words — no clinical terms, no labels. Mention what feels hard for them and what they hope for.\n\n` +
+            `Use warm, everyday words, no clinical terms, no labels. Mention what feels hard for them and what they hope for. ${PLAIN_PUNCTUATION_RULE}\n\n` +
             `Their first reflections:\n${reflections.map(r => `- "${r.text.slice(0, 300)}"`).join('\n')}\n\n` +
             (profile?.psychological_profile ? `Onboarding context: ${JSON.stringify(profile.psychological_profile).slice(0, 500)}\n\n` : '') +
             `Return only the summary text.`,

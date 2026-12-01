@@ -167,7 +167,7 @@ export const calmBeforeCloseness: StarterJourney = {
       },
       action: {
         prompt:
-     'Before you respond to something today (anything, even a small thing), take one slow breath first. Notice what shifts.',
+          'Before you respond to something today (anything, even a small thing), take one slow breath first. Notice what shifts.',
       },
       reflection: {
         prompt:

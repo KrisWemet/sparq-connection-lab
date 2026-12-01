@@ -6,6 +6,7 @@ import { runGrowthDetection, type GrowthMomentRow } from '@/lib/server/growth-en
 import { describeMomentsForMirror } from '@/lib/server/growth-moments';
 import { logFinalPrompt } from '@/lib/server/dev-prompt-log';
 import { loadPrivacyState } from '@/lib/server/privacy';
+import { PLAIN_PUNCTUATION_RULE } from '@/lib/peterService';
 
 function getWeekStart(): string {
   const now = new Date();
@@ -86,7 +87,7 @@ ${sessionSummaries}
 Emotional tones observed: ${tones.join(', ') || 'none detected'}
 Sessions completed: ${practiceCount}
 Practices attempted: ${practicesAttempted}
-${growthLines.length > 0 ? `\nVERIFIED growth this week (you may reference ONLY these growth moments; do not infer or invent others):\n${growthLines.map(l => `- ${l}`).join('\n')}` : '\nNo verified growth moments this week — do NOT claim any specific change; reflect honestly on the practice itself.'}
+${growthLines.length > 0 ? `\nVERIFIED growth this week (you may reference ONLY these growth moments; do not infer or invent others):\n${growthLines.map(l => `- ${l}`).join('\n')}` : '\nNo verified growth moments this week. Do NOT claim any specific change; reflect honestly on the practice itself.'}
 
 This is a mirror, not a report card. Give them exactly three things, then let THEM decide what it means:
 1. "strength": one real strength you saw this week, tied to something specific they did or said. One or two sentences.
@@ -111,7 +112,7 @@ Output ONLY valid JSON. No text outside the JSON object.`;
   try {
     const raw = await peterChat({
       messages: [
-        { role: 'system', content: 'You are Peter, a warm otter companion. You hold up a mirror; the user decides what it means. Return only valid JSON.' },
+        { role: 'system', content: `You are Peter, a warm otter companion. You hold up a mirror; the user decides what it means. ${PLAIN_PUNCTUATION_RULE} Return only valid JSON.` },
         { role: 'user', content: prompt },
       ],
       maxTokens: 512,

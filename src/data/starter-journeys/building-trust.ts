@@ -46,7 +46,7 @@ export const buildingTrust: StarterJourney = {
       },
       action: {
         prompt:
-     'When you feel a pull toward your partner today (the urge to check in, to close a gap), pause for one breath before you act. Notice what the pull feels like in your body.',
+          'When you feel a pull toward your partner today (the urge to check in, to close a gap), pause for one breath before you act. Notice what the pull feels like in your body.',
       },
       reflection: {
         prompt:
@@ -91,7 +91,7 @@ export const buildingTrust: StarterJourney = {
       },
       action: {
         prompt:
-     'Today, when your inner radar lights up (a flicker of worry, a need to check), try saying quietly to yourself: "That is my protector. It is working. I am safe right now."',
+          'Today, when your inner radar lights up (a flicker of worry, a need to check), try saying quietly to yourself: "That is my protector. It is working. I am safe right now."',
       },
       reflection: {
         prompt:
@@ -108,7 +108,7 @@ export const buildingTrust: StarterJourney = {
           `One evening they named it together. "I reach for you because I need to know we're okay," Alex said. Sam nodded. "And I step back because I need a second to feel like myself before I come back to us."\n\n` +
           `Naming the cycle didn't end it. But it turned it from something invisible that pulled them apart into something they could see, and something they could work with.`,
         keyInsight:
-     'When you can see the pattern between you and your partner (reach and retreat, pursue and pause), it stops being a fight and starts being something you solve together.',
+          'When you can see the pattern between you and your partner (reach and retreat, pursue and pause), it stops being a fight and starts being something you solve together.',
       },
       action: {
         prompt:
@@ -133,7 +133,7 @@ export const buildingTrust: StarterJourney = {
       },
       action: {
         prompt:
-     'If you notice yourself testing your partner today (pulling away to see if they follow, hinting instead of asking), pause and ask yourself: "What do I actually need right now?"',
+          'If you notice yourself testing your partner today (pulling away to see if they follow, hinting instead of asking), pause and ask yourself: "What do I actually need right now?"',
       },
       reflection: {
         prompt:
@@ -204,7 +204,7 @@ export const buildingTrust: StarterJourney = {
       },
       action: {
         prompt:
-     'When your partner offers you something today (a kind word, a gesture, their time), practice letting it in fully. Notice the urge to brush it off, and stay open instead.',
+          'When your partner offers you something today (a kind word, a gesture, their time), practice letting it in fully. Notice the urge to brush it off, and stay open instead.',
       },
       reflection: {
         prompt:

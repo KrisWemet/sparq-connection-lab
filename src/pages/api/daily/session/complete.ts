@@ -6,6 +6,7 @@ import { parseLocalDate } from '@/lib/server/date-utils';
 import { isJourneyComplete } from '@/lib/server/journey-content';
 import { getActiveJourney, recordJourneyStep } from '@/lib/server/journey-state';
 import { isDailyJourney } from '@/lib/journeys/catalog';
+import { PLAIN_PUNCTUATION_RULE } from '@/lib/peterService';
 
 type CompleteBody = {
   session_id?: string;
@@ -264,10 +265,10 @@ Emotional tones across journey: ${tones.join(', ') || 'not tracked'}
 Write a 3-4 sentence journey synthesis that:
 1. Names what shifted from Day 1 to now (be specific)
 2. Celebrates the growth without being over-the-top
-3. Describes what they did and wrote, in their own words where you can — never tells them who they are or what it proves (no "you are becoming someone who…"; that meaning is theirs to name)
+3. Describes what they did and wrote, in their own words where you can. Never tells them who they are or what it proves (no "you are becoming someone who…"; that meaning is theirs to name)
 4. Ends warmly
 
-Write as Peter — warm, wise, no clinical terms. 4th-grade reading level.
+Write as Peter: warm, wise, no clinical terms. 4th-grade reading level. ${PLAIN_PUNCTUATION_RULE}
 Output ONLY the synthesis text. No JSON, no formatting.`;
 
           const rawSynthesis = await peterChat({
