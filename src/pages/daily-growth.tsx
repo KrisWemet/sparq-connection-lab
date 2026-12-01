@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon, ChevronLeft, CheckCircle, Settings, Flame } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
@@ -20,6 +21,7 @@ import { PreviousReflectionCard } from '@/components/daily/PreviousReflectionCar
 import { EveningCheckin } from '@/components/daily/EveningCheckin';
 import { ShortMorning } from '@/components/daily/ShortMorning';
 import { MorningCheckin } from '@/components/daily/MorningCheckin';
+import { CHECKIN_COPY } from '@/lib/morning-checkin-copy';
 import { JourneyCompletion } from '@/components/daily/JourneyCompletion';
 import { BetaFeedbackDialog } from '@/components/beta/BetaFeedbackDialog';
 import { reportPrimaryPathClientError, trackPrimaryPathClientEvent } from '@/lib/beta/primaryPath';
@@ -99,6 +101,10 @@ export default function DailyGrowth() {
 
   const [eveningMessages, setEveningMessages] = useState<PeterMessage[]>([DEFAULT_EVENING_OPENER]);
   const [isEveningLoading, setIsEveningLoading] = useState(false);
+  // After Peter answers with crisis resources, Help Now stays on screen for
+  // the rest of this chat, whether or not his later replies mention it.
+  // Screen state only: nothing is stored or tracked (Master PRD §4.2/§7).
+  const [keepHelpVisible, setKeepHelpVisible] = useState(false);
   const [eveningTurns, setEveningTurns] = useState(0);
   const [canCompleteDay, setCanCompleteDay] = useState(false);
   // Forgiving practice-day count for the completion screen (never resets)
@@ -486,6 +492,7 @@ export default function DailyGrowth() {
 
       const peterMsg: PeterMessage = { role: 'assistant', content: data.message };
       setEveningMessages([...updated, peterMsg]);
+      if (data.safety?.triggered) setKeepHelpVisible(true);
 
       // North Star ladder nights (spec §4 turn-cap extension): while the
       // server reports an open ladder, suspend the turn-cap close so the
@@ -1047,14 +1054,16 @@ export default function DailyGrowth() {
               ) : (
                 /* ── Chat state (actionVerified) ── */
                 <>
-                  {/* Morning action reminder — slim card at top */}
-                  <div className="mx-4 mt-3 mb-1 flex items-start gap-3 rounded-2xl border border-brand-primary/10 bg-brand-parchment px-4 py-3">
-                    <Sun size={15} className="text-brand-hover mt-0.5 flex-shrink-0" />
-                    <p className="text-sm text-brand-taupe leading-relaxed">
-                      <span className="mr-1 font-semibold text-brand-espresso">Today&apos;s action:</span>
-                      {morningAction}
-                    </p>
-                  </div>
+                  {/* Today's action steps aside after a crisis reply. */}
+                  {!keepHelpVisible && (
+                    <div className="mx-4 mt-3 mb-1 flex items-start gap-3 rounded-2xl border border-brand-primary/10 bg-brand-parchment px-4 py-3">
+                      <Sun size={15} className="text-brand-hover mt-0.5 flex-shrink-0" />
+                      <p className="text-sm text-brand-taupe leading-relaxed">
+                        <span className="mr-1 font-semibold text-brand-espresso">Today&apos;s action:</span>
+                        {morningAction}
+                      </p>
+                    </div>
+                  )}
 
                   <div className="flex-1 overflow-hidden">
                     <PeterChat
@@ -1065,6 +1074,16 @@ export default function DailyGrowth() {
                       inputDisabled={reflectionClosed}
                     />
                   </div>
+
+                  {/* After a crisis reply, Help Now sits by the message box for the rest of this chat. */}
+                  {keepHelpVisible && (
+                    <Link
+                      href="/help-now"
+                      className="mx-4 mb-2 flex min-h-11 items-center justify-center rounded-2xl border border-brand-primary/10 bg-brand-quiet px-4 py-2 text-center text-sm font-semibold text-brand-espresso underline underline-offset-2"
+                    >
+                      {CHECKIN_COPY.helpNow}
+                    </Link>
+                  )}
 
                   {reflectionClosed ? (
                     <motion.div
