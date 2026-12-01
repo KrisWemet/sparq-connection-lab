@@ -46,7 +46,7 @@ export default function JournalPage() {
               Journal
             </p>
             <h1 className="font-serif font-medium text-brand-text-primary">Journal</h1>
-            <p className="font-serif italic text-2xl leading-snug text-brand-text-primary mt-3">
+            <p className="font-serif text-2xl leading-snug text-brand-text-primary mt-3">
               A quieter place to notice what is changing in you.
             </p>
             <p className="text-sm text-brand-text-secondary leading-relaxed mt-3 max-w-md">

@@ -30,7 +30,7 @@ function shortDate(iso: string): string {
 
 const link = 'press inline-flex min-h-[44px] items-center text-sm font-semibold text-brand-text-secondary underline underline-offset-4';
 const quiet = 'press min-h-[44px] rounded-2xl border border-brand-border bg-popover/60 px-4 text-sm font-semibold text-brand-espresso hover:bg-popover';
-const answerText = 'font-serif italic text-[15px] leading-relaxed text-brand-espresso whitespace-pre-wrap';
+const answerText = 'font-serif text-[15px] leading-relaxed text-brand-espresso whitespace-pre-wrap';
 
 /**
  * "Same question, two answers" for linked couples. Each partner answers
@@ -107,7 +107,7 @@ export function CoupleQuestionCard({
         <p className={cn('text-xs font-semibold tracking-widest uppercase', TONE.connect.eyebrow)}>
           Same question, two answers
         </p>
-        <p className="mt-2 font-serif italic text-[19px] leading-snug text-brand-espresso">
+        <p className="mt-2 font-serif text-[19px] leading-snug text-brand-espresso">
           {state.question.prompt}
         </p>
       </div>
@@ -117,7 +117,7 @@ export function CoupleQuestionCard({
         <div className="space-y-4">
           <div className="flex items-center gap-3">
             <PeterAvatar mood="afternoon" size={32} />
-            <p className="font-serif italic text-brand-espresso">Same question. Two ways of seeing it.</p>
+            <p className="font-serif text-brand-espresso">Same question. Two ways of seeing it.</p>
           </div>
           <div className="space-y-3">
             <div className={cn(TONE.connect.inset, 'rounded-2xl p-4')}>

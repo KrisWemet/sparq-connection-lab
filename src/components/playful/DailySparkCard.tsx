@@ -103,7 +103,7 @@ export function DailySparkCard({ prompt, surface, onSwap }: DailySparkCardProps)
           <p className="mb-2 text-sm text-brand-taupe">
             Light, quick, and fully optional.
           </p>
-          <p className="font-serif italic text-[17px] leading-snug text-brand-espresso">
+          <p className="font-serif text-[17px] leading-snug text-brand-espresso">
             {prompt.prompt}
           </p>
         </div>

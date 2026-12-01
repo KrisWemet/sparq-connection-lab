@@ -88,7 +88,7 @@ export default function ConnectPage() {
             <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-3">
               Connect
             </p>
-            <h1 className="font-serif italic text-2xl leading-snug text-brand-text-primary">
+            <h1 className="font-serif text-2xl leading-snug text-brand-text-primary">
               Open the tool that fits the real moment you are about to have.
             </h1>
             <p className="text-sm text-brand-text-secondary leading-relaxed mt-3">

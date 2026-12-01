@@ -120,7 +120,7 @@ export function TimeOutOverlay() {
                 Send to partner
               </p>
               <div className="bg-popover/10 p-5 rounded-2xl border border-popover/20">
-                <p className="text-white text-lg font-serif italic leading-relaxed">
+                <p className="text-white text-lg font-serif leading-relaxed">
                   &quot;{message}&quot;
                 </p>
               </div>

@@ -115,7 +115,7 @@ export function FavoriteUsCard({ prompt, dateKey, surface }: FavoriteUsCardProps
           <p className="mb-2 text-sm text-brand-taupe">
             A small warm note for an ordinary day.
           </p>
-          <p className="font-serif italic text-[17px] leading-snug text-brand-espresso">
+          <p className="font-serif text-[17px] leading-snug text-brand-espresso">
             {prompt.prompt}
           </p>
         </div>

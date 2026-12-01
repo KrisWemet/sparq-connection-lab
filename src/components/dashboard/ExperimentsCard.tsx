@@ -287,12 +287,12 @@ export function ExperimentsCard({ compact = false }: { compact?: boolean }) {
         ) : current ? (
           <motion.div key={current.id + step} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
             <p className="font-serif text-brand-espresso text-[15px] leading-relaxed">
-              A few days ago you said you&apos;d try: <span className="italic">&ldquo;{current.intention}&rdquo;</span>
+              A few days ago you said you&apos;d try: &ldquo;{current.intention}&rdquo;
             </p>
             {/* Their own reason, never a new one from Peter (constitution §5A). */}
             {current.reason && step !== 'identity' && (
               <p className="text-sm text-brand-text-secondary leading-relaxed">
-                You said it matters because: <span className="italic text-brand-espresso">&ldquo;{current.reason}&rdquo;</span>
+                You said it matters because: <span className="text-brand-espresso">&ldquo;{current.reason}&rdquo;</span>
               </p>
             )}
 
@@ -331,7 +331,7 @@ export function ExperimentsCard({ compact = false }: { compact?: boolean }) {
             {step === 'identity' && identityLine && (
               <>
                 <p className="text-sm text-brand-espresso leading-relaxed">
-                  You said you want to be <span className="italic">{identityLine.replace(/[.!]+$/, '')}</span>.
+                  You said you want to be {identityLine.replace(/[.!]+$/, '')}.
                   Did this feel like a step toward that?
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -455,8 +455,8 @@ export function ExperimentsCard({ compact = false }: { compact?: boolean }) {
                   : suggestion.kind === 'smaller_step'
                     ? 'Want to try a smaller version for now?'
                     : suggestion.because.type === 'north_star'
-                      ? <>You said you want to be <span className="italic text-brand-espresso">{suggestion.because.text.replace(/[.!]+$/, '')}</span>. One small idea:</>
-                      : <>You said: <span className="italic text-brand-espresso">&ldquo;{suggestion.because.text}&rdquo;</span>. One small idea:</>}
+                      ? <>You said you want to be <span className="text-brand-espresso">{suggestion.because.text.replace(/[.!]+$/, '')}</span>. One small idea:</>
+                      : <>You said: <span className="text-brand-espresso">&ldquo;{suggestion.because.text}&rdquo;</span>. One small idea:</>}
               </p>
               <p className="font-serif text-brand-espresso">{missionText(suggestion.cue, suggestion.intention)}</p>
               <div className="flex flex-wrap gap-2">

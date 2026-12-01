@@ -303,7 +303,7 @@ export default function ConflictFirstAidPage() {
           <h2 className="text-[11px] font-bold uppercase tracking-wider text-brand-text-secondary mb-4">Repair Starters</h2>
           <div className="mt-3 space-y-3">
             {allRepairStarters.map((starter, i) => (
-              <p key={i} className="rounded-2xl bg-brand-quiet px-5 py-4 text-base text-foreground italic">
+              <p key={i} className="rounded-2xl bg-brand-quiet px-5 py-4 text-base text-foreground">
                 &quot;{starter}&quot;
               </p>
             ))}

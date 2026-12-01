@@ -9,7 +9,7 @@ description: "Sparq Connection design system, component patterns, and UI standar
 
 Sparq should feel like **a warm journal in a quiet room** — never a clinical tool, never a generic SaaS dashboard. The visual language balances deep plum, warm coral and soft gold with ivory and stone surfaces. That warmth is felt before a single word is read.
 
-Every visual choice serves emotional safety: generous whitespace, rounded corners, serif italic for emotional moments, soft animations that guide rather than demand attention.
+Every visual choice serves emotional safety: generous whitespace, rounded corners, an upright reading serif for emotional moments, soft animations that guide rather than demand attention.
 
 **The voice of Sparq** is a wise old doctor who makes you feel like the only person in the room — full of knowledge, never rushed, warm with humor, genuinely concerned about this specific user. The UI must feel like that person designed it.
 
@@ -112,10 +112,10 @@ Keep coral and gold rare: they mean something only because most of the app is pl
 
 | Token | CSS | Stack |
 |---|---|---|
-| `font-serif` | `var(--font-serif)` | Georgia, Cambria, "Times New Roman", Times, serif |
+| `font-serif` | `var(--font-serif)` (Literata) | Georgia, Cambria, "Times New Roman", Times, serif |
 | `font-sans` | (Tailwind default) | Inter, system-ui, sans-serif |
 
-> `--font-serif` CSS variable set in `_document.tsx` or `globals.css`. Falls back to Georgia.
+> `--font-serif` is Literata, loaded with `next/font` in `src/pages/_app.tsx` (Chris, 2026-12-01; was Cormorant Garamond). Falls back to Georgia.
 
 ### Scale and Usage
 
@@ -134,7 +134,7 @@ Keep coral and gold rare: they mean something only because most of the app is pl
 
 - `font-semibold` — Card titles, labels, active nav text
 - `font-medium` — Body with emphasis, button text
-- `font-serif italic` — Peter quotes, emotional questions, reflective content, shared partner responses — **the most important typographic rule**
+- `font-serif` (upright) — Peter quotes, emotional questions, reflective content, shared partner responses — **the most important typographic rule**. No `italic` on sentences (Chris, 2026-12-01)
 - `font-bold` — Streak numbers, strong emphasis (use sparingly)
 
 ### Label Pattern
@@ -147,10 +147,10 @@ Never sentence case for labels. Always small caps.
 
 ### The Typography Hierarchy on Any Screen
 
-1. **Serif italic headline** — Large, emotional. The thing they should feel.
+1. **Serif headline** — Large, emotional. The thing they should feel.
 2. **Body text** — Humanist sans, generous line height, one idea per sentence
 3. **Small caps label** — Context, never the focus
-4. **Peter's voice** — Italic, warm, personal. No container around it.
+4. **Peter's voice** — Serif, warm, personal. No container around it.
 
 ### Line Heights
 
@@ -164,14 +164,16 @@ Never sentence case for labels. Always small caps.
 
 This section documents the visual patterns confirmed through design validation. These are non-negotiable — they define what makes Sparq look and feel like Sparq.
 
-### Emotional Moments Always Use Serif Italic
+### Emotional Moments Use the Serif — Upright, Easy to Read
 
-Any time the app is asking the user to feel something — a question, a reflection prompt, a Peter message, a shared partner response — the text is serif italic. Large, generous, unhurried. This is the single most important visual rule in the app.
+Any time the app is asking the user to feel something — a question, a reflection prompt, a Peter message, a story, a shared partner response — the text is the serif (`font-serif`, Literata). Large, generous, unhurried. This is the single most important visual rule in the app.
+
+**Readability first (Chris, 2026-12-01):** the serif is Literata, a reading face with sturdy strokes and a tall x-height. Cormorant Garamond was retired because it was hard to read at sentence sizes. **No italics on sentences** — not for Peter, stories, questions, quotes or captions. Italic is allowed only for a few highlighted words inside a large headline (the welcome page's `<em>` accents), and for normal typographic uses like a journal title.
 
 Examples:
-- Welcome headline: *"Welcome to your relationship gym."*
-- Daily question: *"What is one thing your partner did this week that made you feel truly seen?"*
-- Peter's voice: *"Ready when you are."*
+- Welcome headline: "Grow closer, *even if you start alone.*" (only the accent words italic)
+- Daily question: "What is one thing your partner did this week that made you feel truly seen?"
+- Peter's voice: "Ready when you are."
 - Partner response quotes in Couples Mode
 
 ### Two Options. Always Two. Maximum Three.
@@ -182,7 +184,7 @@ When the user has already chosen the direction, both options move forward ("whic
 
 ### Peter Appears Without a Container
 
-Peter never sits inside a card, a box, or a background shape. He appears directly on the screen surface. His dialogue appears below him as italic text — no speech bubble box in most contexts. (The speech bubble card variant is only for the dashboard insight card.)
+Peter never sits inside a card, a box, or a background shape. He appears directly on the screen surface. His dialogue appears below him as serif text — no speech bubble box in most contexts. (The speech bubble card variant is only for the dashboard insight card.)
 
 Peter is never reduced to a static icon or loading spinner. He is the emotional presence of the app.
 
@@ -508,7 +510,7 @@ When building a new Sparq component:
 2. **Border radius**: Start with `rounded-3xl` for cards — the signature radius
 3. **Border**: `border border-brand-primary/10` for warm tinted borders
 4. **Text**: `brand-espresso` for headings, `brand-text-primary` for body, `brand-text-secondary` for supporting copy
-5. **Emotional text**: Always `font-serif italic` for questions, quotes, reflections
+5. **Emotional text**: Always `font-serif` (upright, never `italic`) for questions, quotes, reflections
 6. **Labels**: Always `text-xs font-semibold tracking-widest uppercase text-brand-primary`
 7. **Animation entrance**: `motion.div` with `initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}`
 8. **Interactive**: `whileHover={{ scale: 1.01 }}` and `whileTap={{ scale: 0.98 }}`

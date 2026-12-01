@@ -79,7 +79,7 @@ export function PeterGreeting({ firstName }: PeterGreetingProps) {
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-hover">
           A note from Peter
         </p>
-        <p className="pt-2 font-serif italic text-[17px] leading-relaxed text-brand-text-secondary">
+        <p className="pt-2 font-serif text-[17px] leading-relaxed text-brand-text-secondary">
           {displayText}
         </p>
       </div>

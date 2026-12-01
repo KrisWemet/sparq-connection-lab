@@ -104,7 +104,7 @@ export function GrowthThread() {
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
-                          className="text-sm text-brand-text-secondary font-serif italic leading-relaxed mt-2"
+                          className="text-sm text-brand-text-secondary font-serif leading-relaxed mt-2"
                         >
                           {entry.detail}
                         </motion.p>

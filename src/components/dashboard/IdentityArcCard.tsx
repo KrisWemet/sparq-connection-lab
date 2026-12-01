@@ -130,7 +130,7 @@ export function IdentityArcCard() {
 
       {/* The user's own words, or an open invitation — never assigned. */}
       {arcStatement ? (
-        <p className="font-serif italic text-brand-espresso text-xl leading-snug mb-5">
+        <p className="font-serif text-brand-espresso text-xl leading-snug mb-5">
           {arcStatement}
         </p>
       ) : (
@@ -143,7 +143,7 @@ export function IdentityArcCard() {
       {arcStatement && bedrock && (
         <div className="mb-5 -mt-2 space-y-2">
           <p className="text-sm text-brand-text-secondary leading-relaxed">
-            Why it matters to you: <span className="italic text-brand-espresso">&ldquo;{bedrock.text}&rdquo;</span>
+            Why it matters to you: <span className="text-brand-espresso">&ldquo;{bedrock.text}&rdquo;</span>
           </p>
           <button type="button" onClick={() => setShowWhy(v => !v)} className="text-xs font-semibold text-brand-hover underline-offset-2 hover:underline">
             {showWhy ? 'Hide your layers' : `See all ${layers.length} layers`}

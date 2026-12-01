@@ -50,7 +50,7 @@ export function ShortMorning({ day, morningAction, morningStory, onCommit, onCho
             <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-3">
               Today&apos;s step
             </p>
-            <p className="font-serif italic text-brand-espresso text-[17px] leading-relaxed">
+            <p className="font-serif text-brand-espresso text-[17px] leading-relaxed">
               {morningAction}
             </p>
           </div>
@@ -76,7 +76,7 @@ export function ShortMorning({ day, morningAction, morningStory, onCommit, onCho
                     className="overflow-hidden"
                   >
                     <p
-                      className="mt-2 font-serif italic leading-relaxed text-brand-espresso text-[15px]"
+                      className="mt-2 font-serif leading-relaxed text-brand-espresso text-[15px]"
                       style={{ whiteSpace: 'pre-wrap' }}
                     >
                       {morningStory}

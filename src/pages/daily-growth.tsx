@@ -728,7 +728,7 @@ export default function DailyGrowth() {
               <EditorialEyebrow className="text-brand-hover">
                 {journeyTitle ? `${journeyTitle} — Day ${journeyDay ?? currentDay}` : 'Morning practice'}
               </EditorialEyebrow>
-              <p className="mt-3 max-w-[17rem] font-serif italic text-[31px] leading-[1.08] text-brand-espresso">
+              <p className="mt-3 max-w-[17rem] font-serif text-[31px] leading-[1.08] text-brand-espresso">
                 {homeHeadline}
               </p>
               <p className="mt-4 max-w-[18rem] text-sm leading-relaxed text-brand-taupe">
@@ -771,7 +771,7 @@ export default function DailyGrowth() {
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-hover">
                 Peter&apos;s nudge
               </p>
-              <p className="pt-2 font-serif italic text-[16px] leading-relaxed text-brand-text-secondary">
+              <p className="pt-2 font-serif text-[16px] leading-relaxed text-brand-text-secondary">
                 {homePeterLine}
               </p>
             </div>
@@ -865,7 +865,7 @@ export default function DailyGrowth() {
                   </div>
                 ) : (
                   <p
-                    className="font-serif italic leading-relaxed text-brand-espresso text-[15px]"
+                    className="font-serif leading-relaxed text-brand-espresso text-[15px]"
                     style={{ whiteSpace: 'pre-wrap' }}
                   >
                     {morningStory}
@@ -955,7 +955,7 @@ export default function DailyGrowth() {
                       <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-1">Your step for today</p>
                       <p className="text-sm text-brand-taupe leading-relaxed">{morningAction}</p>
                     </div>
-                    <p className="font-serif italic text-brand-taupe text-[15px] leading-relaxed">
+                    <p className="font-serif text-brand-taupe text-[15px] leading-relaxed">
                       Take it with you. Come back tonight and tell me what happened — even if it didn&apos;t go the way you hoped.
                     </p>
                     <button
@@ -993,7 +993,7 @@ export default function DailyGrowth() {
                     {/* Peter + question */}
                     <div className="flex flex-col items-center gap-4 pt-2">
                       <PeterAvatar mood="evening" size={56} />
-                      <p className="font-serif italic text-brand-taupe text-[15px] text-center leading-relaxed">
+                      <p className="font-serif text-brand-taupe text-[15px] text-center leading-relaxed">
                         {practiceCopy.evening}
                       </p>
                       <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover">
@@ -1083,7 +1083,7 @@ export default function DailyGrowth() {
                       transition={{ type: 'spring', bounce: 0.15, duration: 0.7 }}
                       className="px-4 pt-4 pb-6 border-t border-brand-primary/10 bg-brand-linen"
                     >
-                      <p className="mb-3 text-center text-sm font-serif italic text-brand-taupe">
+                      <p className="mb-3 text-center text-sm font-serif text-brand-taupe">
                         Your reflection is complete.
                       </p>
                       <button
@@ -1172,7 +1172,7 @@ export default function DailyGrowth() {
                   <SceneAccent kind="bloom" className="w-full max-w-xs h-44 emotion-accomplishment" />
 
                   {/* Headline */}
-                  <h2 className="mt-6 text-center font-serif text-2xl italic text-brand-espresso">
+                  <h2 className="mt-6 text-center font-serif text-2xl text-brand-espresso">
                     Day {currentDay - 1} complete.
                   </h2>
 

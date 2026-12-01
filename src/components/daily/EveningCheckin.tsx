@@ -101,7 +101,7 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
               className="space-y-5"
             >
               {/* Peter's opening — references trigger if available */}
-              <p className="font-serif italic text-brand-espresso text-lg text-center leading-relaxed">
+              <p className="font-serif text-brand-espresso text-lg text-center leading-relaxed">
                 {triggerMoment
                   ? `You said this would happen ${triggerMoment.toLowerCase()}. Did it?`
                   : 'Did you get a chance to try today\'s practice?'}
@@ -112,7 +112,7 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
                 <p className="text-xs font-semibold tracking-widest uppercase text-brand-hover mb-3">
                   Today&apos;s Practice
                 </p>
-                <p className="font-serif italic text-brand-espresso text-[15px] leading-relaxed">
+                <p className="font-serif text-brand-espresso text-[15px] leading-relaxed">
                   {morningAction}
                 </p>
               </div>
@@ -157,7 +157,7 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-5"
             >
-              <p className="font-serif italic text-brand-espresso text-lg text-center leading-relaxed">
+              <p className="font-serif text-brand-espresso text-lg text-center leading-relaxed">
                 {practiceAttempted
                   ? triggerMoment
                     ? `What actually happened ${triggerMoment.toLowerCase()}?`
@@ -199,7 +199,7 @@ export function EveningCheckin({ sessionId, morningAction, journeyTitle, trigger
               className="space-y-6"
             >
               <div className="bg-brand-parchment rounded-3xl p-5 border border-brand-primary/10">
-                <p className="font-serif italic text-brand-espresso text-[15px] leading-relaxed" style={{ whiteSpace: 'pre-wrap' }}>
+                <p className="font-serif text-brand-espresso text-[15px] leading-relaxed" style={{ whiteSpace: 'pre-wrap' }}>
                   {peterResponse}
                 </p>
               </div>

@@ -623,7 +623,7 @@ export function JourneyContentView({
               className="rounded-2xl bg-brand-sand/10 border border-brand-sand/20 p-5 relative overflow-hidden"
             >
               <div className="absolute top-0 left-0 w-2 h-full bg-brand-sand opacity-50" />
-              <p className="text-sm text-foreground font-serif italic leading-relaxed pl-2 tracking-wide">
+              <p className="text-sm text-foreground font-serif leading-relaxed pl-2 tracking-wide">
                 {currentDayContent.whyItMatters}
               </p>
             </motion.div>

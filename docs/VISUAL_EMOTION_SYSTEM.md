@@ -7,7 +7,7 @@ Implemented October 2, 2026. This layer gives the existing product a shared visu
 | Existing foundation | Decision |
 | --- | --- |
 | Semantic plum, coral, gold, calm and warm-neutral tokens in `globals.css` | Retain the palette and its light/dark semantics. Plum provides reflective depth; coral accompanies connection; gold marks emerging possibility. |
-| Inter and Cormorant Garamond | Retain both; use the editorial serif for the welcome story and important reflective headings. |
+| Inter and Literata (replaced Cormorant Garamond, 2026-12-01) | Retain both; use the serif for the welcome story and important reflective headings. Upright only: no italic sentences. |
 | Tailwind, shadcn/ui and Framer Motion | Reuse existing controls, dialog focus management and interaction motion. Decorative ambient motion uses CSS, as requested. No new dependency. |
 | `EditorialSurface`, bottom navigation and established workflows | Extend the editorial primitive and keep existing navigation and controls. Open the Connect and Journal introductions out of their former card treatment. |
 | Literal, timed metaphor illustrations | Replace with one family of translucent SVG materials. Previews are self-paced and dismissible. |

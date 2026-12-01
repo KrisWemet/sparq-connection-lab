@@ -104,7 +104,7 @@ export function WeeklyMirrorCard() {
           <PeterAvatar mood="afternoon" size={32} />
           <p className="text-lg font-serif text-brand-espresso tracking-tight">Your Weekly Mirror</p>
         </div>
-        <p className="text-[17px] leading-relaxed relative z-10 font-serif italic text-brand-espresso">
+        <p className="text-[17px] leading-relaxed relative z-10 font-serif text-brand-espresso">
           As you keep showing up, I am learning how you grow. Come back after a few sessions to see your first mirror.
         </p>
       </div>
@@ -137,7 +137,7 @@ export function WeeklyMirrorCard() {
           {mirror.emerging_pattern && (
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-brand-hover mb-1">Something I&apos;m wondering about</p>
-              <p className="font-serif italic text-brand-espresso text-[15px] leading-relaxed">{mirror.emerging_pattern}</p>
+              <p className="font-serif text-brand-espresso text-[15px] leading-relaxed">{mirror.emerging_pattern}</p>
             </div>
           )}
           {mirror.mirror_question && (
@@ -176,7 +176,7 @@ export function WeeklyMirrorCard() {
           )}
         </div>
       ) : hasNarrative && (
-        <p className="font-serif italic text-brand-espresso text-[15px] leading-relaxed mb-4 relative z-10">
+        <p className="font-serif text-brand-espresso text-[15px] leading-relaxed mb-4 relative z-10">
           {mirror.narrative_text}
         </p>
       )}

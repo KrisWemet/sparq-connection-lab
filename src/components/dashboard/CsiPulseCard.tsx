@@ -89,7 +89,7 @@ export function CsiPulseCard() {
             className="flex items-center gap-3 relative z-10"
           >
             <PeterAvatar mood="afternoon" size={32} />
-            <p className="text-[17px] leading-relaxed font-serif italic text-brand-espresso">
+            <p className="text-[17px] leading-relaxed font-serif text-brand-espresso">
               Thank you for trusting me with that. I&apos;ll keep it safe.
             </p>
           </motion.div>

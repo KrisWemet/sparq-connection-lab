@@ -19,8 +19,8 @@ export function PreviousReflectionCard({ quote, onViewJournal }: PreviousReflect
         Yesterday&apos;s Reflection
       </p>
 
-      {/* Quoted reflection — serif italic, the user's own words */}
-      <p className="font-serif italic text-brand-text-primary text-[15px] leading-relaxed">
+      {/* Quoted reflection — serif, the user's own words */}
+      <p className="font-serif text-brand-text-primary text-[15px] leading-relaxed">
         &ldquo;{quote}&rdquo;
       </p>
 

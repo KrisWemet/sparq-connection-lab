@@ -16,7 +16,7 @@ interface PeterLoadingProps {
 ```
 
 ### Visual Description
-Full-screen overlay on `bg-brand-linen` with backdrop blur. Centered content: triple concentric ring spinner (rotating at different speeds/directions) + tip card with serif italic Peter quote. Tip card has `bg-white/80`, `rounded-3xl`, subtle gradient accent bar at top.
+Full-screen overlay on `bg-brand-linen` with backdrop blur. Centered content: triple concentric ring spinner (rotating at different speeds/directions) + tip card with serif Peter quote. Tip card has `bg-white/80`, `rounded-3xl`, subtle gradient accent bar at top.
 
 ### Animation
 - Outer container: fade-in 500ms ease-in-out

@@ -23,7 +23,7 @@ export function ConsentGate({ onAgree, onReviewTrust, isSaving, error }: Consent
           <PeterAvatar mood="morning" size={72} />
         </div>
 
-        <h1 className="text-center text-brand-text-primary text-2xl font-serif italic mb-3">
+        <h1 className="text-center text-brand-text-primary text-2xl font-serif mb-3">
           Before we begin
         </h1>
         <p className="text-center text-brand-text-secondary text-sm leading-6 mb-5">

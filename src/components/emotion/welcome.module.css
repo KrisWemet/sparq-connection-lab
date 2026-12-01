@@ -11,13 +11,13 @@
 .hero { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1rem; min-height: min(850px, calc(100svh - 100px)); max-width: 1440px; padding: 4rem 5rem 6.5rem; margin: auto; }
 .heroCopy { position: relative; z-index: 1; max-width: 570px; }
 .eyebrow { font-size: 10px; font-weight: 600; line-height: 1.6; text-transform: uppercase; letter-spacing: .2em; color: hsl(var(--primary-emphasis)); }
-.hero h1 { font-family: var(--font-serif), Georgia, serif; font-size: clamp(3.3rem, 5.6vw, 5.5rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.01; margin: 1.5rem 0; }
+.hero h1 { font-family: var(--font-serif), Georgia, serif; font-size: clamp(3.3rem, 5.6vw, 5.5rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.01; margin: 1.5rem 0; }
 .hero h1 em { color: hsl(var(--primary-emphasis)); }
 .description { max-width: 410px; font-size: 15px; line-height: 1.85; color: hsl(var(--muted-foreground)); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2rem; }
 .reassurance { margin-top: 1.1rem; font-size: 11px; color: hsl(var(--muted-foreground)); letter-spacing: .03em; }
 .heroArt { position: relative; margin: 0 -2rem; }
-.heroArt > p { text-align: center; margin-top: -1rem; font-family: var(--font-serif), Georgia, serif; font-size: 23px; font-style: italic; color: hsl(var(--muted-foreground)); }
+.heroArt > p { text-align: center; margin-top: -1rem; font-family: var(--font-serif), Georgia, serif; font-size: 23px; color: hsl(var(--muted-foreground)); }
 .scrollNote { position: absolute; bottom: 2rem; left: 5rem; right: 5rem; display: flex; align-items: center; gap: 1rem; color: hsl(var(--muted-foreground)); font-size: 10px; letter-spacing: .1em; }
 .scrollNote > span { width: 40px; height: 1px; background: hsl(var(--primary) / .3); }
 .invitation { position: relative; max-width: 800px; padding: 0 1.5rem 6rem; margin: auto; text-align: center; }
@@ -31,9 +31,9 @@
 .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 2.5rem 0 0; padding: 0; }
 .steps li { display: flex; flex-direction: column; align-items: center; }
 .stepArt { width: 100%; max-width: 220px; margin-bottom: .5rem; }
-.steps h3 { font-family: var(--font-serif), Georgia, serif; font-size: 24px; font-weight: 500; font-style: italic; }
+.steps h3 { font-family: var(--font-serif), Georgia, serif; font-size: 24px; font-weight: 500; }
 .steps p { max-width: 260px; margin-top: .6rem; font-size: 14px; line-height: 1.75; color: hsl(var(--muted-foreground)); }
-.note { margin-top: 2.5rem; font-family: var(--font-serif), Georgia, serif; font-size: 19px; font-style: italic; color: hsl(var(--primary-emphasis)); }
+.note { margin-top: 2.5rem; font-family: var(--font-serif), Georgia, serif; font-size: 19px; color: hsl(var(--primary-emphasis)); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: center; gap: 3rem; max-width: 1000px; padding: 4rem 3rem; margin: auto; }
 .peterArt { display: flex; justify-content: center; }
 .splitCopy > p:not(.eyebrow) { font-size: 15px; line-height: 1.85; color: hsl(var(--muted-foreground)); max-width: 480px; }

@@ -104,7 +104,7 @@ export function ThirtyDayMirrorCard({ compact = false }: { compact?: boolean }) 
 
       {data.why_arrived && (
         <Section label="Why you came">
-          <p className="font-serif italic text-brand-espresso text-[15px]">&ldquo;{data.why_arrived}&rdquo;</p>
+          <p className="font-serif text-brand-espresso text-[15px]">&ldquo;{data.why_arrived}&rdquo;</p>
         </Section>
       )}
       {data.north_star && (
@@ -116,7 +116,7 @@ export function ThirtyDayMirrorCard({ compact = false }: { compact?: boolean }) 
         <Section label="What you discovered">
           <ul className="space-y-1">
             {data.discoveries.map((d, i) => (
-              <li key={i} className="font-serif italic text-brand-espresso text-[15px]">&ldquo;{d}&rdquo;</li>
+              <li key={i} className="font-serif text-brand-espresso text-[15px]">&ldquo;{d}&rdquo;</li>
             ))}
           </ul>
         </Section>
