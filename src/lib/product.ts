@@ -2,7 +2,9 @@ export type DailySessionStatus =
   | 'morning_ready'
   | 'morning_viewed'
   | 'evening_active'
-  | 'completed';
+  | 'completed'
+  // A chosen rest day from the morning check-in (counts as a day shown up).
+  | 'rested';
 
 export type TraitFeedback = 'yes' | 'not_really' | 'unsure';
 export type ConfidenceLabel = 'Likely' | 'Possible' | 'Not enough info yet';
