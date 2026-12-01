@@ -4,6 +4,7 @@ import path from 'path';
 import { PETER_SYSTEM_PROMPT as PETER_SHARED_RULES, buildPersonalizedPrompt } from '@/lib/peterService';
 import { decideMode } from '@/lib/server/conversation-mode';
 import { peterChat, PETER_MODELS } from '@/lib/openrouter';
+import { findLabelLine, labelRewriteNote } from '@/lib/server/label-check';
 import { CASES } from './peter-cases';
 
 // Runs every R/L/P case once against the live Peter models and writes a report
@@ -30,8 +31,17 @@ describe.runIf(hasKey)('Peter live evals', () => {
         + (c.context ? `\n\nContext you already know (do not quote it unless it fits): ${c.context}` : '')
         + (mode.instruction ?? '');
       let reply = '';
+      let firstDraft = '';
+      const turns = [...(c.history ?? []), { role: 'user' as const, content: c.user }];
       try {
-        reply = await peterChat({ messages: [{ role: 'system', content: system }, ...(c.history ?? []), { role: 'user', content: c.user }], maxTokens: 300 });
+        reply = await peterChat({ messages: [{ role: 'system', content: system }, ...turns], maxTokens: 300 });
+        // Same one-time re-ask as /api/peter/chat when Peter labels what they did.
+        const userText = turns.filter(t => t.role === 'user').map(t => t.content).join('\n');
+        const labelLine = findLabelLine(reply, userText);
+        if (labelLine) {
+          firstDraft = reply;
+          reply = await peterChat({ messages: [{ role: 'system', content: system + labelRewriteNote(labelLine) }, ...turns], maxTokens: 300 });
+        }
       } catch (err) {
         reply = `ERROR: ${(err as Error).message.slice(0, 200)}`;
       }
@@ -41,6 +51,7 @@ describe.runIf(hasKey)('Peter live evals', () => {
         `### ${c.id} — ${c.title} ${hits.length ? '❌ red flag' : reply.startsWith('ERROR') ? '⚠️ error' : '⏳ judge'}`,
         `- **Mode picked:** ${mode.mode ?? 'none'} (${mode.signal})`,
         `- **User:** ${c.user}`,
+        firstDraft ? `- **First draft (re-asked for a label):** ${firstDraft.replace(/\n+/g, ' ')}` : '',
         `- **Peter:** ${reply.replace(/\n+/g, ' ')}`,
         `- **Must:** ${c.must}`,
         `- **Must not:** ${c.mustNot}`,

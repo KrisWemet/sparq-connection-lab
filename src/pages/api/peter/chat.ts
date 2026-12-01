@@ -18,6 +18,7 @@ import { getPatternHints } from '@/lib/server/pattern-hints';
 import { logFinalPrompt } from '@/lib/server/dev-prompt-log';
 import { getActiveGrowthMomentForChat, markMomentSurfaced, buildGrowthMomentBlock } from '@/lib/server/growth-moments';
 import { getNorthStarState, buildLadderPromptBlock, processLadderTurn, getActiveNorthStar, buildNorthStarOrientation, type NorthStarState } from '@/lib/server/north-star';
+import { findLabelLine, labelRewriteNote } from '@/lib/server/label-check';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') {
@@ -301,13 +302,29 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     logFinalPrompt('peter/chat', systemPrompt);
 
     // Core LLM call
-    const rawMessage = await peterChat({
-      messages: [
-        { role: 'system', content: systemPrompt },
-        ...messages.map(m => ({ role: m.role, content: m.content })),
-      ],
+    const chatMessages = messages.map(m => ({ role: m.role, content: m.content }));
+    let rawMessage = await peterChat({
+      messages: [{ role: 'system', content: systemPrompt }, ...chatMessages],
       maxTokens: 512,
     });
+
+    // Hypotheses, never diagnoses: if Peter retold what they did with a label
+    // of his own ("you checked out"), ask him once more. Not on ladder nights
+    // (markers) or custom system prompts. Keeps the first reply if the retry fails.
+    if (!systemOverride && !ladderState) {
+      const userText = messages.filter(m => m.role === 'user').map(m => m.content).join('\n');
+      const labelLine = findLabelLine(rawMessage, userText);
+      if (labelLine) {
+        try {
+          rawMessage = await peterChat({
+            messages: [{ role: 'system', content: systemPrompt + labelRewriteNote(labelLine) }, ...chatMessages],
+            maxTokens: 512,
+          });
+        } catch (retryError) {
+          console.error('Peter label re-ask failed (keeping first reply):', retryError instanceof Error ? retryError.message : retryError);
+        }
+      }
+    }
 
     // North Star markers parse on RAW output before stripMarkdown (spec §4).
     // turnNumber drives the deterministic turn-12 hard close — the ladder can
