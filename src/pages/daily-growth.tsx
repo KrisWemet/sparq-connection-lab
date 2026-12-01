@@ -19,6 +19,7 @@ import { DayProgressArc } from '@/components/daily/DayProgressArc';
 import { PreviousReflectionCard } from '@/components/daily/PreviousReflectionCard';
 import { EveningCheckin } from '@/components/daily/EveningCheckin';
 import { ShortMorning } from '@/components/daily/ShortMorning';
+import { MorningCheckin } from '@/components/daily/MorningCheckin';
 import { JourneyCompletion } from '@/components/daily/JourneyCompletion';
 import { BetaFeedbackDialog } from '@/components/beta/BetaFeedbackDialog';
 import { reportPrimaryPathClientError, trackPrimaryPathClientEvent } from '@/lib/beta/primaryPath';
@@ -701,6 +702,17 @@ export default function DailyGrowth() {
           >
             <DayProgressArc currentDay={journeyDay ?? currentDay} totalDays={journeyDuration ?? 14} />
           </motion.div>
+
+          {/* Peter checks in first: emotional state, then one "what happened?" (constitution §6B). */}
+          <MorningCheckin
+            sessionId={sessionId}
+            onShortVersion={() => {
+              shortStartedAt.current = Date.now();
+              setShortMorning(true);
+              setShowHome(false);
+            }}
+            onFullPractice={() => { setShortMorning(false); setShowHome(false); }}
+          />
 
           <motion.section
             initial={{ opacity: 0, y: 14 }}

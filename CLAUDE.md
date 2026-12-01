@@ -91,14 +91,17 @@ Full character spec, SVG anatomy, poses, voice rules, and copy library: see `spa
 
 The Daily Loop is the spine of the product — not a feature. It is the daily form of the constitution's Transformation Engine (§1A): learn something, take it into real life, reflect on what happened. Every session completes in 5 minutes.
 
-**Before the loop begins — emotional check-in:**
-Peter always checks in before any content. "Is there anything you'd like to share before we begin? I'm here to listen." If the user shares something difficult, Peter responds as an interactive journal — empathizing, asking gentle self-reflection questions, and suggesting somatic work before modified daily content begins. Emotional state comes first. Content is always second.
+**Before the loop begins — Peter's morning check-in** (`src/components/daily/MorningCheckin.tsx`, 2026-12-01). Emotional state comes first; content is always second (constitution §6B):
+- "How are you arriving today?" — Pretty steady · Stretched thin · It's a heavy day · skip.
+- **Heavy:** comfort first. Nothing is due: one slow breath, or rest (a rest day counts as a day shown up), with Help Now always shown.
+- **Then at most one "what happened?":** a mission due for a check-in, or yesterday's step if its evening wasn't finished. It's recorded, never graded.
+- **Stretched:** Peter offers the short version.
+- Lines are authored (`src/lib/morning-checkin-copy.ts`), not AI-written. A free-text "share with Peter first" isn't built yet.
 
-**Session structure:**
-1. **Yesterday's Reflection** (30 sec)
-2. **Today's Learn** (2 min) — story or psycho-educational content from the day's modality
-3. **Today's Implement** (2 min) — micro-action to practice in real life
-4. **Set Intention** (30 sec)
+**Session structure (as built — `src/pages/daily-growth.tsx`):**
+1. **Morning** — Peter's story (or the journey's story) and today's step. "I'll do this today" counts the day. Short version: the step first, the story one tap away.
+2. **Real life** — the person tries the step.
+3. **Evening** — mark the step done, a short reflection chat with Peter, then Finish (the journey moves a day). Short version: the one-line evening check-in, which also finishes the day.
 
 Each partner answers independently, and answers stay private. A partner sees an answer only when its author taps **"Share with partner"** — nothing is shared automatically, and whether someone completed a day is visible to their partner only if they opt in (Chris, 2026-10-02; constitution §8). The loop closes with acknowledgment (streak, completion state).
 
