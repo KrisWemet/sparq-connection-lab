@@ -4,17 +4,22 @@ import { X, HandHelping } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/lib/auth-context';
-
-// Pages where the floating button would cover a form or duplicate a
-// calm-down tool the page already has.
-const HIDDEN_ON = new Set(['/', '/login', '/signup', '/onboarding', '/forgot-password', '/reset-password', '/help-now', '/how-sparq-works', '/conflict-first-aid']);
+import { OPEN_TIME_OUT_EVENT, TIME_OUT_HIDDEN_ON } from '@/lib/time-out';
+import { shouldHideNav } from './bottom-nav';
 
 export function TimeOutOverlay() {
   const { user } = useAuth();
-  const { pathname } = useRouter();
+  const { pathname, asPath } = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [breathState, setBreathState] = useState<'inhale' | 'hold' | 'exhale'>('inhale');
+
+  // The bottom nav's Time Out button opens this overlay.
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener(OPEN_TIME_OUT_EVENT, open);
+    return () => window.removeEventListener(OPEN_TIME_OUT_EVENT, open);
+  }, []);
 
   // 4-7-8 Breathing logic
   useEffect(() => {
@@ -52,18 +57,22 @@ export function TimeOutOverlay() {
     }
   };
 
-  if (!user || HIDDEN_ON.has(pathname)) return null;
+  if (!user || TIME_OUT_HIDDEN_ON.has(pathname)) return null;
+  // Where the bottom nav shows, the button lives beside it instead of
+  // floating over the page's cards.
+  const floating = shouldHideNav(asPath.split(/[?#]/)[0]);
 
   return (
     <>
-      {/* Floating Action Button */}
-      <button
-        onClick={() => setIsOpen(true)}
-        className="fixed bottom-[88px] right-4 md:right-8 bg-primary text-primary-foreground p-3 rounded-full shadow-lg border border-border z-[40] hover:scale-105 transition-transform"
-        aria-label="Emergency Time Out"
-      >
-        <HandHelping size={24} />
-      </button>
+      {floating && (
+        <button
+          onClick={() => setIsOpen(true)}
+          className="fixed bottom-[88px] right-4 md:right-8 bg-primary text-primary-foreground p-3 rounded-full shadow-lg border border-border z-[40] hover:scale-105 transition-transform"
+          aria-label="Take a time out"
+        >
+          <HandHelping size={24} />
+        </button>
+      )}
 
       {/* The Overlay */}
       <AnimatePresence>
