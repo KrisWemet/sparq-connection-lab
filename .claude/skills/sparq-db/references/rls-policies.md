@@ -24,7 +24,7 @@ Used in admin override policies. `SECURITY DEFINER` means it runs as the functio
 | Pattern | SQL Shape | Tables |
 |---|---|---|
 | **User-scoped** | `auth.uid() = user_id` | Most tables including memories (see below) |
-| **Couple-shared** | member of the `couple_spaces` row; insert/delete only by the author | shared_items, interaction_cycles (`docs/RELATIONSHIP_MODEL.md`) |
+| **Couple-shared** | `is_linked_couple_space(couple_space_id)` — a member of the space **and** the link is still mutual (hidden from both after an unlink); insert/delete only by the author | shared_items, interaction_cycles (`docs/RELATIONSHIP_MODEL.md`) |
 | **User + partner read** | Own row + partner's *profile row* via subquery | profiles only — never Person Model tables |
 | **Admin override** | `public.is_admin(auth.uid())` | profiles, user_roles, partner_invitations, user_entitlements, user_insights, relationship_scores |
 | **Public read** | `FOR SELECT USING (true)` | journeys, journey_questions, daily_questions, date_ideas, system_settings |

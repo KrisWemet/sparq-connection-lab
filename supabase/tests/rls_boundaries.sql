@@ -9,8 +9,14 @@
 --   B sees A identity evidence=0 | B sees A growth arcs=0 |   (v1.2, after 20261001100000)
 --   B sees A traits=0 | B sees A memories=0 | B deletes A item=0 | B same space=true |
 --   C space=none | C sees shared=0 | C sees spaces=0 | C insert=blocked |
---   C create space directly=blocked
--- Any "ALLOWED(BAD)" or a non-zero "B sees A …" is a privacy leak.
+--   C create space directly=blocked |
+--   (unlink, after 20261130100000 — Chris 2026-11-30: hidden from both, back on re-link)
+--   unlinked A sees shared=0 | unlinked B sees shared=0 | unlinked B sees cycles=0 |
+--   unlinked B sees spaces=0 | unlinked B space=none | unlinked B insert=blocked |
+--   unlinked B cycle update=0 | one-sided B sees shared=0 | relinked B sees shared=1 |
+--   relinked B sees cycles=1 | relinked same space=true
+-- Any "ALLOWED(BAD)", a non-zero "B sees A …" or a non-zero "unlinked …" /
+-- "one-sided …" count is a privacy leak.
 
 DO $$
 DECLARE
@@ -39,6 +45,7 @@ BEGIN
   space := public.ensure_couple_space();
   r := r || 'A space created=' || (space IS NOT NULL);
   INSERT INTO public.shared_items (couple_space_id, author_id, kind, body) VALUES (space, a, 'appreciation', 'shared by A');
+  INSERT INTO public.interaction_cycles (couple_space_id, name, proposed_by, confirmed_by) VALUES (space, 'one reaches, one steps back', a, ARRAY[a]);
   BEGIN
     INSERT INTO public.shared_items (couple_space_id, author_id, kind, body) VALUES (space, b, 'appreciation', 'forged as B');
     r := r || ' | A forge-as-B=ALLOWED(BAD)';
@@ -78,6 +85,44 @@ BEGIN
     r := r || ' | C create space directly=ALLOWED(BAD)';
   EXCEPTION WHEN insufficient_privilege OR check_violation THEN r := r || ' | C create space directly=blocked';
   END;
+  EXECUTE 'RESET ROLE';
+
+  -- A unlinks: "Us" is hidden from both former partners (the rows stay)
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  PERFORM public.unlink_partner();
+  SELECT count(*) INTO n FROM public.shared_items; r := r || ' | unlinked A sees shared=' || n;
+  EXECUTE 'RESET ROLE';
+
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  SELECT count(*) INTO n FROM public.shared_items; r := r || ' | unlinked B sees shared=' || n;
+  SELECT count(*) INTO n FROM public.interaction_cycles; r := r || ' | unlinked B sees cycles=' || n;
+  SELECT count(*) INTO n FROM public.couple_spaces; r := r || ' | unlinked B sees spaces=' || n;
+  r := r || ' | unlinked B space=' || coalesce(public.ensure_couple_space()::text, 'none');
+  BEGIN
+    INSERT INTO public.shared_items (couple_space_id, author_id, kind, body) VALUES (space, b, 'memory', 'after unlink');
+    r := r || ' | unlinked B insert=ALLOWED(BAD)';
+  EXCEPTION WHEN insufficient_privilege OR check_violation THEN r := r || ' | unlinked B insert=blocked';
+  END;
+  UPDATE public.interaction_cycles SET confirmed_by = ARRAY[a, b], status = 'confirmed' WHERE couple_space_id = space;
+  GET DIAGNOSTICS n = ROW_COUNT; r := r || ' | unlinked B cycle update=' || n;
+  EXECUTE 'RESET ROLE';
+
+  -- B points at A again, but A doesn't point back: still hidden
+  UPDATE public.profiles SET partner_id = a WHERE id = b;
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  SELECT count(*) INTO n FROM public.shared_items; r := r || ' | one-sided B sees shared=' || n;
+  EXECUTE 'RESET ROLE';
+
+  -- The same two people link again: the same space and everything in it return
+  UPDATE public.profiles SET partner_id = b WHERE id = a;
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  SELECT count(*) INTO n FROM public.shared_items; r := r || ' | relinked B sees shared=' || n;
+  SELECT count(*) INTO n FROM public.interaction_cycles; r := r || ' | relinked B sees cycles=' || n;
+  r := r || ' | relinked same space=' || (public.ensure_couple_space() = space);
   EXECUTE 'RESET ROLE';
 
   RAISE EXCEPTION 'RLS_RESULT: %', r;  -- aborts: nothing is persisted
