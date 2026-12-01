@@ -104,7 +104,7 @@ export function WeeklyMirrorCard() {
           <PeterAvatar mood="afternoon" size={32} />
           <p className="text-lg font-serif text-brand-espresso tracking-tight">Your Weekly Mirror</p>
         </div>
-        <p className="text-sm leading-relaxed relative z-10 font-serif italic text-brand-text-secondary">
+        <p className="text-[17px] leading-relaxed relative z-10 font-serif italic text-brand-espresso">
           As you keep showing up, I am learning how you grow. Come back after a few sessions to see your first mirror.
         </p>
       </div>
