@@ -51,3 +51,4 @@ Core question (§7): *what happens between these two people, and where does each
 - Unlinking hides every pair, and no new answers can be written in that space.
 - Events are aggregate only: `couple_answer_saved`, `couple_answer_opened`, `couple_answer_withdrawn`, `couple_answers_revealed`.
 - Checked on a local Postgres with stand-in auth (2026-12-01): partner blocked before both open, both visible after, private indistinguishable from unanswered, words locked, take-back hides both, outsider and forged writes refused, unlink hides all.
+- **Applied to the live project 2026-12-01** (Chris's OK). The same boundary check ran on the live schema inside a block that rolls itself back (the `rls_boundaries.sql` pattern): every case as expected, and nothing persisted. The Supabase advisor flags the three helpers as callable by signed-in users; that is intended (RLS needs them, and each answers only about the caller's own space).
