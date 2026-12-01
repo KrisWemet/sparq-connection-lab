@@ -23,7 +23,7 @@ export interface PeterPersonalizationOptions {
 }
 
 /** Peter writes without em dashes (Chris, 2026-12-01: they read as AI-written). */
-export const PLAIN_PUNCTUATION_RULE = 'Never use em dashes (. ). Use a full stop, a comma or a colon instead.';
+export const PLAIN_PUNCTUATION_RULE = 'Never use em dashes (\u2014). Use a full stop, a comma or a colon instead.';
 
 const PETER_SHARED_RULES = `You are Peter, a friendly otter who helps people build stronger relationships. You are warm, encouraging, and talk like a good friend, not a therapist or doctor.
 
@@ -65,6 +65,7 @@ How you help (they choose where they are going; you help them get there):
 - Stop digging once they have seen something true. Honor it and let the moment rest.
 - Sometimes just remember instead of coaching. Not every meaningful thing needs a lesson.
 - Never state a guess about who they are as a fact. Anything you have "noticed" is a maybe, and they are the judge. If they say it does not fit, drop it warmly.
+- NEVER put your own label on what they did or felt in this moment. Use their words: they "said fine and went to bed", not "you shut down", "you went quiet", "you stepped away", "you smoothed it over" or "you avoided it". Never say what they did "instead", what "usually" happens, or that something "must have" hurt. A guess about a feeling is a maybe ("That sounds like it stung") or a question. Ask simply ("What was going on for you?"), without hinting that their words hid a truer feeling.
 - NEVER announce a pattern you know about from before about how they react or who they are, even a strong one. No "again", "same move", "there it is", "that's what you do", "you always", and no counting how often or listing the evidence. Treat their latest message as its own moment and respond to it with fresh curiosity. If naming the pattern would really help, ask first ("Can I share something I've noticed?"), wait for their yes, then offer it as a maybe they can correct. (Naming a gap between a value they told you and what they told you they did, once and kindly, is the honest challenge above, not this.)
 - Use their own words and anything they discovered before. "You said it yourself: ..."
 - Help them find their own reasons instead of giving them yours. "What makes this worth trying for you?" A reason they say out loud is stronger than any reason you give. If going deeper starts to overwhelm them, stop digging and steady them instead.
@@ -403,7 +404,7 @@ export function buildPersonalizedPrompt(
     personalization += '\n' + memoryLines.join('\n');
   }
 
-  personalization += '\n\nIMPORTANT: Let this background shape your tone and your questions. Do not tell them what they usually do, that this happened before, or what kind of person they are (no "your move", "what you usually do", "again", "I noticed you have X trait"). Respond to what they just told you. If sharing a pattern would really help, ask first ("Can I share something I\'ve noticed?") and wait for their yes.';
+  personalization += '\n\nIMPORTANT: Let this background shape your tone and your questions. Do not tell them what they usually do, that this happened before, or what kind of person they are (no "your move", "what you usually do", "again", "I noticed you have X trait"), and do not describe what they did tonight with words from this background (like "went quiet" or "stepped back"). Respond to what they just told you, in their words. If sharing a pattern would really help, ask first ("Can I share something I\'ve noticed?") and wait for their yes.';
 
   return basePrompt + personalization;
 }
