@@ -2,6 +2,17 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { supabase, getProfile, updateProfile, Profile as SupabaseProfile } from './supabase';
 import { Session, User, AuthError } from '@supabase/supabase-js';
 
+// A password-reset email signs the person in with a recovery session carried
+// in the URL (…type=recovery). If Supabase sends them somewhere other than the
+// reset form (its Site URL, when the redirect isn't allow-listed), we still
+// take them there. Read at import time, before supabase-js clears the URL.
+const LANDED_FROM_RESET_LINK =
+  typeof window !== 'undefined' && /(?:^|[#?&])type=recovery(?:&|$)/.test(window.location.hash + window.location.search);
+
+function onResetForm(): boolean {
+  return typeof window !== 'undefined' && window.location.pathname === '/reset-password';
+}
+
 interface AuthUser extends User {
   profile?: SupabaseProfile;
 }
@@ -68,6 +79,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Skip INITIAL_SESSION — handled by getSession() below
       if (event === 'INITIAL_SESSION') return;
 
+      // A reset link opened on another page: go to the form to set a new password.
+      if (event === 'PASSWORD_RECOVERY' && !onResetForm()) {
+        window.location.replace('/reset-password');
+        return;
+      }
+
       // Cancel any pending sign-out if a new session arrives
       if (signOutTimer) {
         clearTimeout(signOutTimer);
@@ -116,6 +133,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setError(sessionError.message);
         clearLocalAuthState();
         setLoading(false);
+        return;
+      }
+
+      if (initialSession && LANDED_FROM_RESET_LINK && !onResetForm()) {
+        // The recovery session is saved; the reset form picks it up.
+        window.location.replace('/reset-password');
         return;
       }
 
